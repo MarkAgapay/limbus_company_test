@@ -1,0 +1,392 @@
+/**
+ * Mephistopheles Cabin Radio & Tactile SFX Engine
+ * Supports verified public-domain MP3 streams (iOS/Android/Desktop safe)
+ * with automatic fallback to an atmospheric Web Audio API Clockwork Synth.
+ */
+
+class CabinAudioEngine {
+  constructor(tracks) {
+    this.tracks = tracks || [];
+    this.shuffleQueue = [];
+    this.shufflePos = 0;
+    this._buildShuffleQueue(null);
+    this.currentIndex = this.shuffleQueue.length ? this.shuffleQueue[0] : 0;
+    this.isPlaying = false;
+    this.volume = 0.45;
+    this.sfxEnabled = true;
+    this.usingFallbackSynth = false;
+    this.statusText = "Shuffle Ready — Tap Play for Cabin Radio";
+    this.onStateChange = null;
+
+    // HTML5 Audio element for MP3 streaming (mobile friendly, works on http/https/file)
+    this.audio = new Audio();
+    this.audio.preload = "none";
+    this.audio.loop = false;
+    this.audio.volume = this.volume;
+
+    // Web Audio context for SFX + procedural Mephistopheles Clockwork Synth
+    this.ctx = null;
+    this.synthGain = null;
+    this.synthNodes = [];
+    this.synthTimer = null;
+
+    this._bindAudioEvents();
+  }
+
+  _buildShuffleQueue(avoidFirstIdx) {
+    const streamIndices = [];
+    this.tracks.forEach((t, i) => {
+      if (!t.isSynth && t.url) streamIndices.push(i);
+    });
+    const pool = streamIndices.length ? streamIndices : this.tracks.map((_, i) => i);
+    // Fisher-Yates shuffle
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
+    }
+    if (avoidFirstIdx !== null && pool.length > 1 && pool[0] === avoidFirstIdx) {
+      const swapWith = 1 + Math.floor(Math.random() * (pool.length - 1));
+      const tmp = pool[0];
+      pool[0] = pool[swapWith];
+      pool[swapWith] = tmp;
+    }
+    this.shuffleQueue = pool;
+    this.shufflePos = 0;
+  }
+
+  _bindAudioEvents() {
+    this.audio.addEventListener("ended", () => {
+      if (this.isPlaying) {
+        this.nextTrack(true);
+      }
+    });
+
+    this.audio.addEventListener("playing", () => {
+      this.usingFallbackSynth = false;
+      const track = this.getCurrentTrack();
+      this.statusText = `Shuffled · ${track.cabinLabel}`;
+      this._emit();
+    });
+
+    this.audio.addEventListener("waiting", () => {
+      if (this.isPlaying && !this.usingFallbackSynth) {
+        this.statusText = "Tuning Mephistopheles receiver...";
+        this._emit();
+      }
+    });
+
+    this.audio.addEventListener("error", () => {
+      if (!this.isPlaying) return;
+      // Seamless automatic fallback to built-in Web Audio clockwork synth
+      this.statusText = "Signal weak — switched to Onboard Bus Synth";
+      this._startSynth();
+      this._emit();
+    });
+  }
+
+  _ensureContext() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!this.ctx) {
+      this.ctx = new AudioCtx();
+    }
+    if (this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  }
+
+  getCurrentTrack() {
+    return this.tracks[this.currentIndex] || this.tracks[0];
+  }
+
+  setVolume(val) {
+    const clamped = Math.max(0, Math.min(1, Number(val)));
+    this.volume = clamped;
+    this.audio.volume = clamped;
+    if (this.synthGain && this.ctx) {
+      this.synthGain.gain.setTargetAtTime(clamped * 0.28, this.ctx.currentTime, 0.08);
+    }
+    this._emit();
+  }
+
+  toggleSfx() {
+    this.sfxEnabled = !this.sfxEnabled;
+    if (this.sfxEnabled) {
+      this.playTick();
+    }
+    this._emit();
+  }
+
+  async play() {
+    const track = this.getCurrentTrack();
+    this.isPlaying = true;
+    this._stopSynth();
+
+    if (!track || track.isSynth || !track.url) {
+      this._startSynth();
+      this.statusText = "Onboard Synth · Dante's Pendulum Drone";
+      this._emit();
+      return;
+    }
+
+    try {
+      if (this.audio.src !== track.url) {
+        this.audio.src = track.url;
+        this.audio.load();
+      }
+      this.audio.volume = this.volume;
+      this.statusText = "Tuning Mephistopheles receiver...";
+      this._emit();
+
+      const playPromise = this.audio.play();
+      if (playPromise !== undefined) {
+        await playPromise;
+      }
+    } catch (err) {
+      // Mobile autoplay restriction or network issue: gracefully fallback to synth if user triggered
+      if (err && err.name === "NotAllowedError") {
+        this.isPlaying = false;
+        this.statusText = "Tap Play to enable Cabin Radio";
+      } else {
+        this.statusText = "Signal weak — switched to Onboard Bus Synth";
+        this._startSynth();
+      }
+      this._emit();
+    }
+  }
+
+  pause() {
+    this.isPlaying = false;
+    try {
+      this.audio.pause();
+    } catch (_) {}
+    this._stopSynth();
+    this.statusText = "Paused · Cabin Radio Standby";
+    this._emit();
+  }
+
+  async togglePlay() {
+    if (this.isPlaying) {
+      this.pause();
+    } else {
+      await this.play();
+    }
+  }
+
+  async selectTrack(index, autoPlay = true) {
+    if (!this.tracks.length) return;
+    this.currentIndex = ((index % this.tracks.length) + this.tracks.length) % this.tracks.length;
+    const posInQueue = this.shuffleQueue.indexOf(this.currentIndex);
+    if (posInQueue !== -1) {
+      this.shufflePos = posInQueue;
+    }
+    try {
+      this.audio.pause();
+    } catch (_) {}
+    this._stopSynth();
+
+    if (autoPlay || this.isPlaying) {
+      await this.play();
+    } else {
+      const track = this.getCurrentTrack();
+      this.statusText = `Selected · ${track.title}`;
+      this._emit();
+    }
+  }
+
+  async nextTrack(autoPlay = true) {
+    if (!this.shuffleQueue.length) {
+      await this.selectTrack(this.currentIndex + 1, autoPlay);
+      return;
+    }
+    this.shufflePos += 1;
+    if (this.shufflePos >= this.shuffleQueue.length) {
+      this._buildShuffleQueue(this.currentIndex);
+    }
+    await this.selectTrack(this.shuffleQueue[this.shufflePos], autoPlay);
+  }
+
+  async prevTrack(autoPlay = true) {
+    if (!this.shuffleQueue.length) {
+      await this.selectTrack(this.currentIndex - 1, autoPlay);
+      return;
+    }
+    this.shufflePos = (this.shufflePos - 1 + this.shuffleQueue.length) % this.shuffleQueue.length;
+    await this.selectTrack(this.shuffleQueue[this.shufflePos], autoPlay);
+  }
+
+  async playRandomTrack() {
+    this._buildShuffleQueue(this.currentIndex);
+    const nextIdx = this.shuffleQueue[0] ?? 0;
+    await this.selectTrack(nextIdx, true);
+    return this.getCurrentTrack();
+  }
+
+  /**
+   * Atmospheric Procedural Mephistopheles Synth (D-minor clockwork music-box + bus engine drone)
+   */
+  _startSynth() {
+    const ctx = this._ensureContext();
+    if (!ctx) return;
+    this._stopSynth();
+    this.usingFallbackSynth = true;
+
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, ctx.currentTime);
+    master.gain.exponentialRampToValueAtTime(Math.max(0.01, this.volume * 0.28), ctx.currentTime + 1.2);
+    master.connect(ctx.destination);
+    this.synthGain = master;
+
+    // Low melancholic bus cabin drone (D2 + A2 filtered)
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(340, ctx.currentTime);
+    filter.connect(master);
+
+    [73.42, 110.0, 146.83].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = i === 0 ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      g.gain.setValueAtTime(i === 0 ? 0.28 : 0.12, ctx.currentTime);
+      osc.connect(g);
+      g.connect(filter);
+      osc.start();
+      this.synthNodes.push(osc, g);
+    });
+    this.synthNodes.push(filter);
+
+    // Melancholic Satie-esque sparse D-minor bell/piano arpeggio + subtle clock tick
+    const notes = [293.66, 349.23, 440.0, 329.63, 261.63, 392.0, 440.0, 523.25, 493.88, 440.0, 349.23, 329.63];
+    let step = 0;
+
+    const triggerNote = () => {
+      if (!this.ctx || !this.synthGain || !this.usingFallbackSynth) return;
+      const now = this.ctx.currentTime;
+      const freq = notes[step % notes.length];
+
+      // Music-box / felted piano tone
+      const osc = this.ctx.createOscillator();
+      const noteGain = this.ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      noteGain.gain.setValueAtTime(0.001, now);
+      noteGain.gain.linearRampToValueAtTime(0.22, now + 0.04);
+      noteGain.gain.exponentialRampToValueAtTime(0.0008, now + 2.4);
+      osc.connect(noteGain);
+      noteGain.connect(this.synthGain);
+      osc.start(now);
+      osc.stop(now + 2.5);
+
+      // Subtle Dante clockwork tick on even beats
+      if (step % 2 === 0) {
+        const tickOsc = this.ctx.createOscillator();
+        const tickGain = this.ctx.createGain();
+        tickOsc.type = "square";
+        tickOsc.frequency.setValueAtTime(step % 4 === 0 ? 920 : 740, now);
+        tickGain.gain.setValueAtTime(0.035, now);
+        tickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+        tickOsc.connect(tickGain);
+        tickGain.connect(this.synthGain);
+        tickOsc.start(now);
+        tickOsc.stop(now + 0.04);
+      }
+
+      step += 1;
+    };
+
+    triggerNote();
+    this.synthTimer = window.setInterval(triggerNote, 1350);
+  }
+
+  _stopSynth() {
+    this.usingFallbackSynth = false;
+    if (this.synthTimer) {
+      clearInterval(this.synthTimer);
+      this.synthTimer = null;
+    }
+    this.synthNodes.forEach((n) => {
+      try {
+        if (typeof n.stop === "function") n.stop();
+        if (typeof n.disconnect === "function") n.disconnect();
+      } catch (_) {}
+    });
+    this.synthNodes = [];
+    if (this.synthGain) {
+      try {
+        this.synthGain.disconnect();
+      } catch (_) {}
+      this.synthGain = null;
+    }
+  }
+
+  /**
+   * Subtle mechanical UI sound effects (Dante clock tick & corporate rubber stamp)
+   */
+  playTick() {
+    if (!this.sfxEnabled) return;
+    const ctx = this._ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(640, now);
+    osc.frequency.exponentialRampToValueAtTime(280, now + 0.045);
+    gain.gain.setValueAtTime(0.07, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.055);
+  }
+
+  playStamp() {
+    if (!this.sfxEnabled) return;
+    const ctx = this._ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    // Heavy dossier stamp thud + brass chime
+    const thud = ctx.createOscillator();
+    const thudGain = ctx.createGain();
+    thud.type = "sine";
+    thud.frequency.setValueAtTime(140, now);
+    thud.frequency.exponentialRampToValueAtTime(42, now + 0.16);
+    thudGain.gain.setValueAtTime(0.18, now);
+    thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    thud.connect(thudGain);
+    thudGain.connect(ctx.destination);
+    thud.start(now);
+    thud.stop(now + 0.2);
+
+    const chime = ctx.createOscillator();
+    const chimeGain = ctx.createGain();
+    chime.type = "sine";
+    chime.frequency.setValueAtTime(587.33, now + 0.06); // D5
+    chimeGain.gain.setValueAtTime(0.07, now + 0.06);
+    chimeGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
+    chime.connect(chimeGain);
+    chimeGain.connect(ctx.destination);
+    chime.start(now + 0.06);
+    chime.stop(now + 0.68);
+  }
+
+  _emit() {
+    if (typeof this.onStateChange === "function") {
+      this.onStateChange({
+        isPlaying: this.isPlaying,
+        volume: this.volume,
+        sfxEnabled: this.sfxEnabled,
+        track: this.getCurrentTrack(),
+        trackIndex: this.currentIndex,
+        usingFallbackSynth: this.usingFallbackSynth,
+        statusText: this.statusText
+      });
+    }
+  }
+}
+
+window.CabinAudioEngine = CabinAudioEngine;
