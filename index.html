@@ -53,15 +53,16 @@
           <button type="button" class="icon-btn audio-play-btn" id="btn-audio-toggle"
             aria-label="Play or pause Cabin Radio music" title="Play / Pause Cabin Radio">
             <span class="audio-icon" id="audio-play-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
                 <path d="M8 5v14l11-7z" />
               </svg>
             </span>
+            <span class="btn-label hide-xs" id="audio-btn-label">Radio</span>
             <span class="eq-bars" id="eq-bars" aria-hidden="true">
               <span></span><span></span><span></span>
             </span>
-            <span class="btn-label hide-xs" id="audio-btn-label">Radio</span>
           </button>
+          <span class="audio-pill-divider" aria-hidden="true"></span>
           <button type="button" class="icon-btn audio-menu-btn" id="btn-audio-drawer" aria-expanded="false"
             aria-controls="audio-drawer" aria-label="Open Cabin Radio track list and volume"
             title="Cabin Radio Tracks &amp; Volume">
@@ -180,32 +181,40 @@
 
         <div class="dossier-top-meta">
           <span class="classification-badge">CLASSIFIED // LCE MIRROR EXTRACTION</span>
+          <button type="button" class="canto-bg-chip" id="btn-cycle-canto-bg" title="Click to switch to another random Canto Battle Background">
+            <span id="intro-canto-bg-label">SECTOR: PROLOGUE · A DARK FOREST</span>
+            <span aria-hidden="true">↻</span>
+          </button>
           <span class="serial-code">EXTRACTION FORM 13-B · REV. 2026</span>
         </div>
 
-        <div class="intro-hero-strip">
-          <img
-            src="https://static.wikia.nocookie.net/limbuscompany/images/7/71/Mephistophelese_side_view_TGS.png/revision/latest?cb=20231206223834"
-            alt="Mephistopheles — Limbus Company Bus Unit" class="mephi-illustration" />
-          <div class="mephi-caption">
-            <span>MIRROR ENGINE: MEPHISTOPHELES</span>
-            <span>EXTRACTION POOL: 12 SINNERS (NO. 10 RESERVED)</span>
-          </div>
-        </div>
-
         <div class="intro-body">
-          <p class="eyebrow">UNOFFICIAL IDENTITY &amp; E.G.O. RESONANCE EVALUATION</p>
-          <h1 id="intro-heading" class="hero-title">
-            Limbus Company<br />
-            <span class="accent-gold">Sinner Identity &amp; E.G.O. Test</span>
-          </h1>
-          <p class="hero-lead">
-            Congratulations on surviving Mirror World onboarding. Before Limbus Company Management authorizes
-            <strong>Identity Extraction</strong> or <strong>E.G.O. Manifestation</strong> aboard
-            <strong>Mephistopheles</strong>, complete this mandatory 10-protocol psyche audit. Our diagnostics will
-            determine which of the <strong>12 Sinners</strong> locks onto your Mirror wavelength—whether
-            <em>you</em> step out wielding their Identity/E.G.O., or <em>they</em> extract yours.
-          </p>
+          <div class="intro-header-row">
+            <div class="intro-title-col">
+              <p class="eyebrow">UNOFFICIAL IDENTITY &amp; E.G.O. RESONANCE EVALUATION</p>
+              <h1 id="intro-heading" class="hero-title">
+                Limbus Company<br />
+                <span class="accent-gold">Sinner Identity &amp; E.G.O. Test</span>
+              </h1>
+              <p class="hero-lead">
+                Congratulations on surviving Mirror World onboarding. Before Limbus Company Management authorizes
+                <strong>Identity Extraction</strong> or <strong>E.G.O. Manifestation</strong> aboard
+                <strong>Mephistopheles</strong>, complete this mandatory 10-protocol psyche audit. Our diagnostics will
+                determine which of the <strong>12 Sinners</strong> locks onto your Mirror wavelength—whether
+                <em>you</em> step out wielding their Identity/E.G.O., or <em>they</em> extract yours.
+              </p>
+            </div>
+
+            <div class="intro-bus-col">
+              <img
+                src="https://static.wikia.nocookie.net/limbuscompany/images/7/71/Mephistophelese_side_view_TGS.png/revision/latest?cb=20231206223834"
+                alt="Mephistopheles — Limbus Company Bus Unit" class="mephi-illustration" />
+              <div class="mephi-side-caption">
+                <span>UNIT: MEPHISTOPHELES</span>
+                <span>12 VESSELS (NO. 10 RESERVED)</span>
+              </div>
+            </div>
+          </div>
 
           <!-- Candidate Name & Audio Boarding Opt-In -->
           <div class="waiver-form">

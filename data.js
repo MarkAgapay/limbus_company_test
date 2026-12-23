@@ -9,9 +9,71 @@ window.LIMBUS_DATA = {
     logoFallback: "https://limbuscompany.wiki.gg/images/Limbus_Company_Logo.png?9d81e0",
     mephistophelesSide: "https://static.wikia.nocookie.net/limbuscompany/images/7/71/Mephistophelese_side_view_TGS.png/revision/latest?cb=20231206223834",
     mephistophelesSideFallback: "https://limbuscompany.wiki.gg/images/Mephistopheles_Side.png?d576d6",
-    heroBg: "https://static.wikia.nocookie.net/limbuscompany/images/c/ca/Story_servicecenter_outside_bus.png/revision/latest?cb=20231129210446",
-    heroBgFallback: "https://limbuscompany.wiki.gg/images/Prologue_Stage_Select_BG.png?d457b0"
+    heroBg: "https://limbuscompany.wiki.gg/images/Battle_A_Dark_Forest_BG.png?e46b19",
+    heroBgFallback: "https://limbuscompany.wiki.gg/images/Battle_A_Dark_Forest_BG.png?e46b19"
   },
+
+  /**
+   * One iconic Battle Background from every Canto (Prologue + Cantos I–X)
+   * Randomly selected on each visit for the landing page backdrop.
+   */
+  cantoBackgrounds: [
+    {
+      canto: "Prologue",
+      title: "A Dark Forest",
+      url: "https://limbuscompany.wiki.gg/images/Battle_A_Dark_Forest_BG.png?e46b19"
+    },
+    {
+      canto: "Canto I",
+      title: "Central Front in the Smoke War",
+      url: "https://limbuscompany.wiki.gg/images/Battle_Central_Front_in_the_Smoke_War_1_BG.png?be3bbf"
+    },
+    {
+      canto: "Canto II",
+      title: "District 10 Casino, 3F",
+      url: "https://limbuscompany.wiki.gg/images/Battle_Casino_3F_BG.png?a34b3b"
+    },
+    {
+      canto: "Canto III",
+      title: "Calw Town Square",
+      url: "https://limbuscompany.wiki.gg/images/Battle_Calw_Town_Square_BG.png?f64281"
+    },
+    {
+      canto: "Canto IV",
+      title: "Effloresced E.G.O :: Spicebush",
+      url: "https://limbuscompany.wiki.gg/images/Battle_Dongbaek_E.G.O_Spicebush_BG.png?c4f753"
+    },
+    {
+      canto: "Canto V",
+      title: "Aboard Mephistopheles's Deck",
+      url: "https://limbuscompany.wiki.gg/images/Battle_Aboard_Mephistopheles%27s_Deck_BG.png?307082"
+    },
+    {
+      canto: "Canto VI",
+      title: "Wuthering Heights Rooftop",
+      url: "https://limbuscompany.wiki.gg/images/Battle_Erlking_Heathcliff_Rooftop_BG.png?dfde41"
+    },
+    {
+      canto: "Canto VII",
+      title: "La Manchaland Carnival Parade",
+      url: "https://limbuscompany.wiki.gg/images/Battle_Carnival_Parade_1_BG.png?259eb1"
+    },
+    {
+      canto: "Canto VIII",
+      title: "Bridge to Tiekan Temple",
+      url: "https://limbuscompany.wiki.gg/images/Battle_Bridge_to_Tiekan_Temple_BG.png?b92e00"
+    },
+    {
+      canto: "Canto IX",
+      title: "House of Spiders Burning Rooftop",
+      url: "https://limbuscompany.wiki.gg/images/Battle_House_of_Spiders_Burning_Rooftop_BG.png?e8aff6"
+    },
+    {
+      canto: "Canto X",
+      title: "Boutique de Rouge, 3F",
+      url: "https://limbuscompany.wiki.gg/images/Battle_Boutique_de_Rouge%2C_3F_BG.png?656ac3"
+    }
+  ],
 
   /**
    * Publicly available classical & melancholic MP3 tracks from Internet Archive

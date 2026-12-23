@@ -35,6 +35,7 @@
     isTransitioning: false,
     lastResult: null,
     previewSinnerId: null,
+    activeCantoBgIndex: -1,
     disclaimerIndex: 0,
     processingTimers: []
   };
@@ -85,6 +86,8 @@
     btnIntroArchive: document.getElementById("btn-intro-archive"),
     introSinnerStrip: document.getElementById("intro-sinner-strip"),
     introDisclaimerText: document.getElementById("intro-disclaimer-text"),
+    btnCycleCantoBg: document.getElementById("btn-cycle-canto-bg"),
+    introCantoBgLabel: document.getElementById("intro-canto-bg-label"),
 
     // Quiz Elements
     quizStepCounter: document.getElementById("quiz-step-counter"),
@@ -234,6 +237,24 @@
     el.ambientBg.style.backgroundImage = `url("${chosen}")`;
   }
 
+  function applyRandomLandingBackground(avoidCurrent = false) {
+    const list = DATA.cantoBackgrounds || [];
+    if (!list.length) {
+      setBackdrop(DATA.brandAssets.heroBg, DATA.brandAssets.heroBgFallback);
+      return;
+    }
+    let idx = Math.floor(Math.random() * list.length);
+    if (avoidCurrent && list.length > 1 && idx === state.activeCantoBgIndex) {
+      idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+    }
+    state.activeCantoBgIndex = idx;
+    const chosen = list[idx];
+    setBackdrop(chosen.url, chosen.url);
+    if (el.introCantoBgLabel) {
+      el.introCantoBgLabel.textContent = `SECTOR: ${chosen.canto.toUpperCase()} · ${chosen.title.toUpperCase()}`;
+    }
+  }
+
   function preloadImage(url, fallbackUrl) {
     const chosen = resolveImgUrl(url, fallbackUrl);
     if (!chosen) return;
@@ -270,8 +291,8 @@
   }
 
   /* ==================== AUDIO UI BINDING ==================== */
-  const PLAY_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-  const PAUSE_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+  const PLAY_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  const PAUSE_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
 
   function renderTrackList() {
     el.audioTrackList.innerHTML = "";
@@ -1028,9 +1049,17 @@
     el.btnBrandHome.addEventListener("click", () => {
       clearProcessingTimers();
       audio.playTick();
-      setBackdrop(DATA.brandAssets.heroBg, DATA.brandAssets.heroBgFallback);
+      applyRandomLandingBackground(true);
       showScreen("intro");
     });
+
+    // Clickable Sector Pill to shuffle Canto Battle Background on landing page
+    if (el.btnCycleCantoBg) {
+      el.btnCycleCantoBg.addEventListener("click", () => {
+        audio.playTick();
+        applyRandomLandingBackground(true);
+      });
+    }
 
     // Audio Controls
     audio.onStateChange = syncAudioUi;
@@ -1149,7 +1178,7 @@
   /* ==================== BOOTSTRAP ==================== */
   function init() {
     initTheme();
-    setBackdrop(DATA.brandAssets.heroBg, DATA.brandAssets.heroBgFallback);
+    applyRandomLandingBackground(false);
     renderTrackList();
     syncAudioUi({
       isPlaying: audio.isPlaying,
