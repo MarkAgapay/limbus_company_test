@@ -1,22 +1,30 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0c0a0d" id="meta-theme-color" />
-  <title>Limbus Company — Sinner Compatibility Evaluation (Form 13-B)</title>
-  <meta name="description" content="Unofficial Limbus Company Management Evaluation. Answer 10 questions to discover which of the 12 LCB Sinners HR is legally obligated to pair you with." />
-  <link rel="icon" href="https://static.wikia.nocookie.net/limbuscompany/images/e/e6/Site-logo.png/revision/latest?cb=20231107040937" type="image/png" />
+  <title>Limbus Company — Identity &amp; E.G.O. Resonance Test (Form 13-B)</title>
+  <meta name="description"
+    content="Unofficial Limbus Company Mirror Extraction Evaluation. Answer 10 protocols to discover which Sinner shares your Mirror Identity or manifests your E.G.O." />
+  <link rel="icon"
+    href="https://static.wikia.nocookie.net/limbuscompany/images/e/e6/Site-logo.png/revision/latest?cb=20231107040937"
+    type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- Authentic Limbus Company UI Typography: Mikodacs, Bebas Kai, Excelsior Sans & Pretendard -->
   <link href="https://fonts.cdnfonts.com/css/mikodacs" rel="stylesheet" />
   <link href="https://fonts.cdnfonts.com/css/bebas-kai" rel="stylesheet" />
   <link href="https://fonts.cdnfonts.com/css/excelsior-sans" rel="stylesheet" />
-  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Oswald:wght@500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <!-- Atmospheric Dynamic Backdrop -->
   <div class="ambient-backdrop" aria-hidden="true">
@@ -32,90 +40,73 @@
       <button type="button" class="brand-lockup" id="btn-brand-home" title="Return to Form 13-B Cover">
         <img
           src="https://static.wikia.nocookie.net/limbuscompany/images/e/e6/Site-logo.png/revision/latest?cb=20231107040937"
-          alt="Limbus Company Emblem"
-          class="brand-logo"
-        />
+          alt="Limbus Company Emblem" class="brand-logo" />
         <div class="brand-text">
           <span class="brand-title">LIMBUS COMPANY</span>
-          <span class="brand-sub">LCB-HR // FORM 13-B</span>
+          <span class="brand-sub">LCE MIRROR EXTRACTION // FORM 13-B</span>
         </div>
       </button>
 
       <div class="top-controls">
         <!-- Quick Audio Play/Pause + Radio Drawer Toggle -->
         <div class="audio-pill-group">
-          <button
-            type="button"
-            class="icon-btn audio-play-btn"
-            id="btn-audio-toggle"
-            aria-label="Play or pause Cabin Radio music"
-            title="Play / Pause Cabin Radio"
-          >
+          <button type="button" class="icon-btn audio-play-btn" id="btn-audio-toggle"
+            aria-label="Play or pause Cabin Radio music" title="Play / Pause Cabin Radio">
             <span class="audio-icon" id="audio-play-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
             </span>
             <span class="eq-bars" id="eq-bars" aria-hidden="true">
               <span></span><span></span><span></span>
             </span>
             <span class="btn-label hide-xs" id="audio-btn-label">Radio</span>
           </button>
-          <button
-            type="button"
-            class="icon-btn audio-menu-btn"
-            id="btn-audio-drawer"
-            aria-expanded="false"
-            aria-controls="audio-drawer"
-            aria-label="Open Cabin Radio track list and volume"
-            title="Cabin Radio Tracks &amp; Volume"
-          >
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 18V5l12-2v13"/>
-              <circle cx="6" cy="18" r="3"/>
-              <circle cx="18" cy="16" r="3"/>
+          <button type="button" class="icon-btn audio-menu-btn" id="btn-audio-drawer" aria-expanded="false"
+            aria-controls="audio-drawer" aria-label="Open Cabin Radio track list and volume"
+            title="Cabin Radio Tracks &amp; Volume">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
             </svg>
           </button>
         </div>
 
         <!-- 12 Sinners Archive Trigger -->
-        <button
-          type="button"
-          class="icon-btn"
-          id="btn-open-archive"
-          aria-label="Browse all 12 Sinner Dossiers"
-          title="Browse All 12 Sinners"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="16" rx="2"/>
-            <line x1="7" y1="9" x2="17" y2="9"/>
-            <line x1="7" y1="13" x2="13" y2="13"/>
+        <button type="button" class="icon-btn" id="btn-open-archive" aria-label="Browse all 12 Sinner Dossiers"
+          title="Browse All 12 Sinners">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <line x1="7" y1="9" x2="17" y2="9" />
+            <line x1="7" y1="13" x2="13" y2="13" />
           </svg>
           <span class="btn-label hide-sm">Sinners</span>
         </button>
 
         <!-- Dark / Light Theme Toggle -->
-        <button
-          type="button"
-          class="icon-btn theme-btn"
-          id="btn-theme-toggle"
-          aria-label="Toggle Light and Dark Mode"
-          title="Switch Night Shift / Archival Paper Mode"
-        >
+        <button type="button" class="icon-btn theme-btn" id="btn-theme-toggle" aria-label="Toggle Light and Dark Mode"
+          title="Switch Night Shift / Archival Paper Mode">
           <span class="theme-icon-dark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"/>
-              <line x1="12" y1="1" x2="12" y2="3"/>
-              <line x1="12" y1="21" x2="12" y2="23"/>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-              <line x1="1" y1="12" x2="3" y2="12"/>
-              <line x1="21" y1="12" x2="23" y2="12"/>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
             </svg>
           </span>
           <span class="theme-icon-light" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
           </span>
           <span class="btn-label hide-sm" id="theme-btn-label">Light</span>
@@ -131,36 +122,47 @@
           <div class="audio-now-playing" id="audio-track-title">Gnossienne No. 1</div>
           <div class="audio-track-meta" id="audio-track-artist">Erik Satie · Public Domain</div>
         </div>
-        <button type="button" class="close-mini-btn" id="btn-close-audio-drawer" aria-label="Close radio panel">&times;</button>
+        <button type="button" class="close-mini-btn" id="btn-close-audio-drawer"
+          aria-label="Close radio panel">&times;</button>
       </div>
 
       <div class="audio-status-line" id="audio-status-text">Standby — Tap Play to activate Cabin Radio</div>
 
       <div class="audio-transport">
-        <button type="button" class="transport-btn" id="btn-prev-track" aria-label="Previous track" title="Previous Track">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        <button type="button" class="transport-btn" id="btn-prev-track" aria-label="Previous track"
+          title="Previous Track">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+          </svg>
         </button>
         <button type="button" class="transport-btn transport-primary" id="btn-drawer-play" aria-label="Play or pause">
           <span id="drawer-play-text">Play Cabin Audio</span>
         </button>
-        <button type="button" class="transport-btn" id="btn-next-track" aria-label="Next random track" title="Next Shuffled Track">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        <button type="button" class="transport-btn" id="btn-next-track" aria-label="Next random track"
+          title="Next Shuffled Track">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+          </svg>
         </button>
-        <button type="button" class="transport-btn" id="btn-shuffle-track" aria-label="Jump to a random song" title="Pick Random Track">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="16 3 21 3 21 8"/>
-            <line x1="4" y1="20" x2="21" y2="3"/>
-            <polyline points="21 16 21 21 16 21"/>
-            <line x1="15" y1="15" x2="21" y2="21"/>
-            <line x1="4" y1="4" x2="9" y2="9"/>
+        <button type="button" class="transport-btn" id="btn-shuffle-track" aria-label="Jump to a random song"
+          title="Pick Random Track">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8" />
+            <line x1="4" y1="20" x2="21" y2="3" />
+            <polyline points="21 16 21 21 16 21" />
+            <line x1="15" y1="15" x2="21" y2="21" />
+            <line x1="4" y1="4" x2="9" y2="9" />
           </svg>
         </button>
       </div>
 
       <div class="audio-volume-row">
         <label for="audio-volume-slider" class="mono-micro">VOL</label>
-        <input type="range" id="audio-volume-slider" min="0" max="1" step="0.02" value="0.45" aria-label="Music Volume" />
-        <button type="button" class="sfx-pill" id="btn-sfx-toggle" aria-pressed="true" title="Toggle Clock &amp; Stamp UI Sound Effects">
+        <input type="range" id="audio-volume-slider" min="0" max="1" step="0.02" value="0.45"
+          aria-label="Music Volume" />
+        <button type="button" class="sfx-pill" id="btn-sfx-toggle" aria-pressed="true"
+          title="Toggle Clock &amp; Stamp UI Sound Effects">
           SFX: ON
         </button>
       </div>
@@ -177,46 +179,41 @@
         <div class="corner-brackets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
         <div class="dossier-top-meta">
-          <span class="classification-badge">CLASSIFIED // LCB MANAGEMENT</span>
-          <span class="serial-code">DOC-NO. 13-B · REV. 2026</span>
+          <span class="classification-badge">CLASSIFIED // LCE MIRROR EXTRACTION</span>
+          <span class="serial-code">EXTRACTION FORM 13-B · REV. 2026</span>
         </div>
 
         <div class="intro-hero-strip">
           <img
             src="https://static.wikia.nocookie.net/limbuscompany/images/7/71/Mephistophelese_side_view_TGS.png/revision/latest?cb=20231206223834"
-            alt="Mephistopheles — Limbus Company Bus Unit"
-            class="mephi-illustration"
-          />
+            alt="Mephistopheles — Limbus Company Bus Unit" class="mephi-illustration" />
           <div class="mephi-caption">
-            <span>UNIT: MEPHISTOPHELES</span>
-            <span>ROSTER: 12 SINNERS (NO. 10 RESERVED)</span>
+            <span>MIRROR ENGINE: MEPHISTOPHELES</span>
+            <span>EXTRACTION POOL: 12 SINNERS (NO. 10 RESERVED)</span>
           </div>
         </div>
 
         <div class="intro-body">
-          <p class="eyebrow">UNOFFICIAL PERSONNEL COMPATIBILITY EVALUATION</p>
+          <p class="eyebrow">UNOFFICIAL IDENTITY &amp; E.G.O. RESONANCE EVALUATION</p>
           <h1 id="intro-heading" class="hero-title">
             Limbus Company<br />
-            <span class="accent-gold">Sinner Compatibility Test</span>
+            <span class="accent-gold">Sinner Identity &amp; E.G.O. Test</span>
           </h1>
           <p class="hero-lead">
-            Congratulations on surviving onboarding. Before Limbus Company Management assigns your seat aboard
-            <strong>Mephistopheles</strong>, complete this mandatory 10-question psychological evaluation so HR can
-            determine which of our <strong>12 Sinners</strong> is statistically least likely to trigger an immediate
-            re-winding of Dante’s clock upon meeting you.
+            Congratulations on surviving Mirror World onboarding. Before Limbus Company Management authorizes
+            <strong>Identity Extraction</strong> or <strong>E.G.O. Manifestation</strong> aboard
+            <strong>Mephistopheles</strong>, complete this mandatory 10-protocol psyche audit. Our diagnostics will
+            determine which of the <strong>12 Sinners</strong> locks onto your Mirror wavelength—whether
+            <em>you</em> step out wielding their Identity/E.G.O., or <em>they</em> extract yours.
           </p>
 
           <!-- Candidate Name & Audio Boarding Opt-In -->
           <div class="waiver-form">
             <div class="input-group">
-              <label for="candidate-name" class="mono-label">CANDIDATE CALLSIGN / NAME <span class="muted">(OPTIONAL)</span></label>
-              <input
-                type="text"
-                id="candidate-name"
-                maxlength="28"
-                placeholder="e.g., Fixer Grade 9, Clockhead Jr., Anonymous..."
-                autocomplete="off"
-              />
+              <label for="candidate-name" class="mono-label">CANDIDATE CALLSIGN / NAME <span
+                  class="muted">(OPTIONAL)</span></label>
+              <input type="text" id="candidate-name" maxlength="28"
+                placeholder="e.g., Fixer Grade 9, Clockhead Jr., Anonymous..." autocomplete="off" />
             </div>
 
             <label class="audio-optin">
@@ -224,21 +221,23 @@
               <span class="custom-checkbox" aria-hidden="true"></span>
               <span class="optin-text">
                 <strong>Enable Mephistopheles Cabin Radio (Shuffled)</strong>
-                <small>Streams a randomized playlist of eerie public-domain classical recordings with offline synth backup.</small>
+                <small>Streams a randomized playlist of eerie public-domain classical recordings with offline synth
+                  backup.</small>
               </span>
             </label>
           </div>
 
           <div class="intro-actions">
             <button type="button" class="btn-primary btn-lg" id="btn-start-quiz">
-              <span>Sign Waiver &amp; Begin Evaluation</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"/>
-                <polyline points="12 5 19 12 12 19"/>
+              <span>Authorize Mirror Extraction</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
               </svg>
             </button>
             <button type="button" class="btn-secondary" id="btn-intro-archive">
-              Preview All 12 Sinners
+              Inspect 12 Sinner Vessels
             </button>
           </div>
 
@@ -269,7 +268,8 @@
           <span class="progress-percent mono-micro" id="quiz-percent-label">10% COMPLETE</span>
         </div>
 
-        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" id="quiz-progressbar">
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"
+          id="quiz-progressbar">
           <div class="progress-fill" id="quiz-progress-fill"></div>
         </div>
         <div class="progress-stops" id="quiz-progress-stops" aria-hidden="true"></div>
@@ -300,9 +300,10 @@
 
           <div class="quiz-footer-bar">
             <button type="button" class="btn-ghost" id="btn-prev-question">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="19" y1="12" x2="5" y2="12"/>
-                <polyline points="12 19 5 12 12 5"/>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
               </svg>
               <span>Previous</span>
             </button>
@@ -311,9 +312,10 @@
 
             <button type="button" class="btn-ghost btn-next-inline" id="btn-next-question" hidden>
               <span>Next</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"/>
-                <polyline points="12 5 19 12 12 19"/>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
               </svg>
             </button>
           </div>
@@ -329,12 +331,10 @@
           <div class="clock-ring inner"></div>
           <img
             src="https://static.wikia.nocookie.net/limbuscompany/images/e/e6/Site-logo.png/revision/latest?cb=20231107040937"
-            alt=""
-            class="clock-core-logo"
-          />
+            alt="" class="clock-core-logo" />
         </div>
-        <p class="eyebrow">MEPHISTOPHELES RESONANCE ENGINE</p>
-        <h2 class="processing-title">Compiling Compatibility Verdict...</h2>
+        <p class="eyebrow">MEPHISTOPHELES MIRROR ENGINE</p>
+        <h2 class="processing-title">Extracting Identity &amp; E.G.O. Wavelength...</h2>
         <ul class="processing-log-list" id="processing-log-list"></ul>
         <button type="button" class="btn-ghost btn-skip-wait" id="btn-skip-processing">
           Skip Diagnostics &amp; Reveal Now →
@@ -353,8 +353,8 @@
           <div class="result-splash-scrim"></div>
 
           <div class="result-hero-topbar">
-            <span class="classification-badge">OFFICIAL VERDICT // FORM 13-B</span>
-            <span class="resonance-pill" id="result-resonance-pill">94% RESONANCE</span>
+            <span class="classification-badge" id="result-extraction-class">MIRROR EXTRACTION // [000] IDENTITY</span>
+            <span class="resonance-pill" id="result-resonance-pill">94% SYNC</span>
           </div>
 
           <div class="result-hero-bottom">
@@ -384,19 +384,30 @@
 
         <!-- Dossier Details Grid -->
         <div class="result-content-grid">
-          <!-- Left Column: Analysis & Humorous Management Verdict -->
+          <!-- Left Column: Extraction Manifest, Psyche Analysis & Humorous Management Verdict -->
           <div class="result-main-col">
+            <!-- Identity / E.G.O. Extraction Manifest Card -->
+            <section class="dossier-section extraction-manifest-box">
+              <div class="extraction-manifest-top">
+                <span class="extraction-type-pill" id="result-manifest-pill">[000] IDENTITY EXTRACTION</span>
+                <span class="extraction-polarity-tag" id="result-polarity-tag">SINNER ⇄ CANDIDATE</span>
+              </div>
+              <h3 class="extraction-designation" id="result-designation"></h3>
+              <p class="extraction-direction-copy" id="result-direction-copy"></p>
+              <div class="corrosion-warning-line" id="result-corrosion-note"></div>
+            </section>
+
             <section class="dossier-section">
               <h3 class="section-heading">
                 <span class="heading-rule"></span>
-                Psychological Resonance Profile
+                Mirror Psyche Alignment
               </h3>
               <p class="dossier-prose" id="result-personality"></p>
             </section>
 
             <section class="dossier-section verdict-box">
               <div class="verdict-box-header">
-                <span class="mono-tag crimson">MANAGEMENT COMPATIBILITY VERDICT</span>
+                <span class="mono-tag crimson">LCE EXTRACTION VERDICT</span>
               </div>
               <h4 class="verdict-headline" id="result-verdict-headline"></h4>
               <p class="dossier-prose" id="result-verdict-body"></p>
@@ -404,17 +415,17 @@
             </section>
 
             <section class="dossier-section seat-assignment-box">
-              <div class="mono-micro">ASSIGNED MEPHISTOPHELES SEAT</div>
+              <div class="mono-micro">EXTRACTION PROTOCOL &amp; THREADSPIN TIER</div>
               <div class="seat-value" id="result-seat"></div>
             </section>
           </div>
 
-          <!-- Right Column: Metrics, Synergy & Top 3 Breakdown -->
+          <!-- Right Column: Metrics, Mirror Advisories & Top 3 Breakdown -->
           <aside class="result-side-col">
             <section class="dossier-section">
               <h3 class="section-heading">
                 <span class="heading-rule"></span>
-                LCB Workplace Telemetry
+                Mirror Sync Telemetry
               </h3>
               <div class="metrics-list" id="result-metrics"></div>
             </section>
@@ -422,7 +433,7 @@
             <section class="dossier-section">
               <h3 class="section-heading">
                 <span class="heading-rule"></span>
-                Bus Seating Advisories
+                Mirror Vessel Advisories
               </h3>
               <div class="synergy-grid" id="result-synergy"></div>
             </section>
@@ -430,7 +441,7 @@
             <section class="dossier-section">
               <h3 class="section-heading">
                 <span class="heading-rule"></span>
-                Top 3 Resonance Matches
+                Top 3 Mirror Wavelengths
               </h3>
               <div class="top3-list" id="result-top3"></div>
             </section>
@@ -440,23 +451,25 @@
         <!-- Result Action Footer -->
         <div class="result-actions-bar">
           <button type="button" class="btn-primary" id="btn-retake-quiz">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="1 4 1 10 7 10"/>
-              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
             </svg>
-            <span>Retake Evaluation</span>
+            <span>Re-Run Extraction</span>
           </button>
 
           <button type="button" class="btn-secondary" id="btn-copy-result">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
             </svg>
-            <span>Copy Verdict</span>
+            <span>Copy Extraction Ticket</span>
           </button>
 
           <button type="button" class="btn-secondary" id="btn-result-archive">
-            Inspect All 12 Sinners
+            Inspect All 12 Sinner Vessels
           </button>
         </div>
       </article>
@@ -464,14 +477,16 @@
   </main>
 
   <!-- Sinner Roster Archive Modal -->
-  <div class="modal-backdrop" id="archive-modal" hidden role="dialog" aria-modal="true" aria-labelledby="archive-modal-title">
+  <div class="modal-backdrop" id="archive-modal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="archive-modal-title">
     <div class="modal-panel">
       <div class="modal-header">
         <div>
           <span class="mono-tag crimson">LCB PERSONNEL DIRECTORY</span>
           <h2 id="archive-modal-title" class="modal-title">The 12 Sinners of Mephistopheles</h2>
         </div>
-        <button type="button" class="close-modal-btn" id="btn-close-archive" aria-label="Close Sinner directory">&times;</button>
+        <button type="button" class="close-modal-btn" id="btn-close-archive"
+          aria-label="Close Sinner directory">&times;</button>
       </div>
       <p class="modal-subtitle">
         Official LCB dossier index. Note: Sinner No. 10 is reserved exclusively for Executive Manager Dante.
@@ -482,9 +497,11 @@
   </div>
 
   <!-- Sinner Detail Preview Modal (when clicking a card in Archive) -->
-  <div class="modal-backdrop modal-backdrop-top" id="sinner-preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-sinner-name">
+  <div class="modal-backdrop modal-backdrop-top" id="sinner-preview-modal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="preview-sinner-name">
     <div class="modal-panel modal-panel-sm">
-      <button type="button" class="close-modal-btn close-floating" id="btn-close-preview" aria-label="Close preview">&times;</button>
+      <button type="button" class="close-modal-btn close-floating" id="btn-close-preview"
+        aria-label="Close preview">&times;</button>
       <div class="preview-banner">
         <img src="" alt="" id="preview-splash-img" />
         <div class="preview-banner-scrim"></div>
@@ -510,7 +527,8 @@
     <div class="footer-inner">
       <span>LIMBUS COMPANY UNOFFICIAL COMPATIBILITY EVALUATION // FORM 13-B</span>
       <span class="footer-sep" aria-hidden="true">·</span>
-      <span>Fan tribute inspired by Project Moon’s <em>Limbus Company</em>. Artwork via Limbus Company Wiki; classical audio via Internet Archive.</span>
+      <span>Fan tribute inspired by Project Moon’s <em>Limbus Company</em>. Artwork via Limbus Company Wiki; classical
+        audio via Internet Archive.</span>
     </div>
   </footer>
 
@@ -518,4 +536,5 @@
   <script src="audio.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>

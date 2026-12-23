@@ -223,10 +223,10 @@ input:focus-visible {
 }
 
 .top-bar-inner {
-  max-width: 1380px;
+  max-width: 1640px;
   margin: 0 auto;
   height: var(--header-h);
-  padding: 0 24px;
+  padding: 0 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -566,9 +566,9 @@ html[data-theme="light"] .theme-icon-light { display: inline-flex; }
 .app-shell {
   flex: 1;
   width: 100%;
-  max-width: 1300px;
+  max-width: 1560px;
   margin: 0 auto;
-  padding: 26px 24px 52px;
+  padding: 26px 28px 52px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -778,8 +778,8 @@ html[data-theme="light"] .theme-icon-light { display: inline-flex; }
 }
 
 .mephi-illustration {
-  width: min(620px, 90%);
-  max-height: 188px;
+  width: min(740px, 90%);
+  max-height: 205px;
   object-fit: contain;
   filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
   transition: transform 600ms ease;
@@ -803,13 +803,13 @@ html[data-theme="light"] .mephi-illustration {
 }
 
 .intro-body {
-  padding: 28px 36px 32px;
+  padding: 30px 44px 34px;
 }
 
 .hero-title {
   margin: 0 0 14px;
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 5.2vw, 3.65rem);
+  font-size: clamp(2.25rem, 5.2vw, 3.85rem);
   font-weight: 400;
   line-height: 1.04;
   letter-spacing: 0.05em;
@@ -822,9 +822,9 @@ html[data-theme="light"] .mephi-illustration {
 
 .hero-lead {
   margin: 0 0 24px;
-  font-size: clamp(0.96rem, 1.5vw, 1.06rem);
+  font-size: clamp(0.98rem, 1.4vw, 1.08rem);
   color: var(--text-secondary);
-  max-width: 82ch;
+  max-width: 96ch;
 }
 
 .waiver-form {
@@ -1110,7 +1110,7 @@ html[data-theme="light"] .mephi-illustration {
 
 .question-banner {
   position: relative;
-  height: 180px;
+  height: 196px;
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
   background: #141016;
@@ -1164,7 +1164,7 @@ html[data-theme="light"] .mephi-illustration {
 }
 
 .question-body {
-  padding: 26px 32px 24px;
+  padding: 28px 40px 26px;
 }
 
 .question-prompt {
@@ -1333,9 +1333,9 @@ html[data-theme="light"] .mephi-illustration {
 
 /* ==================== SCREEN 3: PROCESSING OVERLAY ==================== */
 .processing-card {
-  max-width: 720px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 42px 32px 34px;
+  padding: 44px 36px 36px;
   text-align: center;
 }
 
@@ -1644,9 +1644,85 @@ html[data-theme="light"] .verdict-rubber-stamp {
 /* Result Grid Content */
 .result-content-grid {
   display: grid;
-  grid-template-columns: 1.38fr 1fr;
-  gap: 26px;
-  padding: 30px 32px;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 28px;
+  padding: 32px 40px;
+}
+
+/* Identity / E.G.O. Extraction Manifest Card */
+.extraction-manifest-box {
+  background: linear-gradient(135deg, var(--gold-soft) 0%, var(--bg-inset) 68%);
+  border-color: var(--border-strong);
+}
+
+.extraction-manifest-box.is-ego {
+  background: linear-gradient(135deg, var(--crimson-soft) 0%, var(--bg-inset) 70%);
+  border-color: var(--border-crimson);
+}
+
+.extraction-manifest-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.extraction-type-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--text-inverse);
+  font-family: var(--font-stat);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.extraction-manifest-box.is-ego .extraction-type-pill {
+  background: var(--crimson);
+  color: #fff;
+}
+
+.extraction-polarity-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.extraction-designation {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.extraction-direction-copy {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.corrosion-warning-line {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-solid);
+  border-left: 3px solid var(--crimson);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
 }
 
 .result-main-col,
@@ -1915,18 +1991,18 @@ html[data-theme="light"] .synergy-tag.good { color: #207542; }
 
 .modal-panel {
   position: relative;
-  width: min(1140px, 100%);
+  width: min(1360px, 100%);
   max-height: 88dvh;
   overflow-y: auto;
   background: var(--bg-surface-solid);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-popover);
-  padding: 26px;
+  padding: 28px;
 }
 
 .modal-panel-sm {
-  width: min(640px, 100%);
+  width: min(700px, 100%);
   padding: 0;
   overflow: hidden;
 }
@@ -1986,8 +2062,8 @@ html[data-theme="light"] .synergy-tag.good { color: #207542; }
 
 .archive-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
 }
 
 .archive-card {
@@ -2155,7 +2231,7 @@ html[data-theme="light"] .synergy-tag.good { color: #207542; }
 }
 
 .footer-inner {
-  max-width: 1380px;
+  max-width: 1640px;
   margin: 0 auto;
   text-align: center;
   font-family: var(--font-mono);

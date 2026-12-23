@@ -94,24 +94,25 @@ window.LIMBUS_DATA = {
   ],
 
   corporateDisclaimers: [
-    "NOTICE: Limbus Company assumes zero liability for sudden E.G.O. corrosion, spontaneous acronym usage, or compulsive Fixer merch spending triggered by this evaluation.",
-    "HR REMINDER: Sinner No. 10 is strictly reserved for the Executive Manager. Do not ask what happened to their original head.",
-    "MEPHISTOPHELES SAFETY BRIEFING: Please keep all limbs inside the bus while Charon practices 'vroom-vroom' cornering maneuvers.",
-    "CONFIDENTIALITY CLAUSE: Your answers will be reviewed by Faust (who already knew them) and Vergilius (who is already disappointed).",
-    "ENKEPHALIN ADVISORY: Complimentary breakroom refreshments may or may not contain trace quantities of mirror-world anomalies."
+    "MIRROR DISCLAIMER: Limbus Company assumes zero liability for E.G.O. corrosion, involuntary Identity overwriting, or sudden Threadspin IV bankruptcy triggered by this test.",
+    "LCE PROTOCOL: Sinner No. 10 is strictly reserved for the Executive Manager. Attempting to extract a Clockhead Identity voids your dental plan.",
+    "EXTRACTION WARNING: If a Sinner emerges from Mephistopheles wearing YOUR Mirror Identity, please do not stare directly into their eyes or demand royalties.",
+    "GESELLSCHAFT NOTICE: Faust already observed your Mirror World outcome across twelve branches and quietly sighed at all of them.",
+    "SANITY ADVISORY: Complimentary breakroom Enkephalin does not cure -45 SP Corrosion. Keep your distance from oscillating Golden Boughs."
   ],
 
   processingLogs: [
-    "Initializing LCB Personnel Resonance Scanner...",
-    "Cross-referencing Sin Affinities against Golden Bough baseline...",
-    "Consulting Faust... [STATUS: She sighed and said 'As expected.']",
-    "Submitting preliminary file to Vergilius... [STATUS: Crimson Glare Detected]",
-    "Translating Dante's clock chimes... [<Tick-Tock: Wait, seriously?!>]",
-    "Stamping Official Compatibility Verdict // Form 13-B..."
+    "Spinning Mephistopheles Mirror Extraction Engine...",
+    "Scanning Candidate psyche across 12 Sinner wavelengths...",
+    "Calculating Identity [000] vs. E.G.O. Manifestation polarity...",
+    "Consulting Faust... [STATUS: Mirror branch confirmed. 'Predictable.']",
+    "Checking Corrosion liability with Vergilius... [STATUS: Crimson Glare]",
+    "Printing Official Extraction Ticket // Form 13-B..."
   ],
 
   /**
-   * All 12 Playable LCB Sinners (Canonical numbering: No. 01–09, 11–13; No. 10 is Dante)
+   * All 12 Playable LCB Sinners — Mirror Identity & E.G.O. Extraction Dossiers
+   * (Canonical numbering: No. 01–09, 11–13; No. 10 is Dante)
    */
   sinners: {
     yisang: {
@@ -121,26 +122,30 @@ window.LIMBUS_DATA = {
       epithet: "The Idealist in the Mirror",
       sinAffinity: "Gloom / Sloth",
       accentColor: "#9eb3c2",
-      seat: "Back Window — Seat 1B (Staring at the Rain)",
-      quote: "“That which is broken may yet reflect something... ideal.”",
+      identityTitle: "[000] Glass-Wing Mirror Archivist",
+      egoRisk: "HE",
+      egoTitle: "Fracture of the Ideal",
+      corrosionWarning: "CORROSION RISK (-45 SP): Subject recites mournful couplets at reflective surfaces until physically carried back to Mephistopheles.",
+      extractionTier: "Uptie IV Cleared · Threadspin III · Low Sanity Drain",
+      quote: "“Whether I wear thy reflection or thou wearest mine... the mirror shows something ideal.”",
       fullImage: "https://static.wikia.nocookie.net/limbuscompany/images/9/9c/LCB_Sinner_Yi_Sang_Full.png/revision/latest?cb=20230325001933",
       idPhoto: "https://static.wikia.nocookie.net/limbuscompany/images/e/e9/LCB_Sinner_Yi_Sang.png/revision/latest?cb=20240712085907",
       profileImage: "https://static.wikia.nocookie.net/limbuscompany/images/2/2e/LCB_Sinner_Yi_Sang_Profile.png/revision/latest?cb=20230310001735",
       iconImage: "https://static.wikia.nocookie.net/limbuscompany/images/a/a2/Yi_Sang_Icon.png/revision/latest?cb=20230310043522",
       personality:
-        "Quietly brilliant, deeply introspective, and perpetually three layers deep in poetic overthinking. You notice subtleties everyone else stomps right past, value authentic connection over loud corporate theater, and possess a gentle, eccentric sincerity that surprises people once you finally speak up.",
-      verdictStamp: "IDEALLY BROODING",
-      verdictHeadline: "Management Verdict: Approved for Quiet Contemplation & Strange Inventions",
+        "Quietly brilliant, deeply introspective, and perpetually viewing the City through fractured glass. Your psyche resonates with Yi Sang's detached clarity, gentle sincerity, and refusal to let numbness erase your longing for something genuinely meaningful.",
+      verdictStamp: "IDEAL EXTRACTION",
+      verdictHeadline: "LCE Verdict: Unusually Stable Mirror Resonance (Excessive Poetic Monologuing)",
       verdictBody:
-        "HR confirms you and Yi Sang would form the calmest, most weirdly poetic two-person corner on Mephistopheles. Expect long comfortable silences interrupted by deeply earnest puns and mild concern over whether the carton of milk in your bag expired three districts ago. Dante appreciates that neither of you yells during briefings.",
+        "Your Mirror wavelength aligns cleanly with Yi Sang's Mirror technology itself—meaning the extraction pod barely even rattled. Expect razor-sharp passive skills, serene Gloom synergy, and combat animations that pause for four dramatic seconds to contemplate a fluttering feather.",
       hrMemo:
-        "MEMO FROM FAUST: 'Both subjects display elevated melancholic bandwidth. Recommend assigning away from Don Quixote to prevent acoustic shock.'",
+        "LCE NOTE FROM FAUST: 'Mirror synchronization is remarkably smooth. Recommend monitoring both subjects for expired dairy consumption post-extraction.'",
       bestSynergy: "faust",
       worstSynergy: "don",
       metrics: [
-        { label: "Dante Headache Index", value: 18 },
-        { label: "Poetic Overthinking", value: 96 },
-        { label: "HR Incident Probability", value: 14 }
+        { label: "Mirror Sync Stability", value: 94 },
+        { label: "Melancholic Poetic Drift", value: 96 },
+        { label: "E.G.O. Corrosion Risk", value: 22 }
       ]
     },
 
@@ -151,26 +156,30 @@ window.LIMBUS_DATA = {
       epithet: "She Who Knows All Outcomes",
       sinAffinity: "Pride / Gloom",
       accentColor: "#d6cfe0",
-      seat: "Front Diagnostic Console — Beside Mephistopheles's Core",
-      quote: "“Faust knows all outcomes. You, however, are welcome to guess.”",
+      identityTitle: "[000] Gesellschaft Resonance Proxy",
+      egoRisk: "WAW",
+      egoTitle: "Omniscient Chalkboard",
+      corrosionWarning: "CORROSION RISK (-45 SP): Subject speaks exclusively in clinical third-person critiques that inflict -30 SP on allies.",
+      extractionTier: "Uptie IV Verified · Gesellschaft Channel Active",
+      quote: "“Faust knew this extraction outcome before the pod door unsealed.”",
       fullImage: "https://static.wikia.nocookie.net/limbuscompany/images/9/9b/LCB_Sinner_Faust_Full.png/revision/latest?cb=20230325001935",
       idPhoto: "https://static.wikia.nocookie.net/limbuscompany/images/a/a8/LCB_Sinner_Faust.png/revision/latest?cb=20230314110407",
       profileImage: "https://static.wikia.nocookie.net/limbuscompany/images/5/51/LCB_Sinner_Faust_Profile.png/revision/latest?cb=20230309063034",
       iconImage: "https://static.wikia.nocookie.net/limbuscompany/images/d/dd/Faust_Icon.png/revision/latest?cb=20230310043601",
       personality:
-        "Razor-analytical, fiercely composed, and quietly confident that you've already solved the problem five minutes before anyone finished reading the prompt. You prefer efficiency over drama, carry an impeccably dry sense of humor, and occasionally forget that mere mortals don't share your mental spreadsheet.",
-      verdictStamp: "OUTCOME FORESEEN",
-      verdictHeadline: "Management Verdict: Suspiciously Competent (Please Do Not Unionize)",
+        "Analytical, fiercely composed, and quietly certain you've already mapped out every variable before anyone else finished panicking. Your mind shares Faust's cool detachment, dry precision, and knack for holding the real blueprint behind a serene poker face.",
+      verdictStamp: "OUTCOME CALCULATED",
+      verdictHeadline: "LCE Verdict: Suspiciously High Sync — Possible Unauthorized Gesellschaft Access",
       verdictBody:
-        "Faust already predicted this compatibility result 72 hours before you opened the website. Working together means zero wasted words, crisp execution, and shared deadpan side-eyes whenever a coworker tries to fight a vending machine. Just don't ask how she knows what you ate for breakfast.",
+        "Mephistopheles flagged an anomaly: the extraction terminal finished calculating your result before you clicked question ten. Whoever equips this Identity or E.G.O. gains devastating team-wide SP control—along with an irresistible urge to answer simple questions with cryptic riddles.",
       hrMemo:
-        "MEMO FROM DANTE: '<Tick-Tock: Honestly, having two people who actually understand how the bus works might save my sanity. Probably.>'",
+        "LCE NOTE FROM DANTE: '<Tick-Tock: Wait—if Faust extracts your Identity, does that mean there are now TWO people staring at me like I missed the obvious?>'",
       bestSynergy: "yisang",
       worstSynergy: "heathcliff",
       metrics: [
-        { label: "Dante Headache Index", value: 22 },
-        { label: "Omniscient Smugness", value: 98 },
-        { label: "HR Incident Probability", value: 19 }
+        { label: "Mirror Sync Stability", value: 98 },
+        { label: "Omniscient Deadpan", value: 97 },
+        { label: "E.G.O. Corrosion Risk", value: 19 }
       ]
     },
 
@@ -181,26 +190,30 @@ window.LIMBUS_DATA = {
       epithet: "The Relentless Fixer Fanatic",
       sinAffinity: "Lust / Wrath",
       accentColor: "#f2c14e",
-      seat: "Standing in the Aisle (Seatbelt Refused in the Name of Justice)",
-      quote: "“MANAGER ESQUIRE!! FEAR NOT, FOR VALIANT COMPATIBILITY HATH ARRIVED!”",
+      identityTitle: "[000] Unyielding Lantern Errant",
+      egoRisk: "WAW",
+      egoTitle: "Impossible Dream — Lance of Dawn",
+      corrosionWarning: "CORROSION RISK (-45 SP): Subject declares the nearest corporate skyscraper a wicked giant and charges at Mach 1.",
+      extractionTier: "Uptie IV (Acoustic Dampeners Mandatory)",
+      quote: "“BEHOLD!! MIRROR RESONANCE HATH FORGED AN IDENTITY MOST VALIANT!”",
       fullImage: "https://static.wikia.nocookie.net/limbuscompany/images/2/2c/LCB_Sinner_Don_Quixote_Full.png/revision/latest?cb=20230325001935",
       idPhoto: "https://static.wikia.nocookie.net/limbuscompany/images/5/55/LCB_Sinner_Don_Quixote.png/revision/latest?cb=20230310193701",
       profileImage: "https://static.wikia.nocookie.net/limbuscompany/images/9/9e/LCB_Sinner_Don_Quixote_Profile.png/revision/latest?cb=20230309063117",
       iconImage: "https://static.wikia.nocookie.net/limbuscompany/images/a/a2/Don_Quixote_Icon.png/revision/latest?cb=20230310043648",
       personality:
-        "Unstoppably passionate, fiercely idealistic, and operating at 240% volume even on Monday mornings. Beneath the theatrical flair and chaotic enthusiasm beats an unwaveringly loyal heart that refuses to let cynicism win—even when reality desperately tries to humble you.",
-      verdictStamp: "INDOOR VOICE: 0%",
-      verdictHeadline: "Management Verdict: Hazardously Heroic (Earplugs Issued Immediately)",
+        "Fiercely idealistic, emotionally unstoppable, and stubbornly unwilling to let cynicism extinguish what you believe is right. Beneath theatrical momentum beats a blazing conviction capable of dragging an entire hopeless room back onto its feet.",
+      verdictStamp: "VOLUME OVERLOAD",
+      verdictHeadline: "LCE Verdict: Maximum Haste Output — Extreme Collateral Heroism Warning",
       verdictBody:
-        "Congratulations! You and Don Quixote are now legally barred from entering any Nest district without Vergilius holding a leash. Your combined enthusiasm can power Mephistopheles for six blocks, though HR strongly advises against letting either of you negotiate with Syndicate landlords.",
+        "The Mirror Engine practically rattled off its bolts during extraction. This Identity/E.G.O. kit rolls absurdly high clash numbers fueled by sheer righteous momentum—though Management warns that equipping it permanently disables your indoor voice and triples district fine liability.",
       hrMemo:
-        "MEMO FROM VERGILIUS: 'If I hear one more dramatic speech about Fixer magazines before District 11, both of you are walking behind the bus.'",
+        "LCE NOTE FROM VERGILIUS: 'If this extraction causes one more unapproved heroic charge inside a Nest, I am unplugging the Mirror myself.'",
       bestSynergy: "rodion",
       worstSynergy: "meursault",
       metrics: [
-        { label: "Dante Headache Index", value: 97 },
-        { label: "Heroic Delusion", value: 100 },
-        { label: "HR Incident Probability", value: 94 }
+        { label: "Mirror Sync Stability", value: 61 },
+        { label: "Righteous Momentum", value: 100 },
+        { label: "E.G.O. Corrosion Risk", value: 93 }
       ]
     },
 
@@ -211,26 +224,30 @@ window.LIMBUS_DATA = {
       epithet: "The Avant-Garde Esthete of Violence",
       sinAffinity: "Wrath / Lust",
       accentColor: "#dc3545",
-      seat: "Back Smoking Row (Ash Tray Officially Confiscated Twice)",
-      quote: "“P.E.R.F. — Passably Entertaining Result, Fool. Don't bore me.”",
+      identityTitle: "[000] Crimson Canvas Executioner",
+      egoRisk: "WAW",
+      egoTitle: "Four-Letter Masterpiece",
+      corrosionWarning: "CORROSION RISK (-45 SP): Subject reduces all verbal communication to terrifying acronyms and aggressively 're-composes' the room.",
+      extractionTier: "Uptie IV · Threadspin IV · Sinclair Translator Required",
+      quote: "“A.R.T. — Acceptable Resonance Transfer. Don't make this Identity dull.”",
       fullImage: "https://static.wikia.nocookie.net/limbuscompany/images/e/ef/LCB_Sinner_Ry%C5%8Dsh%C5%AB_Full.png/revision/latest?cb=20230325001933",
       idPhoto: "https://static.wikia.nocookie.net/limbuscompany/images/d/da/LCB_Sinner_Ry%C5%8Dsh%C5%AB.png/revision/latest?cb=20230313183627",
       profileImage: "https://static.wikia.nocookie.net/limbuscompany/images/0/02/LCB_Sinner_Ry%C5%8Dsh%C5%AB_Profile.png/revision/latest?cb=20230309063210",
       iconImage: "https://static.wikia.nocookie.net/limbuscompany/images/f/f9/Ryoshu_Icon.png/revision/latest?cb=20230310043735",
       personality:
-        "Unapologetically sharp, fiercely aesthetic, and allergic to mediocrity and corporate small talk. You have strong taste, decisive instincts, and zero patience for people who take twenty minutes to say something that could be expressed in three terrifying letters.",
+        "Uncompromising, razor-decisive, and deeply allergic to pretentious half-measures. You possess intense personal standards, cut straight past hollow politeness, and prefer clean, devastating clarity over drawn-out excuses.",
       verdictStamp: "S.A.N.G.R.I.A.",
-      verdictHeadline: "Management Verdict: Artistically Lethal — Sinclair Assigned as Translator",
+      verdictHeadline: "LCE Verdict: Lethal Glass-Cannon Extraction (HR Compliance: 0%)",
       verdictBody:
-        "Ryōshū only respects people who aren't painfully dull, which means HR is simultaneously impressed and deeply alarmed by your test score. Together you will ruthlessly critique the composition of every ambush, ignore every compliance seminar, and somehow finish the mission ahead of schedule.",
+        "Extraction diagnostics caught fire briefly—which Ryōshū rated an 8 out of 10. This Mirror synchronization yields brutally fast slash-heavy bursts and zero wasted frames, though LCE cannot guarantee the resulting Identity won't ignore boring tactical briefings.",
       hrMemo:
-        "MEMO FROM SINCLAIR: 'Um, she said your result was C.A.N.V.A.S. — \"Capable, Acceptable, Not Very Annoying, Surprisingly.\" I think that's a huge compliment!'",
+        "LCE NOTE FROM SINCLAIR: 'She looked at your Mirror file and said \"N.B.A.\" — \"Not Boring At-all.\" I swear that's the highest praise she's given anyone this quarter!'",
       bestSynergy: "sinclair",
       worstSynergy: "honglu",
       metrics: [
-        { label: "Dante Headache Index", value: 84 },
-        { label: "Acronym Fluency", value: 95 },
-        { label: "HR Incident Probability", value: 92 }
+        { label: "Mirror Sync Stability", value: 68 },
+        { label: "Lethal Decisiveness", value: 98 },
+        { label: "E.G.O. Corrosion Risk", value: 91 }
       ]
     },
 
@@ -241,26 +258,30 @@ window.LIMBUS_DATA = {
       epithet: "The Literal Executor of Orders",
       sinAffinity: "Sloth / Pride",
       accentColor: "#5b82bd",
-      seat: "Row 3 Aisle — Sitting at an Exact 90-Degree Posture",
-      quote: "“Your compatibility score is optimal. State the next directive.”",
+      identityTitle: "[000] Zero-Deviation Executor",
+      egoRisk: "HE",
+      egoTitle: "Blinding Noon — Unmoved Pillar",
+      corrosionWarning: "CORROSION RISK (-45 SP): Subject interprets figurative Manager idioms with catastrophic, building-leveling literalism.",
+      extractionTier: "Uptie IV Standard · Zero Drift Detected",
+      quote: "“Extraction parameters verified. State the directive for this Identity.”",
       fullImage: "https://static.wikia.nocookie.net/limbuscompany/images/3/36/LCB_Sinner_Meursault_Full.png/revision/latest?cb=20230325001935",
       idPhoto: "https://static.wikia.nocookie.net/limbuscompany/images/1/11/LCB_Sinner_Meursault.png/revision/latest?cb=20230310193810",
       profileImage: "https://static.wikia.nocookie.net/limbuscompany/images/d/d5/LCB_Sinner_Meursault_Profile.png/revision/latest?cb=20230309063307",
       iconImage: "https://static.wikia.nocookie.net/limbuscompany/images/1/13/Meursault_Icon.png/revision/latest?cb=20230310043754",
       personality:
-        "Unflappably grounded, brilliantly literal, and immune to office panic. While everyone else spirals into existential melodrama, you calmly evaluate the facts, execute the assignment with surgical reliability, and wonder why people keep adding exclamation marks to straightforward emails.",
-      verdictStamp: "ORDER RECEIVED",
-      verdictHeadline: "Management Verdict: Peak Compliance — Zero Emotional Overhead",
+        "Radically grounded, emotionally minimalist, and impervious to collective panic. While everyone else drowns in melodrama, your psyche filters reality down to exact, verifiable facts and executes the task without a single wasted motion.",
+      verdictStamp: "ZERO DEVIATION",
+      verdictHeadline: "LCE Verdict: Textbook Mirror Compliance — Immovable Tank Archetype",
       verdictBody:
-        "Limbus Company HR wept actual tears of joy reading your file. You and Meursault can hold an entire two-hour partnership without a single wasted syllable, awkward pleasantry, or unnecessary detour. Just remember to phrase instructions very specifically, or he will dismantle the entire building as requested.",
+        "The Mirror Engine produced a completely flat, rock-steady sine wave—our engineers had never seen a graph that straight. Whoever equips this Identity or E.G.O. becomes an unshakeable wall capable of shrugging off eldritch dread simply by declining to be impressed by it.",
       hrMemo:
-        "MEMO FROM MEURSAULT: 'The evaluation was completed in ten steps. The lighting was adequate. I have no further complaints.'",
+        "LCE NOTE FROM MEURSAULT: 'The Mirror transfer lasted 3.4 seconds. The cabin temperature dropped by 1.2 degrees. The Identity functions as specified.'",
       bestSynergy: "ishmael",
       worstSynergy: "don",
       metrics: [
-        { label: "Dante Headache Index", value: 8 },
-        { label: "Deadpan Literalism", value: 100 },
-        { label: "HR Incident Probability", value: 11 }
+        { label: "Mirror Sync Stability", value: 100 },
+        { label: "Unflappable Objectivity", value: 99 },
+        { label: "E.G.O. Corrosion Risk", value: 9 }
       ]
     },
 
@@ -271,26 +292,30 @@ window.LIMBUS_DATA = {
       epithet: "The Blissfully Sheltered Heir",
       sinAffinity: "Lust / Gluttony",
       accentColor: "#53c4c9",
-      seat: "Window Seat With a Velvet Cushion Nobody Knows Where He Got",
-      quote: "“Oh, how delightful! A personality test? Back home we only had poison tasters!”",
+      identityTitle: "[000] Jade-Eyed Illusionist",
+      egoRisk: "HE",
+      egoTitle: "Porcelain Banquet of Calamity",
+      corrosionWarning: "CORROSION RISK (-45 SP): Subject smiles gently while casually rearranging the battlefield like an ornate family garden.",
+      extractionTier: "Uptie IV · High Coin-Flip Variance · Surprisingly Deadly",
+      quote: "“Oh my—what a fascinating Mirror World! Shall we see what this Identity can do?”",
       fullImage: "https://static.wikia.nocookie.net/limbuscompany/images/1/1a/LCB_Sinner_Hong_Lu_Full.png/revision/latest?cb=20230325001935",
       idPhoto: "https://static.wikia.nocookie.net/limbuscompany/images/9/94/LCB_Sinner_Hong_Lu.png/revision/latest?cb=20230310193739",
       profileImage: "https://static.wikia.nocookie.net/limbuscompany/images/9/90/LCB_Sinner_Hong_Lu_Profile.png/revision/latest?cb=20230309053254",
       iconImage: "https://static.wikia.nocookie.net/limbuscompany/images/2/23/Hong_Lu_Icon.png/revision/latest?cb=20230310043820",
       personality:
-        "Effortlessly charming, perpetually serene, and capable of smiling warmly through situations that would hospitalize normal people. You radiate breezy curiosity and disarming kindness, yet beneath that easygoing exterior lies a surprisingly sharp, quietly empathetic observer of human nature.",
-      verdictStamp: "BLISSFULLY UNBOTHERED",
-      verdictHeadline: "Management Verdict: High Morale, Questionable Financial Realism",
+        "Serenely detached, effortlessly disarming, and able to meet utter absurdity with an unbothered smile. Beneath that breezy composure lives a quietly perceptive observer who understands far more about people's illusions than anyone gives you credit for.",
+      verdictStamp: "SERENELY UNHINGED",
+      verdictHeadline: "LCE Verdict: Deceptively Graceful Multi-Coin Powerhouse",
       verdictBody:
-        "You and Hong Lu could walk straight into a collapsing Backstreets dungeon and treat it like an exciting boutique sightseeing tour. Coworkers can never tell whether your comments are deeply profound wisdom or hilariously out-of-touch luxury anecdotes—and honestly, that's your superpower.",
+        "LCE sensors registered zero heart-rate spikes during extraction—even while the Mirror pod sparked violet. This Identity/E.G.O. glides straight through horrifying anomalies with effortless poise, baffling enemies who expect their victims to at least look mildly stressed.",
       hrMemo:
-        "MEMO FROM HEATHCLIFF: 'Great. Another posh git smiling while we're knee-deep in slime. Keep 'em both away from my side of the bus.'",
+        "LCE NOTE FROM HEATHCLIFF: 'Terrific—another posh Mirror reflection grinning like we're at afternoon tea while the alarms are blaring.'",
       bestSynergy: "rodion",
       worstSynergy: "heathcliff",
       metrics: [
-        { label: "Dante Headache Index", value: 44 },
-        { label: "Unflappable Serenity", value: 97 },
-        { label: "HR Incident Probability", value: 38 }
+        { label: "Mirror Sync Stability", value: 88 },
+        { label: "Unbothered Poise", value: 97 },
+        { label: "E.G.O. Corrosion Risk", value: 37 }
       ]
     },
 
@@ -301,26 +326,30 @@ window.LIMBUS_DATA = {
       epithet: "The Volatile Battering Ram",
       sinAffinity: "Wrath / Envy",
       accentColor: "#8c6bc4",
-      seat: "Back Corner — Feet Up, Bat Resting Within Swinging Range",
-      quote: "“Oi, don't give me that smarmy corporate grin—just tell me who needs clobberin'.”",
+      identityTitle: "[000] Stormfront Debt Collector",
+      egoRisk: "WAW",
+      egoTitle: "Mourning Thunder — Unburied Vow",
+      corrosionWarning: "CORROSION RISK (-45 SP): Subject shatters both enemy guards and nearby corporate drywall (Mephistopheles repair deposit forfeited).",
+      extractionTier: "Uptie IV · Counter-Heavy Bruiser · High Volatile Power",
+      quote: "“Mirror World or not, if I'm wearin' this scrap of soul, nobody's touchin' my side.”",
       fullImage: "https://static.wikia.nocookie.net/limbuscompany/images/4/46/LCB_Sinner_Heathcliff_Full.png/revision/latest?cb=20230325001935",
       idPhoto: "https://static.wikia.nocookie.net/limbuscompany/images/7/77/LCB_Sinner_Heathcliff.png/revision/latest?cb=20230309183656",
       profileImage: "https://static.wikia.nocookie.net/limbuscompany/images/2/29/LCB_Sinner_Heathcliff_Profile.png/revision/latest?cb=20230309063337",
       iconImage: "https://static.wikia.nocookie.net/limbuscompany/images/b/b1/Heathcliff_Icon.png/revision/latest?cb=20230310043842",
       personality:
-        "Blunt, fiercely passionate, and refreshingly allergic to fake corporate politeness. Sure, your fuse is slightly shorter than HR recommends—but once someone earns your trust, you'll charge headfirst through a literal thunderstorm without hesitation to have their back.",
-      verdictStamp: "PROPERTY DAMAGE WARNING",
-      verdictHeadline: "Management Verdict: Ride-or-Die Loyalty (Reinforce Nearby Drywall)",
+        "Fiercely protective, blunt to the bone, and immune to fake status games. You carry raw pride and a thunderstorm's worth of unfinished resolve—quick to bristle at disrespect, yet willing to walk straight through hell for the people who genuinely matter to you.",
+      verdictStamp: "POD GLASS CRACKED",
+      verdictHeadline: "LCE Verdict: Explosive Wrath Resonance — Reinforce Extraction Chamber",
       verdictBody:
-        "Nobody fakes niceties in this partnership. You and Heathcliff would bond instantly by complaining about pretentious management, accidentally breaking a conference table, and then proving yourselves the most fiercely dependable duo when the mission actually hits the fan.",
+        "The Mirror pod suffered minor structural dents before sync even hit 80%. This Identity/E.G.O. thrives when the odds look ugly, converting bruised pride and sheer stubbornness into devastating blunt counters that leave smug opponents rethinking their career choices.",
       hrMemo:
-        "MEMO FROM VERGILIUS: 'Budget allocation for replacement doors has been preemptively tripled following this match.'",
+        "LCE NOTE FROM VERGILIUS: 'Budget for replacement Mirror glass has been tripled. Keep this Identity well away from Hong Lu's deployment slot.'",
       bestSynergy: "ishmael",
       worstSynergy: "honglu",
       metrics: [
-        { label: "Dante Headache Index", value: 89 },
-        { label: "Ride-or-Die Devotion", value: 96 },
-        { label: "HR Incident Probability", value: 95 }
+        { label: "Mirror Sync Stability", value: 64 },
+        { label: "Stormfront Resolve", value: 97 },
+        { label: "E.G.O. Corrosion Risk", value: 94 }
       ]
     },
 
@@ -331,26 +360,30 @@ window.LIMBUS_DATA = {
       epithet: "The Overprepared Pragmatist",
       sinAffinity: "Gloom / Wrath",
       accentColor: "#e67e3b",
-      seat: "Mid-Cabin Window — Surrounded by Highlighted Field Manuals",
-      quote: "“Wait... you actually read the mission briefing? Thank god. Pull up a chair.”",
+      identityTitle: "[000] Iron-Compass Navigator",
+      egoRisk: "WAW",
+      egoTitle: "Obsession's Harpoon — Blind Horizon",
+      corrosionWarning: "CORROSION RISK (-45 SP): Subject locks onto a single target or unfinished task and refuses rest, mercy, or retreat until it sinks.",
+      extractionTier: "Uptie IV · High Clash Reliability · Anti-Chaos Passive",
+      quote: "“At least this Mirror Identity comes with a compass and someone who checks the charts.”",
       fullImage: "https://static.wikia.nocookie.net/limbuscompany/images/2/21/LCB_Sinner_Ishmael_Full.png/revision/latest?cb=20230325001936",
       idPhoto: "https://static.wikia.nocookie.net/limbuscompany/images/8/81/LCB_Sinner_Ishmael.png/revision/latest?cb=20230309183548",
       profileImage: "https://static.wikia.nocookie.net/limbuscompany/images/9/9b/LCB_Sinner_Ishmael_Profile.png/revision/latest?cb=20230309063416",
       iconImage: "https://static.wikia.nocookie.net/limbuscompany/images/c/ca/Ishmael_Icon.png/revision/latest?cb=20230310043907",
       personality:
-        "Sharp-witted, hyper-prepared, and quietly carrying the entire group project on your back while glaring at everyone who forgot the deadline. You value competence, despise reckless nonsense, and—when you truly lock onto a goal—nothing on land or sea can steer you off course.",
-      verdictStamp: "READ THE HANDBOOK",
-      verdictHeadline: "Management Verdict: Sole Functioning Adults on the Bus",
+        "Razor-pragmatic, hyper-vigilant, and fiercely driven once you lock onto a horizon. You despise reckless improvisation, quietly carry the logistics others ignore, and possess a relentless inner compass that refuses to fold under impossible pressure.",
+      verdictStamp: "COURSE LOCKED",
+      verdictHeadline: "LCE Verdict: Dependable Anchor Identity (Warning: Intense Tunnel Vision)",
       verdictBody:
-        "Ishmael is genuinely relieved to meet another human being who checks the map before sprinting into an Abnormality nest. Together you'll maintain immaculate survival checklists, vent furiously about coworkers' nonsense over coffee, and occasionally need someone to remind you to unclench your jaw.",
+        "One of the few extractions that actually read its own safety waiver before stepping out of the Mirror. Expect ultra-consistent clash wins and clinical crisis management—just don't let Sanity dip too low, or hyper-focus turns into an unstoppable one-track vendetta.",
       hrMemo:
-        "MEMO FROM DANTE: '<Tick-Tock: Finally, a second person who checks our supplies before we disembark! Please never transfer departments.>'",
+        "LCE NOTE FROM DANTE: '<Tick-Tock: Thank goodness—an extraction that actually checks our supplies and tells me when the rest of the squad is doing something suicidal.>'",
       bestSynergy: "meursault",
       worstSynergy: "heathcliff",
       metrics: [
-        { label: "Dante Headache Index", value: 31 },
-        { label: "Competence Exhaustion", value: 97 },
-        { label: "HR Incident Probability", value: 27 }
+        { label: "Mirror Sync Stability", value: 91 },
+        { label: "Obsessive Lock-On", value: 96 },
+        { label: "E.G.O. Corrosion Risk", value: 41 }
       ]
     },
 
@@ -361,26 +394,30 @@ window.LIMBUS_DATA = {
       epithet: "The High-Rolling Heart of the Bus",
       sinAffinity: "Gluttony / Pride",
       accentColor: "#c44560",
-      seat: "Center Row — Passing Out Snacks & Running an Illegal Betting Pool",
-      quote: "“Heya, partner! Ditch the dreary paperwork—let's grab dinner and roll the dice!”",
+      identityTitle: "[000] Velvet-Stakes High Roller",
+      egoRisk: "HE",
+      egoTitle: "Gilded Frost — Unpaid Wager",
+      corrosionWarning: "CORROSION RISK (-45 SP): Subject bets LCB's entire Enkephalin reserve on an all-or-nothing heads flip—and stares coldly until it lands.",
+      extractionTier: "Uptie IV · High-Stakes Coin Burst · Morale Aura",
+      quote: "“Ooh, a brand-new Mirror Identity? Let's take it for a spin and raise the stakes!”",
       fullImage: "https://static.wikia.nocookie.net/limbuscompany/images/7/74/LCB_Sinner_Rodion_Full.png/revision/latest?cb=20230325001932",
       idPhoto: "https://static.wikia.nocookie.net/limbuscompany/images/3/32/LCB_Sinner_Rodion.png/revision/latest?cb=20230310193833",
       profileImage: "https://static.wikia.nocookie.net/limbuscompany/images/4/48/LCB_Sinner_Rodion_Profile.png/revision/latest?cb=20230309063521",
       iconImage: "https://static.wikia.nocookie.net/limbuscompany/images/a/a7/Rodion_Icon.png/revision/latest?cb=20230310044118",
       personality:
-        "Magnetic, generous, and instinctively drawn to warmth, big stakes, and making sure everyone around you actually enjoys being alive. You carry a bold, playful charm that lights up even the bleakest Backstreets tavern—even if you sometimes hide heavier ambitions behind a grin.",
-      verdictStamp: "EXPENSE REPORT FLAGGED",
-      verdictHeadline: "Management Verdict: Peak Team Morale (Confiscate Company Credit Card)",
+        "Warm, charismatic, and magnetically drawn to high stakes and meaningful moments. You wrap deep ambition—and quieter doubts about whether you're truly 'special'—inside generous humor, bold gambles, and fierce loyalty to the people at your table.",
+      verdictStamp: "ALL-IN WAGER",
+      verdictHeadline: "LCE Verdict: High-Impact Gluttony Kit (Accounting Put a Hold on Your Card)",
       verdictBody:
-        "Every mission with Rodion feels 300% more livable—and 400% more expensive for Accounting. You two would turn mandatory overtime into a feast, invent ridiculous side-bets on who dies first before Dante's rewind, and look out for each other when the mood actually turns serious.",
+        "Extraction probability spiked the moment you stopped playing it safe. This Mirror Identity/E.G.O. brings massive heavy-hitting swings and infectious team-wide morale boosts—even if LCB Accounting insists on auditing the suspiciously lavish dinner tab attached to the Threadspin receipt.",
       hrMemo:
-        "MEMO FROM LCB ACCOUNTING: 'Under no circumstances is this duo permitted access to petty cash near a District 10 casino.'",
+        "LCE NOTE FROM ACCOUNTING: 'Please stop funding Uptie IV promotions via District 10 back-alley poker winnings.'",
       bestSynergy: "gregor",
       worstSynergy: "outis",
       metrics: [
-        { label: "Dante Headache Index", value: 62 },
-        { label: "Charisma & Appetite", value: 98 },
-        { label: "HR Incident Probability", value: 66 }
+        { label: "Mirror Sync Stability", value: 82 },
+        { label: "High-Roller Grit", value: 98 },
+        { label: "E.G.O. Corrosion Risk", value: 58 }
       ]
     },
 
@@ -391,26 +428,30 @@ window.LIMBUS_DATA = {
       epithet: "The Anxious Pendulum",
       sinAffinity: "Envy / Wrath",
       accentColor: "#a9c458",
-      seat: "Mid-Front Seat — Trying Very Hard Not to Make Eye Contact With Vergilius",
-      quote: "“W-Wait, we're partnered together?! I promise I'll do my absolute best!”",
+      identityTitle: "[000] Fractured Pendulum Vanguard",
+      egoRisk: "WAW",
+      egoTitle: "Wax-Sealed Awakening",
+      corrosionWarning: "CORROSION RISK (-45 SP): Polite restraint shatters completely—negative coin power skyrockets to apocalyptic levels.",
+      extractionTier: "Uptie IV · Negative-Coin Specialist · High Ceiling",
+      quote: "“W-Wait, the Mirror locked onto this wavelength?! I—I won't waste this power!”",
       fullImage: "https://static.wikia.nocookie.net/limbuscompany/images/a/ab/LCB_Sinner_Sinclair_Full.png/revision/latest?cb=20230325001933",
       idPhoto: "https://static.wikia.nocookie.net/limbuscompany/images/f/f2/LCB_Sinner_Sinclair.png/revision/latest?cb=20230318012203",
       profileImage: "https://static.wikia.nocookie.net/limbuscompany/images/e/ec/LCB_Sinner_Sinclair_Profile.png/revision/latest?cb=20230309063628",
       iconImage: "https://static.wikia.nocookie.net/limbuscompany/images/4/4e/Sinclair_Icon.png/revision/latest?cb=20230310044135",
       personality:
-        "Conscientious, empathetic, and trying earnestly to keep the peace in a world that refuses to stop screaming. People often underestimate your gentleness—right up until a line is crossed and they discover the startling, white-hot resolve simmering beneath your polite exterior.",
-      verdictStamp: "HANDLE WITH CARE",
-      verdictHeadline: "Management Verdict: Sweetest Duo Alive (Until Sanity Hits -45)",
+        "Conscientious, hyper-empathetic, and torn between wanting peace and harboring a white-hot fury against cruelty. People underestimate your quiet hesitation—right up until a moral line breaks and your latent intensity catches the entire room off guard.",
+      verdictStamp: "NEGATIVE COIN ALERT",
+      verdictHeadline: "LCE Verdict: Deceptively Gentle Exterior — Catastrophic Low-SP Spike",
       verdictBody:
-        "You and Sinclair would spend 90% of the workday apologizing to each other for bumping elbows and nervously decoding Ryōshū's cryptic threats—and the remaining 10% pulling off shockingly clutch comebacks that leave veteran Sinners staring in stunned silence.",
+        "Our sensors initially read this extraction as polite, nervous, and harmless—until Sanity dipped and damage numbers tripled overnight. Just like Sinclair's strongest Identities, your Mirror wavelength swings like a pendulum between earnest restraint and jaw-dropping clutch fury.",
       hrMemo:
-        "MEMO FROM RYŌSHŪ: 'S.K.I.D. — Surprisingly Kept It Decent. Don't cry about it.'",
+        "LCE NOTE FROM RYŌSHŪ: 'S.P.I.K.E. — Surprisingly Potent Intensity, Kid. Excellent.'",
       bestSynergy: "ryoshu",
       worstSynergy: "outis",
       metrics: [
-        { label: "Dante Headache Index", value: 49 },
-        { label: "Latent Berserk Potential", value: 94 },
-        { label: "HR Incident Probability", value: 36 }
+        { label: "Mirror Sync Stability", value: 71 },
+        { label: "Latent Awakening Spike", value: 96 },
+        { label: "E.G.O. Corrosion Risk", value: 84 }
       ]
     },
 
@@ -421,26 +462,30 @@ window.LIMBUS_DATA = {
       epithet: "The Ruthlessly Sycophantic Tactician",
       sinAffinity: "Pride / Sloth",
       accentColor: "#6d8f66",
-      seat: "Front Row — Exactly Two Inches Behind the Executive Manager",
-      quote: "“An impeccable assessment, Executive Manager! Clearly this candidate possesses tactical genius!”",
+      identityTitle: "[000] Classified Strategist of the Long March",
+      egoRisk: "HE",
+      egoTitle: "Hollow Horse — Unforgiven Orders",
+      corrosionWarning: "CORROSION RISK (-45 SP): Subject assumes unilateral command of the bus, redacts mission transcripts, and issues ruthless flanking drills.",
+      extractionTier: "Uptie IV · Tactical Commander · 7 Pages Redacted",
+      quote: "“A peerless extraction, Executive Manager! This Identity shall secure total victory!”",
       fullImage: "https://static.wikia.nocookie.net/limbuscompany/images/3/32/LCB_Sinner_Outis_Full.png/revision/latest?cb=20230325001935",
       idPhoto: "https://static.wikia.nocookie.net/limbuscompany/images/3/37/LCB_Sinner_Outis.png/revision/latest?cb=20230310193822",
       profileImage: "https://static.wikia.nocookie.net/limbuscompany/images/a/a1/LCB_Sinner_Outis_Profile.png/revision/latest?cb=20230309063733",
       iconImage: "https://static.wikia.nocookie.net/limbuscompany/images/1/17/Outis_Icon.png/revision/latest?cb=20230310044149",
       personality:
-        "Disciplined, shrewd, and perpetually three moves ahead on the tactical chessboard. You respect decisive leadership, have zero tolerance for sloppy amateurism, and know exactly how to navigate institutional politics—even if your peers occasionally wonder what classified secrets are in your resume.",
-      verdictStamp: "PROMOTION PENDING",
-      verdictHeadline: "Management Verdict: Aggressively Competent & Suspiciously Flattering",
+        "Disciplined, shrewd, and perpetually calculating three turns ahead on the tactical board. You respect decisive execution, despise sloppy improvisation, and guard your real history behind immaculate professionalism and relentless mission focus.",
+      verdictStamp: "FILE REDACTED",
+      verdictHeadline: "LCE Verdict: Hyper-Efficient Commander Extraction (Past Clearance: Classified)",
       verdictBody:
-        "Outis immediately drafted a 14-page operational doctrine welcoming you to the vanguard—and subtly checked your background file twice. Together you'll run the tightest strategic operation on Mephistopheles, flatter the Executive Manager shamelessly, and terrify slackers into compliance.",
+        "Half the Mirror World origin log came back inked out in solid black bars—which LCE considers a promising sign of veteran utility. This Identity/E.G.O. dominates clash control and punishes disorganized targets, while aggressively complimenting upper management between strikes.",
       hrMemo:
-        "MEMO FROM LCB BACKGROUND CHECKS: 'Seven pages of this pairing's prior service record are redacted in black ink. Carry on.'",
+        "LCE NOTE FROM BACKGROUND AUDIT: 'We attempted to trace the Mirror World this Identity came from. Our terminal replied [ACCESS DENIED]. Deploy anyway.'",
       bestSynergy: "meursault",
       worstSynergy: "rodion",
       metrics: [
-        { label: "Dante Headache Index", value: 29 },
-        { label: "Manager Flattery Output", value: 100 },
-        { label: "HR Incident Probability", value: 33 }
+        { label: "Mirror Sync Stability", value: 93 },
+        { label: "Tactical Ruthlessness", value: 97 },
+        { label: "E.G.O. Corrosion Risk", value: 34 }
       ]
     },
 
@@ -451,26 +496,30 @@ window.LIMBUS_DATA = {
       epithet: "The Exhausted Veteran Survivor",
       sinAffinity: "Sloth / Gluttony",
       accentColor: "#a67c52",
-      seat: "Back Aisle — Slouched Next to the Emergency Exit With Pablo",
-      quote: "“Look, buddy, we survived another workday without losing our minds. I call that a win.”",
+      identityTitle: "[000] Shell-Scarred Rearguard",
+      egoRisk: "TETH",
+      egoTitle: "Residual Metamorphosis",
+      corrosionWarning: "CORROSION RISK (-45 SP): Subject exhales wearily, mutates just enough to terrify HR, and keeps holding the front line anyway.",
+      extractionTier: "Uptie IV · Self-Sustain Survivor · Veteran Grit",
+      quote: "“Look, I didn't ask to pull another Mirror Identity—but hey, at least we're still standing.”",
       fullImage: "https://static.wikia.nocookie.net/limbuscompany/images/a/a2/LCB_Sinner_Gregor_Full.png/revision/latest?cb=20230325001935",
       idPhoto: "https://static.wikia.nocookie.net/limbuscompany/images/6/6c/LCB_Sinner_Gregor.png/revision/latest?cb=20230310193714",
       profileImage: "https://static.wikia.nocookie.net/limbuscompany/images/2/2a/LCB_Sinner_Gregor_Profile.png/revision/latest?cb=20230309063745",
       iconImage: "https://static.wikia.nocookie.net/limbuscompany/images/a/ad/Gregor_Icon.png/revision/latest?cb=20230310044208",
       personality:
-        "Warm, self-deprecating, and quietly resilient in the way only seasoned survivors understand. You don't chase glory or corporate buzzwords—you just crack a dry joke, look out for the rookies, and keep showing up reliably even when you're running on stale coffee and sheer stubborn kindness.",
-      verdictStamp: "RELUCTANTLY RELIABLE",
-      verdictHeadline: "Management Verdict: Designated Chill Older Sibling of Mephistopheles",
+        "Self-deprecating, quietly resilient, and grounded in hard-earned empathy. You don't chase flashy titles or grand myths—you crack a dry joke to cut the dread, absorb the hits so rookies don't have to, and somehow keep clocking in intact.",
+      verdictStamp: "SURVIVOR GRADE",
+      verdictHeadline: "LCE Verdict: Unkillable Sustainer Identity (Chronic Fatigue Included)",
       verdictBody:
-        "Congratulations—you matched with the single most down-to-earth guy on this nightmare bus. Expect smoke-break venting sessions, genuinely solid life advice, and mutual bewilderment over how either of you ended up signing a Limbus Company contract. Pablo approves of you immediately.",
+        "Even when the Mirror Engine flickered, this extraction simply shrugged and stepped out ready for the shift. Expect rugged self-healing passives, reliable clutch survivability, and a mild aura of weary older-sibling reassurance that stops the rest of the team from snapping.",
       hrMemo:
-        "MEMO FROM HR WELLNESS: 'Subjects are reminded that sighing loudly during morning briefings does not count as cardio.'",
+        "LCE NOTE FROM HR WELLNESS: 'Extraction exhibits unusually high endurance and a persistent phantom scent of cheap tobacco. Pablo rated it 10/10.'",
       bestSynergy: "rodion",
       worstSynergy: "outis",
       metrics: [
-        { label: "Dante Headache Index", value: 24 },
-        { label: "Weary Older-Bro Energy", value: 99 },
-        { label: "HR Incident Probability", value: 21 }
+        { label: "Mirror Sync Stability", value: 90 },
+        { label: "Hard-Earned Endurance", value: 99 },
+        { label: "E.G.O. Corrosion Risk", value: 26 }
       ]
     }
   },
@@ -778,7 +827,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_IX_Stage_Select_BG.png?5fe26f",
       prompt:
         "One blank line remains at the bottom of Form 13-B: 'Personal principle you hold onto when the odds turn impossible.' What do you scrawl in red ink?",
-      hrNote: "Final Check: Signing below confirms you accept whichever Sinner HR assigns you—no transfers.",
+      hrNote: "Final Check: Signing below authorizes LCE to extract your Mirror Identity or E.G.O. without royalties.",
       options: [
         {
           key: "A",

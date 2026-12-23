@@ -108,6 +108,7 @@
 
     // Result Elements
     resultCard: document.getElementById("result-card"),
+    resultExtractionClass: document.getElementById("result-extraction-class"),
     resultSplashImg: document.getElementById("result-splash-img"),
     resultResonancePill: document.getElementById("result-resonance-pill"),
     resultIdPhoto: document.getElementById("result-id-photo"),
@@ -120,6 +121,11 @@
     resultSinnerEpithet: document.getElementById("result-sinner-epithet"),
     resultSinnerQuote: document.getElementById("result-sinner-quote"),
     resultStamp: document.getElementById("result-stamp"),
+    resultManifestPill: document.getElementById("result-manifest-pill"),
+    resultPolarityTag: document.getElementById("result-polarity-tag"),
+    resultDesignation: document.getElementById("result-designation"),
+    resultDirectionCopy: document.getElementById("result-direction-copy"),
+    resultCorrosionNote: document.getElementById("result-corrosion-note"),
     resultPersonality: document.getElementById("result-personality"),
     resultVerdictHeadline: document.getElementById("result-verdict-headline"),
     resultVerdictBody: document.getElementById("result-verdict-body"),
@@ -575,8 +581,66 @@
     });
 
     const top = ranked[0];
+    const second = ranked[1];
+    const winner = DATA.sinners[top.id];
     // Theoretical max per Sinner is 20 pts; map top match realistically to 78%–99%
     const topResonance = Math.min(99, Math.max(78, Math.round(74 + (top.score / 20) * 25)));
+
+    // Compute Mirror Extraction Mode: Identity [000] vs E.G.O., plus Direction Polarity
+    const scoreGap = top.score - (second ? second.score : 0);
+    const isEgo = scoreGap <= 1;
+    const sinnerExtractsYou =
+      top.secondary >= 2 || (top.secondary === 1 && ((second ? second.score : 0) + patternHash) % 2 === 1);
+
+    const subjectName = state.candidateName || "Candidate";
+    const subjectPossessive = state.candidateName ? `${state.candidateName}'s` : "your";
+    let extraction;
+
+    if (!isEgo && !sinnerExtractsYou) {
+      extraction = {
+        kind: "IDENTITY",
+        isEgo: false,
+        direction: "CANDIDATE_WEARS_SINNER",
+        headerClass: "MIRROR EXTRACTION // [000] IDENTITY",
+        manifestPill: "[000] IDENTITY EXTRACTION",
+        polarityTag: `YOU ⇄ WEAR NO. ${winner.number}'S IDENTITY`,
+        designation: `${winner.identityTitle}${state.candidateName ? ` — ${state.candidateName}` : ""}`,
+        directionCopy: `Mirror World sync locked. Mephistopheles projects ${state.candidateName || "you"} onto the field wearing ${winner.name}'s [000] Identity—channeling their instincts, combat rhythm, and temperament directly through your own body.`
+      };
+    } else if (!isEgo && sinnerExtractsYou) {
+      extraction = {
+        kind: "IDENTITY",
+        isEgo: false,
+        direction: "SINNER_WEARS_CANDIDATE",
+        headerClass: "REVERSE MIRROR // [000] IDENTITY",
+        manifestPill: "[000] REVERSE IDENTITY",
+        polarityTag: `NO. ${winner.number} ⇄ EXTRACTS YOUR IDENTITY`,
+        designation: `[000] Mirror-World "${subjectName}" — ${winner.name}`,
+        directionCopy: `Reverse extraction triggered! Instead of you stepping into their shoes, ${winner.name} pulled ${subjectPossessive} Mirror World self straight out of Mephistopheles—stepping onto the battlefield wearing your habits, worldview, and questionable instincts.`
+      };
+    } else if (isEgo && !sinnerExtractsYou) {
+      extraction = {
+        kind: "EGO",
+        isEgo: true,
+        direction: "CANDIDATE_MANIFESTS_SINNER",
+        headerClass: `E.G.O. MANIFESTATION // [${winner.egoRisk}]`,
+        manifestPill: `[${winner.egoRisk}] E.G.O. RESONANCE`,
+        polarityTag: `YOU ⇄ MANIFEST NO. ${winner.number}'S E.G.O.`,
+        designation: `E.G.O. [${winner.egoRisk}] — ${winner.egoTitle}`,
+        directionCopy: `Wavelength turbulence exceeded Identity tolerances! Rather than merely wearing ${winner.name}'s Identity, ${state.candidateName || "you"} manifest their raw psyche directly as an active [${winner.egoRisk}] E.G.O.—immense power paired with volatile Sanity swings.`
+      };
+    } else {
+      extraction = {
+        kind: "EGO",
+        isEgo: true,
+        direction: "SINNER_MANIFESTS_CANDIDATE",
+        headerClass: `REVERSE E.G.O. // [${winner.egoRisk}]`,
+        manifestPill: `[${winner.egoRisk}] REVERSE E.G.O.`,
+        polarityTag: `NO. ${winner.number} ⇄ MANIFESTS YOUR E.G.O.`,
+        designation: `${winner.name} — E.G.O. [${winner.egoRisk}] "${winner.egoTitle}"`,
+        directionCopy: `Anomalous Mirror feedback! ${winner.name} resonated so sharply with your evaluation answers that Mephistopheles crystallized ${subjectPossessive} psyche into a [${winner.egoRisk}] E.G.O. equipped directly onto them. Dante has pre-queued a clock rewind just in case.`
+      };
+    }
 
     const top3 = ranked.slice(0, 3).map((entry, idx) => {
       let pct;
@@ -594,8 +658,9 @@
     });
 
     return {
-      winner: DATA.sinners[top.id],
+      winner,
       resonance: topResonance,
+      extraction,
       top3,
       ranked
     };
@@ -656,12 +721,14 @@
     el.resultEmblemImg.src = resolveImgUrl(s.iconImage);
     el.resultEmblemImg.alt = `${s.name} Emblem`;
 
-    el.resultResonancePill.textContent = `${result.resonance}% RESONANCE`;
+    const ex = result.extraction;
+    el.resultExtractionClass.textContent = ex.headerClass;
+    el.resultResonancePill.textContent = `${result.resonance}% SYNC`;
     el.resultIdSerial.textContent = `LCB-${s.number}`;
 
     const candidateLabel = state.candidateName
-      ? `CANDIDATE: ${state.candidateName.toUpperCase()} // MATCH CONFIRMED`
-      : "CANDIDATE EVALUATION COMPLETE // MATCH CONFIRMED";
+      ? `SUBJECT: ${state.candidateName.toUpperCase()} // ${ex.polarityTag}`
+      : `MIRROR EXTRACTION LOCKED // ${ex.polarityTag}`;
     el.resultCandidateLine.textContent = candidateLabel;
 
     el.resultSinnerNumber.textContent = `SINNER NO. ${s.number}`;
@@ -671,12 +738,21 @@
     el.resultSinnerQuote.textContent = s.quote;
     el.resultStamp.textContent = s.verdictStamp;
 
+    // Identity / E.G.O. Extraction Manifest Box
+    const manifestBox = el.resultManifestPill.closest(".extraction-manifest-box");
+    if (manifestBox) manifestBox.classList.toggle("is-ego", ex.isEgo);
+    el.resultManifestPill.textContent = ex.manifestPill;
+    el.resultPolarityTag.textContent = ex.polarityTag;
+    el.resultDesignation.textContent = ex.designation;
+    el.resultDirectionCopy.textContent = ex.directionCopy;
+    el.resultCorrosionNote.textContent = s.corrosionWarning;
+
     // Main Dossier Copy
     el.resultPersonality.textContent = s.personality;
     el.resultVerdictHeadline.textContent = s.verdictHeadline;
     el.resultVerdictBody.textContent = s.verdictBody;
     el.resultHrMemo.textContent = s.hrMemo;
-    el.resultSeat.textContent = s.seat;
+    el.resultSeat.textContent = s.extractionTier;
 
     // Telemetry Metrics Bars
     el.resultMetrics.innerHTML = "";
@@ -699,8 +775,8 @@
     const worst = DATA.sinners[s.worstSynergy];
     el.resultSynergy.innerHTML = "";
     [
-      { sinner: best, tag: "Best Synergy", cls: "good" },
-      { sinner: worst, tag: "HR Caution", cls: "bad" }
+      { sinner: best, tag: "Optimal Threadspin", cls: "good" },
+      { sinner: worst, tag: "Corrosion Hazard", cls: "bad" }
     ].forEach(({ sinner, tag, cls }) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -774,21 +850,22 @@
   /* ==================== COPY RESULT VERDICT ==================== */
   async function copyResultToClipboard() {
     if (!state.lastResult) return;
-    const { winner, resonance, top3 } = state.lastResult;
-    const who = state.candidateName ? `Candidate: ${state.candidateName}\n` : "";
+    const { winner, resonance, extraction, top3 } = state.lastResult;
+    const who = state.candidateName ? `Subject: ${state.candidateName}\n` : "";
     const runners = top3
       .slice(1)
       .map((r) => `${r.sinner.name} (${r.percent}%)`)
       .join(", ");
 
     const summary = [
-      "=== LIMBUS COMPANY // FORM 13-B VERDICT ===",
-      `${who}Matched Sinner: No. ${winner.number} ${winner.name} — "${winner.epithet}"`,
-      `Resonance Score: ${resonance}% [${winner.verdictStamp}]`,
-      `Sin Affinity: ${winner.sinAffinity}`,
+      "=== LIMBUS COMPANY // MIRROR EXTRACTION TICKET (FORM 13-B) ===",
+      `${who}Vessel Match: Sinner No. ${winner.number} ${winner.name} (${resonance}% Sync)`,
+      `Extraction: ${extraction.manifestPill} — ${extraction.designation}`,
+      `Polarity: ${extraction.polarityTag}`,
+      `Sin Affinity: ${winner.sinAffinity} | Stamp: [${winner.verdictStamp}]`,
       `Verdict: ${winner.verdictHeadline}`,
-      `Runner-ups: ${runners}`,
-      "Submitted for Vergilius's reluctant review."
+      `Secondary Wavelengths: ${runners}`,
+      "Logged by LCE Diagnostics. No Mirror royalties guaranteed."
     ].join("\n");
 
     try {
