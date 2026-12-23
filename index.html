@@ -496,7 +496,7 @@
     </div>
   </div>
 
-  <!-- Sinner Detail Preview Modal (when clicking a card in Archive) -->
+  <!-- Sinner Detail Preview Modal (when clicking a card in Archive or Intro Strip) -->
   <div class="modal-backdrop modal-backdrop-top" id="sinner-preview-modal" hidden role="dialog" aria-modal="true"
     aria-labelledby="preview-sinner-name">
     <div class="modal-panel modal-panel-sm">
@@ -505,16 +505,47 @@
       <div class="preview-banner">
         <img src="" alt="" id="preview-splash-img" />
         <div class="preview-banner-scrim"></div>
-        <div class="preview-banner-title">
-          <span class="sinner-num-badge" id="preview-sinner-num">NO. 01</span>
-          <h3 id="preview-sinner-name">Yi Sang</h3>
-          <p id="preview-sinner-epithet"></p>
+        <div class="preview-banner-bottom">
+          <div class="preview-id-thumb">
+            <img src="" alt="" id="preview-id-img" />
+            <span class="preview-id-code" id="preview-id-code">LCB-01</span>
+          </div>
+          <div class="preview-banner-title">
+            <span class="sinner-num-badge" id="preview-sinner-num">NO. 01</span>
+            <h3 id="preview-sinner-name">Yi Sang</h3>
+            <p id="preview-sinner-epithet"></p>
+          </div>
         </div>
       </div>
       <div class="preview-body">
-        <blockquote class="result-quote" id="preview-sinner-quote"></blockquote>
-        <p class="dossier-prose" id="preview-sinner-bio"></p>
-        <div class="hr-memo-strip" id="preview-sinner-memo"></div>
+        <blockquote class="result-quote preview-quote" id="preview-sinner-quote"></blockquote>
+
+        <div class="preview-details-grid">
+          <div class="preview-col">
+            <div class="mono-tag">MIRROR VESSEL PROFILE</div>
+            <p class="dossier-prose" id="preview-sinner-bio"></p>
+            <div class="hr-memo-strip" id="preview-sinner-memo"></div>
+          </div>
+
+          <div class="preview-col preview-extraction-specs">
+            <div class="preview-spec-card">
+              <span class="mono-micro">EXTRACTION IDENTITY</span>
+              <div class="preview-spec-val" id="preview-sinner-id-title"></div>
+            </div>
+            <div class="preview-spec-card is-ego">
+              <span class="mono-micro" id="preview-sinner-ego-label">E.G.O. MANIFESTATION</span>
+              <div class="preview-spec-val" id="preview-sinner-ego-title"></div>
+            </div>
+            <div class="corrosion-warning-line" id="preview-sinner-corrosion"></div>
+            <div class="preview-tier-line mono-micro" id="preview-sinner-tier"></div>
+          </div>
+        </div>
+
+        <div class="preview-nav-bar">
+          <button type="button" class="btn-ghost" id="btn-preview-prev">← Previous Sinner</button>
+          <span class="mono-micro" id="preview-nav-counter">01 / 12</span>
+          <button type="button" class="btn-ghost" id="btn-preview-next">Next Sinner →</button>
+        </div>
       </div>
     </div>
   </div>

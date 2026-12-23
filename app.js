@@ -34,6 +34,7 @@
     optionOrders: [], // per-question shuffled display order of original option indices
     isTransitioning: false,
     lastResult: null,
+    previewSinnerId: null,
     disclaimerIndex: 0,
     processingTimers: []
   };
@@ -146,12 +147,22 @@
     previewModal: document.getElementById("sinner-preview-modal"),
     btnClosePreview: document.getElementById("btn-close-preview"),
     previewSplashImg: document.getElementById("preview-splash-img"),
+    previewIdImg: document.getElementById("preview-id-img"),
+    previewIdCode: document.getElementById("preview-id-code"),
     previewSinnerNum: document.getElementById("preview-sinner-num"),
     previewSinnerName: document.getElementById("preview-sinner-name"),
     previewSinnerEpithet: document.getElementById("preview-sinner-epithet"),
     previewSinnerQuote: document.getElementById("preview-sinner-quote"),
     previewSinnerBio: document.getElementById("preview-sinner-bio"),
     previewSinnerMemo: document.getElementById("preview-sinner-memo"),
+    previewSinnerIdTitle: document.getElementById("preview-sinner-id-title"),
+    previewSinnerEgoLabel: document.getElementById("preview-sinner-ego-label"),
+    previewSinnerEgoTitle: document.getElementById("preview-sinner-ego-title"),
+    previewSinnerCorrosion: document.getElementById("preview-sinner-corrosion"),
+    previewSinnerTier: document.getElementById("preview-sinner-tier"),
+    btnPreviewPrev: document.getElementById("btn-preview-prev"),
+    btnPreviewNext: document.getElementById("btn-preview-next"),
+    previewNavCounter: document.getElementById("preview-nav-counter"),
 
     toast: document.getElementById("toast")
   };
@@ -960,10 +971,17 @@
   function openSinnerPreview(id) {
     const s = DATA.sinners[id];
     if (!s) return;
+    state.previewSinnerId = id;
+    const idx = SINNER_ORDER.indexOf(id);
 
     attachFallback(el.previewSplashImg, s.name, s.accentColor);
     el.previewSplashImg.src = resolveImgUrl(s.fullImage);
     el.previewSplashImg.alt = `${s.name} Splash Art`;
+
+    attachFallback(el.previewIdImg, `NO. ${s.number}`, s.accentColor);
+    el.previewIdImg.src = resolveImgUrl(s.idPhoto);
+    el.previewIdImg.alt = `${s.name} LCB ID Portrait`;
+    el.previewIdCode.textContent = `LCB-${s.number}`;
 
     el.previewSinnerNum.textContent = `SINNER NO. ${s.number} · ${s.sinAffinity.toUpperCase()}`;
     el.previewSinnerName.textContent = s.name;
@@ -972,8 +990,23 @@
     el.previewSinnerBio.textContent = s.personality;
     el.previewSinnerMemo.textContent = s.hrMemo;
 
+    el.previewSinnerIdTitle.textContent = s.identityTitle;
+    el.previewSinnerEgoLabel.textContent = `E.G.O. MANIFESTATION // [${s.egoRisk}]`;
+    el.previewSinnerEgoTitle.textContent = s.egoTitle;
+    el.previewSinnerCorrosion.textContent = s.corrosionWarning;
+    el.previewSinnerTier.textContent = `EXTRACTION PROTOCOL: ${s.extractionTier}`;
+    el.previewNavCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${SINNER_ORDER.length}`;
+
     el.previewModal.hidden = false;
     document.body.style.overflow = "hidden";
+  }
+
+  function stepSinnerPreview(delta) {
+    if (!state.previewSinnerId) return;
+    const idx = SINNER_ORDER.indexOf(state.previewSinnerId);
+    const nextIdx = (idx + delta + SINNER_ORDER.length) % SINNER_ORDER.length;
+    audio.playTick();
+    openSinnerPreview(SINNER_ORDER[nextIdx]);
   }
 
   function closeSinnerPreview() {
@@ -1059,6 +1092,8 @@
     el.btnResultArchive.addEventListener("click", openArchiveModal);
     el.btnCloseArchive.addEventListener("click", closeArchiveModal);
     el.btnClosePreview.addEventListener("click", closeSinnerPreview);
+    el.btnPreviewPrev.addEventListener("click", () => stepSinnerPreview(-1));
+    el.btnPreviewNext.addEventListener("click", () => stepSinnerPreview(1));
 
     el.archiveModal.addEventListener("click", (e) => {
       if (e.target === el.archiveModal) closeArchiveModal();
@@ -1074,6 +1109,19 @@
         if (!el.previewModal.hidden) return closeSinnerPreview();
         if (!el.archiveModal.hidden) return closeArchiveModal();
         if (!el.audioDrawer.hidden) return setAudioDrawerOpen(false);
+      }
+
+      if (!el.previewModal.hidden) {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepSinnerPreview(-1);
+          return;
+        }
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepSinnerPreview(1);
+          return;
+        }
       }
 
       // Skip shortcuts if typing or modal open
