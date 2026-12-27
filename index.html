@@ -474,7 +474,47 @@
                 <span class="mono-tag crimson unified-reaction-kicker" id="result-reaction-tag">SINNER REACTION</span>
                 <h4 class="verdict-headline" id="result-verdict-headline"></h4>
                 <p class="dossier-prose" id="result-verdict-body"></p>
-                <blockquote class="sinner-reaction-quote" id="result-hr-memo"></blockquote>
+
+                <div class="sinner-dialogue-box" id="result-dialogue-box">
+                  <div class="dialogue-speaker-bar">
+                    <div class="dialogue-speaker-id">
+                      <img src="" alt="" class="dialogue-avatar" id="result-dialogue-avatar" />
+                      <div class="dialogue-speaker-meta">
+                        <div class="dialogue-name-row">
+                          <span class="dialogue-speaker-name" id="result-dialogue-speaker">NO. 01 YI SANG</span>
+                          <span class="dialogue-context-pill" id="result-dialogue-context">FIRST REACTION</span>
+                        </div>
+                        <span class="dialogue-recipient mono-micro" id="result-dialogue-recipient">MIRROR DIALOGUE</span>
+                      </div>
+                    </div>
+                    <button type="button" class="voice-chip-btn dialogue-voice-btn" id="btn-dialogue-voice"
+                      title="Play matching official Sinner voiceline">
+                      <span class="voice-chip-icon" aria-hidden="true">▶</span>
+                      <span>Voice</span>
+                    </button>
+                  </div>
+
+                  <div class="dialogue-stage-body" id="result-dialogue-stage">
+                    <p class="dialogue-action-note" id="result-dialogue-action"></p>
+                    <blockquote class="sinner-reaction-quote" id="result-hr-memo"></blockquote>
+                  </div>
+
+                  <div class="dialogue-prompt-bar" id="result-dialogue-prompts" role="tablist"
+                    aria-label="Talk with matched Sinner">
+                    <button type="button" class="dialogue-prompt-chip is-active" role="tab" aria-selected="true"
+                      data-dialogue-tab="reaction" id="btn-dialogue-reaction">
+                      First Reaction
+                    </button>
+                    <button type="button" class="dialogue-prompt-chip" role="tab" aria-selected="false"
+                      data-dialogue-tab="combat" id="btn-dialogue-combat">
+                      Field Advice
+                    </button>
+                    <button type="button" class="dialogue-prompt-chip" role="tab" aria-selected="false"
+                      data-dialogue-tab="cabin" id="btn-dialogue-cabin">
+                      On the Bus
+                    </button>
+                  </div>
+                </div>
               </div>
             </section>
           </div>

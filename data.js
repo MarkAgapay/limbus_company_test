@@ -213,7 +213,34 @@ window.LIMBUS_DATA = {
       hrMemo:
         "YI SANG: \"To share a reflection with one of like mind is no small comfort. Pray handle my wings with care, as I shall thine.\"",
       weakestSyncLine:
-        "\"Our reflections scarcely overlap at all. Still, a quiet nod across the mirror is pleasant enough.\""
+        "\"Our reflections scarcely overlap at all. Still, a quiet nod across the mirror is pleasant enough.\"",
+      interactions: {
+        action: "Tilts his head toward the faint shimmer of the Mirror, fingers resting lightly over his coat lapel.",
+        modeLines: {
+          CANDIDATE_WEARS_SINNER:
+            "\"To share a reflection with one of like mind is no small comfort. Pray handle my wings with care, as I shall thine.\"",
+          SINNER_WEARS_CANDIDATE:
+            "\"How wondrous... to walk a mile wearing thy reflection instead of mine. Thy quiet habits sit far more gently upon my shoulders than I expected.\"",
+          CANDIDATE_MANIFESTS_SINNER:
+            "\"Thou hast drawn forth the glass itself as an E.G.O. Should the shards grow too sharp against thy mind, breathe slowly and look beyond the reflection.\"",
+          SINNER_MANIFESTS_CANDIDATE:
+            "\"Mephistopheles hath woven thy resolve directly into an E.G.O. around me. It feels strangely luminous... truly, this is ideal.\""
+        },
+        combatPrompt: "Ask for field advice",
+        combatAction: "Traces a quiet line in the air as faint mirror fragments catch the cabin light.",
+        combatReply:
+          "\"Do not rush to strike merely because the clamor grows loud. Watch the spaces between movements; every foe reveals a fracture when thou remainest still enough to see it.\"",
+        cabinPrompt: "Sit together on the bus",
+        cabinAction: "Gestures softly toward the empty window seat beside him, already half lost in thought.",
+        cabinReply:
+          "\"Should the others grow overly boisterous, thou art welcome to share this window. We need not speak at all, though I would not mind hearing what thou thinkest of the passing clouds.\"",
+        weakestAction: "Gazes calmly at the readout, blinks once, and offers a polite, faintly wistful bow.",
+        weakestReason: "Your instincts lean far away from his still, inward looking melancholy.",
+        weakestFollowupPrompt: "Ask if he minds",
+        weakestFollowupAction: "A small, genuine smile touches the corner of his mouth.",
+        weakestFollowupLine:
+          "\"Not in the slightest. A mirror that only shows familiar shapes grows dull; differing minds keep the bus from drifting into stillness.\""
+      }
     },
 
     faust: {
@@ -252,7 +279,34 @@ window.LIMBUS_DATA = {
       hrMemo:
         "FAUST: \"An unexpectedly tidy resonance. Faust approves of this pairing, provided you do not attempt to ask follow-up questions.\"",
       weakestSyncLine:
-        "\"Zero overlap detected. Faust strongly recommends you stay away from her Mirror controls, for everyone's sake.\""
+        "\"Zero overlap detected. Faust strongly recommends you stay away from her Mirror controls, for everyone's sake.\"",
+      interactions: {
+        action: "Reviews the telemetry slate with calm precision, not a single hair out of place.",
+        modeLines: {
+          CANDIDATE_WEARS_SINNER:
+            "\"An unexpectedly tidy resonance. Faust approves of this pairing, provided you do not attempt to ask unnecessary questions.\"",
+          SINNER_WEARS_CANDIDATE:
+            "\"Intriguing. Extracting your Identity yielded remarkably clean cognitive pathways. Faust finds your worldview efficient, if occasionally sentimental.\"",
+          CANDIDATE_MANIFESTS_SINNER:
+            "\"Manifesting Faust's E.G.O. requires composure above standard limits. Keep your calculations steady; the Gesellschaft is observing with mild interest.\"",
+          SINNER_MANIFESTS_CANDIDATE:
+            "\"Faust did not expect Mephistopheles to crystallize your psyche into an E.G.O. of this caliber. Naturally, Faust has already mastered its parameters.\""
+        },
+        combatPrompt: "Ask for tactical guidance",
+        combatAction: "Closes the clipboard with a crisp snap and meets your gaze evenly.",
+        combatReply:
+          "\"Panic is merely poor arithmetic. Identify the decisive clash, ignore theatrical distractions, and allow the others to absorb the noise while you finish the equation.\"",
+        cabinPrompt: "Ask about Mephistopheles",
+        cabinAction: "Glances toward the humming engine compartment with quiet, unmistakable pride.",
+        cabinReply:
+          "\"You may observe the cabin systems from a respectful distance. Touching the dials without authorization remains prohibited, though Faust may permit you to pour the tea.\"",
+        weakestAction: "Sets the file down neatly without looking up, radiating serene disapproval.",
+        weakestReason: "Your spontaneous choices clashed sharply with her calculated detachment.",
+        weakestFollowupPrompt: "Defend your instincts",
+        weakestFollowupAction: "Tilts her head a fraction of an inch with a faint, unreadable smirk.",
+        weakestFollowupLine:
+          "\"Unpredictable variables do have occasional utility on the battlefield. Just kindly conduct your improvising at least three meters away from the engine.\""
+      }
     },
 
     don: {
@@ -291,7 +345,34 @@ window.LIMBUS_DATA = {
       hrMemo:
         "DON QUIXOTE: \"HUZZAH!! A SOUL OF TRUE NOBLE FIRE! Together our Identity shall shine like the grandest Fixer tales of old!\"",
       weakestSyncLine:
-        "\"WHAT?! Thou sharest no heroic wavelength with mine?! Worry not, citizen, I shall still defend thy honor from afar!\""
+        "\"WHAT?! Thou sharest no heroic wavelength with mine?! Worry not, citizen, I shall still defend thy honor from afar!\"",
+      interactions: {
+        action: "Leaps straight out of her seat, eyes sparkling as she raises her lance toward the bus ceiling.",
+        modeLines: {
+          CANDIDATE_WEARS_SINNER:
+            "\"HUZZAH!! A SOUL OF TRUE NOBLE FIRE! Together our Identity shall shine like the grandest Fixer tales of old!\"",
+          SINNER_WEARS_CANDIDATE:
+            "\"OH, MOST MARVELOUS MIRACLE! To don THY gallant Identity and stride forth in thy boots! Pray tell, dost thou possess a signature battle cry I must memorize?!\"",
+          CANDIDATE_MANIFESTS_SINNER:
+            "\"BEHOLD!! Thou hast awakened mine very E.G.O.! Raise thy shining lance high and fear neither towering giants nor Vergilius's ominous glaring!\"",
+          SINNER_MANIFESTS_CANDIDATE:
+            "\"BY THE RED MIST'S GLORY! Thine own spirit hath forged an E.G.O. right into mine hands! I swear upon every badge on my coat to wield it with utmost valor!\""
+        },
+        combatPrompt: "Ask for heroic battle tips",
+        combatAction: "Strikes a dramatic pose in the middle of the aisle, narrowly missing Meursault's shoulder.",
+        combatReply:
+          "\"First, announce thy righteous cause at maximum volume! Second, never falter when charging villainy! Third, should thy footing slip, declare it an intentional acrobatic feint!\"",
+        cabinPrompt: "Trade Fixer stories",
+        cabinAction: "Produces a stack of slightly crumpled Fixer magazines from nowhere and grins ear to ear.",
+        cabinReply:
+          "\"Sit right here, comrade! I have sorted my prized Fixer autographs by dramatic cape length, and after dinner we shall choreograph our grand entrance pose!\"",
+        weakestAction: "Gasps in theatrical disbelief, clutching her chest before recovering with loud determination.",
+        weakestReason: "Your measured answers kept both feet firmly on the ground instead of charging windmills.",
+        weakestFollowupPrompt: "Calm her down",
+        weakestFollowupAction: "Puffs her cheeks for half a second, then flashes a dazzling thumbs up.",
+        weakestFollowupLine:
+          "\"AHEM! Very well, every noble quest requires a sensible chronicler back at camp! Thou mayest hold my spare Fixer pins while I vanquish evildoers!\""
+      }
     },
 
     ryoshu: {
@@ -330,7 +411,34 @@ window.LIMBUS_DATA = {
       hrMemo:
         "RYŌSHŪ: \"N.B.A. Not Boring At-all. Don't embarrass my blade if you wear this Identity.\"",
       weakestSyncLine:
-        "\"B.O.R.E. Boring, Ordinary, Really Empty. Keep your bland psyche off my Mirror shelf.\""
+        "\"B.O.R.E. Boring, Ordinary, Really Empty. Keep your bland psyche off my Mirror shelf.\"",
+      interactions: {
+        action: "Flicks ash off her cigarette, narrows her crimson eyes at the readout, and lets out a sharp smirk.",
+        modeLines: {
+          CANDIDATE_WEARS_SINNER:
+            "\"N.B.A. Not Boring At all. Don't embarrass my blade if you wear this Identity.\"",
+          SINNER_WEARS_CANDIDATE:
+            "\"Hmph. Wearing your skin isn't half bad. Sharp edges under a quiet coat... I can paint something decent with this.\"",
+          CANDIDATE_MANIFESTS_SINNER:
+            "\"Tch. You pulled my E.G.O. straight out of the brush. Commit to every stroke; half measures ruin the canvas.\"",
+          SINNER_MANIFESTS_CANDIDATE:
+            "\"Not bad. Your psyche burned cleanly into an E.G.O. on my grip. S.C.A.M. Surprisingly Crisp Artistic Material.\""
+        },
+        combatPrompt: "Ask about her technique",
+        combatAction: "Rests her thumb against the hilt of her odachi, still sheathed, with casual lethality.",
+        combatReply:
+          "\"Stop overthinking the opener. Find the ugliest line in their stance and cut straight through it until the symmetry sings. Hesitate and you're wallpaper.\"",
+        cabinPrompt: "Sit near her on the bus",
+        cabinAction: "Leans against the back glass blowing a slow ribbon of smoke toward the ceiling vent.",
+        cabinReply:
+          "\"Sit where you want, just don't chatter like the loud blonde. If you actually understand my abbreviations without begging the kid to translate, maybe I won't throw you out the window.\"",
+        weakestAction: "Glances at your low score for half a second, scoffs, and turns back toward the window.",
+        weakestReason: "Your cautious restraint left almost zero common ground with her ruthless aesthetic.",
+        weakestFollowupPrompt: "Ask Sinclair to translate",
+        weakestFollowupAction: "Blows smoke past her shoulder without even turning her head.",
+        weakestFollowupLine:
+          "\"S.A.F.E. Soft, Average, Forgettable Existence. Relax... boring types usually live longer anyway.\""
+      }
     },
 
     meursault: {
@@ -369,7 +477,34 @@ window.LIMBUS_DATA = {
       hrMemo:
         "MEURSAULT: \"The compatibility rate is sufficient. You do not appear prone to unnecessary panic. This is acceptable.\"",
       weakestSyncLine:
-        "\"Our sync rate is negligible. We have nothing in common. I will now return to my seat.\""
+        "\"Our sync rate is negligible. We have nothing in common. I will now return to my seat.\"",
+      interactions: {
+        action: "Reads the Mirror report from top to bottom at a steady pace, then gives one crisp nod.",
+        modeLines: {
+          CANDIDATE_WEARS_SINNER:
+            "\"The compatibility rate is sufficient. You do not appear prone to unnecessary panic. This is acceptable.\"",
+          SINNER_WEARS_CANDIDATE:
+            "\"I have extracted your Identity. Your habitual posture is slightly tense, yet your decision tree remains clear. I can operate under these parameters.\"",
+          CANDIDATE_MANIFESTS_SINNER:
+            "\"You have manifested my E.G.O. Maintain steady breathing and avoid excessive emotional drift. State when you are ready to proceed.\"",
+          SINNER_MANIFESTS_CANDIDATE:
+            "\"Your psyche has stabilized as an E.G.O. assigned to my frame. Output exceeds baseline projections by 14 percent. I await your directive.\""
+        },
+        combatPrompt: "Request combat instructions",
+        combatAction: "Stands straight with hands folded calmly behind his back, gaze unwavering.",
+        combatReply:
+          "\"Block the primary impact, step inside their reach, and neutralize the threat directly. Avoid shouting explanations at opponents while swinging.\"",
+        cabinPrompt: "Ask what he does off duty",
+        cabinAction: "Checks the exact time on the dashboard clock before answering without inflection.",
+        cabinReply:
+          "\"I sit in row four, observe the road conditions, and conserve energy until the next stop. If you prefer silence during transit, the adjacent seat is unoccupied.\"",
+        weakestAction: "Folds the evaluation sheet precisely along the center line and hands it back.",
+        weakestReason: "Your expressive instincts diverged sharply from his literal, unmoved temperament.",
+        weakestFollowupPrompt: "Ask for a real opinion",
+        weakestFollowupAction: "Pauses for exactly two seconds, utterly unbothered.",
+        weakestFollowupLine:
+          "\"Low compatibility does not imply hostility. It merely indicates we reach the same destination through unrelated methods. That is all.\""
+      }
     },
 
     honglu: {
@@ -408,7 +543,34 @@ window.LIMBUS_DATA = {
       hrMemo:
         "HONG LU: \"Oh, how wonderful! Seeing the world through your eyes sounds ever so lively. Do tell me if my habits feel strange!\"",
       weakestSyncLine:
-        "\"Oh my, we didn't match at all! How refreshing! It must be quite cozy thinking so differently from me.\""
+        "\"Oh my, we didn't match at all! How refreshing! It must be quite cozy thinking so differently from me.\"",
+      interactions: {
+        action: "Claps his hands lightly with a serene smile, his glowing jade eye sparkling with genuine delight.",
+        modeLines: {
+          CANDIDATE_WEARS_SINNER:
+            "\"Oh, how wonderful! Seeing the world through your eyes sounds ever so lively. Do tell me if my habits feel strange!\"",
+          SINNER_WEARS_CANDIDATE:
+            "\"My goodness, stepping into your Mirror Identity feels so delightfully down to earth! Is this really how normal folks budget their lunch money? How charming!\"",
+          CANDIDATE_MANIFESTS_SINNER:
+            "\"Oh my, you brought out my E.G.O. so effortlessly! Try not to let the pretty lights distract you when things start exploding around us, alright?\"",
+          SINNER_MANIFESTS_CANDIDATE:
+            "\"Hehe, your heart shaped itself into such a lovely E.G.O. for me! Even if the bus catches fire again, I'm sure we'll look graceful handling it.\""
+        },
+        combatPrompt: "Ask how he stays calm",
+        combatAction: "Twirls his guandao with effortless grace as if holding a bamboo parasol.",
+        combatReply:
+          "\"When everyone starts panicking, their footsteps get terribly clumsy! Just smile, let the first blow glide past, and nudge them gently off balance. Works like a charm.\"",
+        cabinPrompt: "Chat during bus stops",
+        cabinAction: "Offers you a neatly wrapped candied treat from his sleeve with an airy laugh.",
+        cabinReply:
+          "\"You simply must show me your favorite street snacks at the next District! My family's chefs never served anything on a wooden skewer, and I hear those taste the best.\"",
+        weakestAction: "Tilts his head with a warm, completely unfazed smile as if admiring an unusual teacup.",
+        weakestReason: "Your grounded urgency sat miles apart from his breezy, detached poise.",
+        weakestFollowupPrompt: "Ask if he's teasing",
+        weakestFollowupAction: "Chuckles softly, his expression turning surprisingly sincere for a moment.",
+        weakestFollowupLine:
+          "\"Oh, not at all! People who actually take life seriously always look so interesting to me. Stay just as you are; the City needs folks who still care.\""
+      }
     },
 
     heathcliff: {
@@ -447,7 +609,34 @@ window.LIMBUS_DATA = {
       hrMemo:
         "HEATHCLIFF: \"Tch, fine. Least you don't talk like some posh git. Just don't go pullin' punches if you're usin' my strength.\"",
       weakestSyncLine:
-        "\"Good. Last thing I need is some total stranger stomping around in my head anyway. Stay on your side.\""
+        "\"Good. Last thing I need is some total stranger stomping around in my head anyway. Stay on your side.\"",
+      interactions: {
+        action: "Scowls at the Mirror readout, taps his bat against his shoulder, then cracks a crooked grin.",
+        modeLines: {
+          CANDIDATE_WEARS_SINNER:
+            "\"Tch, fine. Least you don't talk like some posh git. Just don't go pullin' punches if you're usin' my strength.\"",
+          SINNER_WEARS_CANDIDATE:
+            "\"Oi, so I'm the one wearin' YOUR Identity? Bloody hell... alright, fair play, you've actually got more spine than half the lot on this bus.\"",
+          CANDIDATE_MANIFESTS_SINNER:
+            "\"Whoa, hold on... you dragged my whole E.G.O. out? Keep a tight grip on your temper, mate, 'cause once that storm starts it doesn't stop polite.\"",
+          SINNER_MANIFESTS_CANDIDATE:
+            "\"Well I'll be damned. That weird clock bus turned YOUR grit into an E.G.O. right on my bat. Feels heavy... I like it. Let's go bash some heads.\""
+        },
+        combatPrompt: "Ask how to hit harder",
+        combatAction: "Rolls his shoulders and adjusts the strap of his bat with a fierce glint in his eye.",
+        combatReply:
+          "\"Forget all the fancy footwork Ishmael harps on about. Plant your boots, don't blink when they swing, and make sure the next hit lands twice as hard as theirs.\"",
+        cabinPrompt: "Grab a seat nearby",
+        cabinAction: "Kicks his feet off the empty chair next to him and mutters under his breath.",
+        cabinReply:
+          "\"Alright, sit down if you're gonna stand there loomingly. Don't expect polite teatime chatter, though... maybe we can nick some decent grub off Rodion when she isn't lookin'.\"",
+        weakestAction: "Crosses his arms with a loud scoff, glaring sideways at the bottom of the chart.",
+        weakestReason: "Your measured composure clashed head on with his raw, stormfront temper.",
+        weakestFollowupPrompt: "Push back at him",
+        weakestFollowupAction: "Blinks in surprise, then lets out a rough, grudging snort.",
+        weakestFollowupLine:
+          "\"Hmph... alright, at least you've got the nerve to talk back instead of hidin' behind HR forms. Maybe you're not a total snob after all.\""
+      }
     },
 
     ishmael: {
@@ -486,7 +675,34 @@ window.LIMBUS_DATA = {
       hrMemo:
         "ISHMAEL: \"Thank god, someone with common sense. Keep your head straight and check the gear, and we'll sync just fine.\"",
       weakestSyncLine:
-        "\"Honestly? Thank god. Sharing an E.G.O. with someone whose instincts are the exact opposite of mine sounds like a shipwreck.\""
+        "\"Honestly? Thank god. Sharing an E.G.O. with someone whose instincts are the exact opposite of mine sounds like a shipwreck.\"",
+      interactions: {
+        action: "Exhales in genuine relief, double checks your resonance chart, and tucks a loose curl behind her ear.",
+        modeLines: {
+          CANDIDATE_WEARS_SINNER:
+            "\"Thank god, someone with common sense. Keep your head straight and check the gear, and we'll sync just fine.\"",
+          SINNER_WEARS_CANDIDATE:
+            "\"Wait, I'm extracting YOUR Identity? ...Huh. Actually, your habits are shockingly organized. You have no idea how refreshing that is on this bus.\"",
+          CANDIDATE_MANIFESTS_SINNER:
+            "\"You manifested my E.G.O. cleanly, which means you know how to focus. Just promise me you won't let obsession steer you straight into the rocks.\"",
+          SINNER_MANIFESTS_CANDIDATE:
+            "\"Your wavelength anchored right onto me as an E.G.O. Steady footing, clear heading... honestly, it feels like finally sailing with a reliable compass.\""
+        },
+        combatPrompt: "Ask for survival tips",
+        combatAction: "Taps her shield strap and rattles off the essentials like a seasoned first mate.",
+        combatReply:
+          "\"Check your exits before the fight starts, guard the flank nobody else is watching, and never assume the loudest person in the room read the briefing.\"",
+        cabinPrompt: "Plan the next stop",
+        cabinAction: "Spreads a neatly annotated District map across the seat table with a wry sigh.",
+        cabinReply:
+          "\"Finally, someone who won't use the itinerary as origami! Help me pick a supply shop before Don drags everyone into a tourist trap, and coffee's on me.\"",
+        weakestAction: "Pinches the bridge of her nose with a long, exasperated sigh.",
+        weakestReason: "Your freewheeling choices set off every single alarm on her contingency checklist.",
+        weakestFollowupPrompt: "Promise you read the manual",
+        weakestFollowupAction: "Raises one skeptical eyebrow, though the corner of her mouth softens slightly.",
+        weakestFollowupLine:
+          "\"Sure you did. Look, I'll still throw you a lifeline if things go sideways out there, just please don't make me regret it.\""
+      }
     },
 
     rodion: {
@@ -525,7 +741,34 @@ window.LIMBUS_DATA = {
       hrMemo:
         "RODION: \"Heya, partner! Now THAT is a match with style! Come on, let's celebrate before Accounting notices!\"",
       weakestSyncLine:
-        "\"Aww, dead last? Don't take it personally, pal! Means we'd probably ruin each other's luck at the table anyway.\""
+        "\"Aww, dead last? Don't take it personally, pal! Means we'd probably ruin each other's luck at the table anyway.\"",
+      interactions: {
+        action: "Grins wide, slings a friendly arm over your shoulder, and holds up the Mirror ticket like a winning hand.",
+        modeLines: {
+          CANDIDATE_WEARS_SINNER:
+            "\"Heya, partner! Now THAT is a match with style! Come on, let's celebrate before Accounting notices!\"",
+          SINNER_WEARS_CANDIDATE:
+            "\"Ooh, look at that, I pulled YOUR Identity! Gotta say, pal, you've got great taste and way more charm than you let on. Watch me put it to good use!\"",
+          CANDIDATE_MANIFESTS_SINNER:
+            "\"Whoa, you brought out my E.G.O.?! Talk about going all in! Just keep that fire warm, partner... don't let the frost bite back when the chips get low.\"",
+          SINNER_MANIFESTS_CANDIDATE:
+            "\"Jackpot! Mephistopheles turned your whole spirit into an E.G.O. just for me! Feels like holding four aces... let's go put on a show!\""
+        },
+        combatPrompt: "Ask for her game plan",
+        combatAction: "Rests her axe lightly over one shoulder with a playful wink.",
+        combatReply:
+          "\"Read the room, trust your gut, and swing big when the odds tip your way! Nobody ever changed their fortune by playing scared in the back row.\"",
+        cabinPrompt: "Grab dinner after work",
+        cabinAction: "Already pulling out a dog eared list of Backstreets restaurants with unmistakable glee.",
+        cabinReply:
+          "\"We are definitely hitting that skewer place in District 10! Winner of a quick card game picks dessert, and hey... no telling Vergilius where the petty cash went.\"",
+        weakestAction: "Shrugs cheerfully and flashes a warm, teasing grin from across the aisle.",
+        weakestReason: "Your cautious restraint was the total opposite of her high stakes bravado.",
+        weakestFollowupPrompt: "Ask for a rematch",
+        weakestFollowupAction: "Laughs brightly and tosses a shiny coin between her fingers.",
+        weakestFollowupLine:
+          "\"Hah, now THAT'S the spirit! Even if our Mirrors don't click, you're still invited for noodles after the mission. Nobody eats alone on my watch, pal!\""
+      }
     },
 
     sinclair: {
@@ -564,7 +807,34 @@ window.LIMBUS_DATA = {
       hrMemo:
         "SINCLAIR: \"Oh, we matched! I'll do my absolute best not to let you down, and please tell me if my E.G.O. gets too intense!\"",
       weakestSyncLine:
-        "\"Oh! Um, we barely synced at all... honestly, considering how chaotic my E.G.O. gets, that might actually be safer for you!\""
+        "\"Oh! Um, we barely synced at all... honestly, considering how chaotic my E.G.O. gets, that might actually be safer for you!\"",
+      interactions: {
+        action: "Blinks twice at the Mirror display, straightens his collar nervously, and offers an earnest smile.",
+        modeLines: {
+          CANDIDATE_WEARS_SINNER:
+            "\"Oh, we matched! I'll do my absolute best not to let you down, and please tell me if my power ever feels too intense!\"",
+          SINNER_WEARS_CANDIDATE:
+            "\"Wait, I'm borrowing YOUR Identity?! Um... thank you! Stepping into your shoes actually feels strangely reassuring, like I can finally steady my hands.\"",
+          CANDIDATE_MANIFESTS_SINNER:
+            "\"You manifested my E.G.O.?! Please be careful... it gets really loud inside my head when things get scary, so lean on me if the weight starts pulling too hard!\"",
+          SINNER_MANIFESTS_CANDIDATE:
+            "\"Your resolve became an E.G.O. around me... I can feel how much you care about doing what's right. I promise I won't waste a single ounce of it!\""
+        },
+        combatPrompt: "Ask how to stay steady",
+        combatAction: "Grips his halberd firmly, nervousness giving way to a quiet, focused resolve.",
+        combatReply:
+          "\"It's okay if your hands shake at first. Just remember who you're trying to protect, take one deep breath, and swing with everything you've got when the moment comes.\"",
+        cabinPrompt: "Check in on the bus",
+        cabinAction: "Smiles sheepishly while clutching a small notebook full of Ryōshū translations.",
+        cabinReply:
+          "\"If the bus gets too chaotic, we can sit near the middle seats and catch our breath. Oh, and if Ryōshū starts tossing four letter acronyms at you, just glance my way and I'll whisper what she means!\"",
+        weakestAction: "Waves both hands apologetically, looking relieved and slightly sheepish at once.",
+        weakestReason: "Your steady nerves rarely swung to the anxious extremes that fuel his resonance.",
+        weakestFollowupPrompt: "Reassure him",
+        weakestFollowupAction: "Relaxes visibly and gives a grateful, bright nod.",
+        weakestFollowupLine:
+          "\"Ah, thank you for saying that! Even if our wavelengths don't match, it really helps knowing someone steady is watching my back on the bus.\""
+      }
     },
 
     outis: {
@@ -603,7 +873,34 @@ window.LIMBUS_DATA = {
       hrMemo:
         "OUTIS: \"Sharp instincts and zero sentimentality. A commendable resonance, candidate! See that you maintain discipline.\"",
       weakestSyncLine:
-        "\"Abysmal resonance. Do not expect to serve in my vanguard, candidate. Dismissed.\""
+        "\"Abysmal resonance. Do not expect to serve in my vanguard, candidate. Dismissed.\"",
+      interactions: {
+        action: "Inspects your evaluation with a hawkish glance, then snaps into brisk, approving posture.",
+        modeLines: {
+          CANDIDATE_WEARS_SINNER:
+            "\"Sharp instincts and zero sentimentality. A commendable resonance, candidate! See that you maintain discipline.\"",
+          SINNER_WEARS_CANDIDATE:
+            "\"Extracting your Identity was a sound strategic decision. Your instincts are surprisingly shrewd... I shall deploy your talents with utmost precision!\"",
+          CANDIDATE_MANIFESTS_SINNER:
+            "\"You have manifested my E.G.O. directly. Good! Keep your sightlines clear, exploit every weakness, and never show hesitation before the enemy.\"",
+          SINNER_MANIFESTS_CANDIDATE:
+            "\"Magnificent! Your psyche has forged a formidable E.G.O. in my hands. Naturally, under my command, it shall perform beyond all expectations!\""
+        },
+        combatPrompt: "Ask for battle doctrine",
+        combatAction: "Taps her timepiece sharply and lowers her voice to a crisp tactical tone.",
+        combatReply:
+          "\"Never fight fair when positioning can win the battle in ten seconds. Isolate their strongest piece, control the tempo, and always keep an escape route nobody else knows exists.\"",
+        cabinPrompt: "Ask about her strategy",
+        cabinAction: "Glances briefly toward Dante with impeccable deference before turning back to you.",
+        cabinReply:
+          "\"Report promptly at briefing, keep your boots laced, and ignore the fools playing cards in the rear rows. Between us... a competent ally on this bus is worth ten loudmouths.\"",
+        weakestAction: "Snaps your dossier shut with military precision and slides it to the bottom of the stack.",
+        weakestReason: "Your unorthodox instincts tripped every alarm in her strict chain of command.",
+        weakestFollowupPrompt: "Salute anyway",
+        weakestFollowupAction: "Pauses mid turn, eyeing your posture with reluctant amusement.",
+        weakestFollowupLine:
+          "\"Hmph. At least you recognize proper decorum! Keep that attitude up and I may still assign you to rear logistics. Carry on!\""
+      }
     },
 
     gregor: {
@@ -642,7 +939,34 @@ window.LIMBUS_DATA = {
       hrMemo:
         "GREGOR: \"Heh, stuck with my Mirror wavelength, huh? Sorry about the baggage, pal, though I gotta say you seem pretty solid.\"",
       weakestSyncLine:
-        "\"Heh, bottom of the chart, huh? Look on the bright side, buddy: at least you won't wake up with a bug arm.\""
+        "\"Heh, bottom of the chart, huh? Look on the bright side, buddy: at least you won't wake up with a bug arm.\"",
+      interactions: {
+        action: "Scratches the back of his neck with a lopsided, warm grin while Pablo peeks curiously from his shoulder.",
+        modeLines: {
+          CANDIDATE_WEARS_SINNER:
+            "\"Heh, stuck with my Mirror wavelength, huh? Sorry about the baggage, pal, though I gotta say you seem pretty solid.\"",
+          SINNER_WEARS_CANDIDATE:
+            "\"Whoa, hold on... I'm the one stepping into YOUR Identity? Man, having two normal hands and a level head feels like a vacation. Thanks for lending it, buddy.\"",
+          CANDIDATE_MANIFESTS_SINNER:
+            "\"Yikes, you pulled my whole E.G.O. out? Hey, go easy on yourself with that thing, alright? If it starts feeling heavy, just pass the weight back to me.\"",
+          SINNER_MANIFESTS_CANDIDATE:
+            "\"Well look at that... the bus turned your grit into an E.G.O. right on my sleeve. Gotta admit, buddy, it's way steadier than anything the old Wing ever gave me.\""
+        },
+        combatPrompt: "Ask for veteran advice",
+        combatAction: "Flicks his lighter shut with a quiet click and meets your eyes with grounded warmth.",
+        combatReply:
+          "\"Forget trying to look like a hero out there. Keep your guard up, look out for whoever's stumbling next to you, and make sure everybody walks back onto the bus in one piece.\"",
+        cabinPrompt: "Take a break together",
+        cabinAction: "Pats the worn seat beside him and chuckles as the bus rumbles down the highway.",
+        cabinReply:
+          "\"Long day, huh? Pull up a seat, grab a lukewarm coffee, and let the loud ones argue over the map. Even Pablo thinks you're alright company, buddy.\"",
+        weakestAction: "Rubs his stubbled chin, lets out a dry chuckle, and offers an easy half wave from the back row.",
+        weakestReason: "Your answers steered clear of his weary, keep your head down survivor's routine.",
+        weakestFollowupPrompt: "Say something back",
+        weakestFollowupAction: "Grins warmly and taps his shoulder where Pablo flicks his antennae.",
+        weakestFollowupLine:
+          "\"Hey, don't look so offended! Even if our Mirrors don't line up, you're always welcome to share a break on the back bench whenever the bus gets too crazy.\""
+      }
     }
   },
 

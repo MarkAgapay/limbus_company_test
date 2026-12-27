@@ -24,6 +24,7 @@
     optionOrders: [], // per-question shuffled display order of original option indices
     isTransitioning: false,
     lastResult: null,
+    activeDialogueTab: "reaction",
     previewSinnerId: null,
     chibiVoiceCycle: 0,
     activeCantoBgIndex: -1,
@@ -136,7 +137,19 @@
     resultPersonality: document.getElementById("result-personality"),
     resultVerdictHeadline: document.getElementById("result-verdict-headline"),
     resultVerdictBody: document.getElementById("result-verdict-body"),
+    resultDialogueBox: document.getElementById("result-dialogue-box"),
+    resultDialogueAvatar: document.getElementById("result-dialogue-avatar"),
+    resultDialogueSpeaker: document.getElementById("result-dialogue-speaker"),
+    resultDialogueContext: document.getElementById("result-dialogue-context"),
+    resultDialogueRecipient: document.getElementById("result-dialogue-recipient"),
+    btnDialogueVoice: document.getElementById("btn-dialogue-voice"),
+    resultDialogueStage: document.getElementById("result-dialogue-stage"),
+    resultDialogueAction: document.getElementById("result-dialogue-action"),
     resultHrMemo: document.getElementById("result-hr-memo"),
+    resultDialoguePrompts: document.getElementById("result-dialogue-prompts"),
+    btnDialogueReaction: document.getElementById("btn-dialogue-reaction"),
+    btnDialogueCombat: document.getElementById("btn-dialogue-combat"),
+    btnDialogueCabin: document.getElementById("btn-dialogue-cabin"),
     resultSyncBig: document.getElementById("result-sync-big"),
     resultSyncTier: document.getElementById("result-sync-tier"),
     resultSyncNote: document.getElementById("result-sync-note"),
@@ -399,12 +412,20 @@
   }
 
   /* ==================== OFFICIAL VOICELINE CONTROLS ==================== */
+  const VOICE_PLAY_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" style="margin-left:1.5px"><path d="M8 5v14l11-7z"/></svg>';
+  const VOICE_STOP_SVG = '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
+
   function syncVoiceButtons(activeKey) {
     document.querySelectorAll(".voice-chip-btn[data-voice-key]").forEach((btn) => {
       const active = Boolean(activeKey && btn.dataset.voiceKey === activeKey);
       btn.classList.toggle("is-speaking", active);
       const icon = btn.querySelector(".voice-chip-icon");
-      if (icon) icon.textContent = active ? "■" : "▶";
+      if (!icon) return;
+      if (btn.classList.contains("is-icon-only")) {
+        icon.innerHTML = active ? VOICE_STOP_SVG : VOICE_PLAY_SVG;
+      } else {
+        icon.textContent = active ? "■" : "▶";
+      }
     });
   }
 
@@ -935,8 +956,8 @@
     el.resultIdSerial.textContent = `LCB-${s.number}`;
 
     const candidateLabel = state.candidateName
-      ? `SUBJECT: ${state.candidateName.toUpperCase()} // ${ex.polarityTag}`
-      : `MIRROR EXTRACTION LOCKED // ${ex.polarityTag}`;
+      ? `SUBJECT: ${state.candidateName.toUpperCase()} · ${ex.polarityTag}`
+      : `MIRROR EXTRACTION LOCKED · ${ex.polarityTag}`;
     el.resultCandidateLine.textContent = candidateLabel;
 
     el.resultSinnerNumber.textContent = `SINNER NO. ${s.number}`;
@@ -954,13 +975,39 @@
     el.resultDesignation.textContent = ex.designation;
     el.resultDirectionCopy.textContent = ex.directionCopy;
 
-    // Concise Who the Sinner Is + How They React to You
+    // Concise Who the Sinner Is + Interactive Sinner Dialogue Box
     el.resultAboutHeading.textContent = `Who ${s.name} Is`;
     el.resultReactionTag.textContent = `HOW ${s.name.toUpperCase()} REACTS TO YOU`;
     el.resultPersonality.textContent = s.personality;
     el.resultVerdictHeadline.textContent = s.verdictHeadline;
     el.resultVerdictBody.textContent = s.verdictBody;
-    el.resultHrMemo.textContent = s.hrMemo;
+
+    // Populate Sinner Dialogue Cutscene Panel
+    if (el.resultDialogueAvatar) {
+      attachFallback(el.resultDialogueAvatar, s.number, s.accentColor);
+      el.resultDialogueAvatar.src = resolveImgUrl(s.profileImage);
+      el.resultDialogueAvatar.alt = s.name;
+    }
+    if (el.resultDialogueSpeaker) {
+      el.resultDialogueSpeaker.textContent = `NO. ${s.number} ${s.name.toUpperCase()}`;
+    }
+    if (el.resultDialogueRecipient) {
+      const dirLabels = {
+        CANDIDATE_WEARS_SINNER: "YOU WEAR THEIR IDENTITY",
+        SINNER_WEARS_CANDIDATE: "THEY EXTRACT YOUR IDENTITY",
+        CANDIDATE_MANIFESTS_SINNER: "YOU MANIFEST THEIR E.G.O.",
+        SINNER_MANIFESTS_CANDIDATE: "THEY MANIFEST YOUR E.G.O."
+      };
+      const dirText = dirLabels[ex.direction] || "MIRROR DIALOGUE";
+      el.resultDialogueRecipient.textContent = state.candidateName
+        ? `ADDRESSED TO ${state.candidateName.toUpperCase()} · ${dirText}`
+        : dirText;
+    }
+    if (s.interactions) {
+      if (el.btnDialogueCombat) el.btnDialogueCombat.textContent = s.interactions.combatPrompt;
+      if (el.btnDialogueCabin) el.btnDialogueCabin.textContent = s.interactions.cabinPrompt;
+    }
+    renderMatchedDialogueTab("reaction", false);
 
     // Clean Sinner Sync Rate Summary Card
     el.resultSyncBig.textContent = `${result.resonance}%`;
@@ -977,9 +1024,10 @@
     el.resultSyncHits.textContent = `${result.matchedCount} / ${result.totalQuestions}`;
     el.resultSyncKind.textContent = ex.shortKind;
 
-    // Weakest Sync Card (Lowest-Scoring Sinner + Direct Line to User)
+    // Weakest Sync Card (Lowest-Scoring Sinner + Interactive Banter & Follow-Up)
     const weak = result.weakest.sinner;
     const weakPct = result.weakest.percent;
+    const weakIx = weak.interactions || {};
     el.resultWeakestSync.innerHTML = "";
 
     const weakBtn = document.createElement("button");
@@ -1010,22 +1058,94 @@
       openSinnerPreview(weak.id);
     });
 
+    el.resultWeakestSync.appendChild(weakBtn);
+
+    if (weakIx.weakestReason) {
+      const reasonEl = document.createElement("p");
+      reasonEl.className = "weakest-reason-line";
+      reasonEl.textContent = weakIx.weakestReason;
+      el.resultWeakestSync.appendChild(reasonEl);
+    }
+
+    const weakDialoguePanel = document.createElement("div");
+    weakDialoguePanel.className = "weakest-dialogue-panel";
+
+    const weakReplyTag = document.createElement("div");
+    weakReplyTag.className = "weakest-followup-tag mono-micro";
+    weakReplyTag.hidden = true;
+    weakDialoguePanel.appendChild(weakReplyTag);
+
+    const weakActionEl = document.createElement("p");
+    weakActionEl.className = "weakest-action-note";
+    weakDialoguePanel.appendChild(weakActionEl);
+
     const weakQuote = document.createElement("blockquote");
     weakQuote.className = "weakest-quote";
-    weakQuote.textContent = weak.weakestSyncLine;
+    weakDialoguePanel.appendChild(weakQuote);
+
+    let showingWeakReply = false;
+    const callerLabel = state.candidateName ? state.candidateName.toUpperCase() : "YOU";
+    const replyPromptText = weakIx.weakestFollowupPrompt || "Say something back";
+
+    function renderWeakDialogue(animate) {
+      if (showingWeakReply && weakIx.weakestFollowupLine) {
+        weakReplyTag.textContent = `${callerLabel}: ${replyPromptText.toUpperCase()}`;
+        weakReplyTag.hidden = false;
+        weakActionEl.textContent = weakIx.weakestFollowupAction || "";
+        weakActionEl.hidden = !weakIx.weakestFollowupAction;
+        weakQuote.textContent = weakIx.weakestFollowupLine;
+      } else {
+        weakReplyTag.hidden = true;
+        weakActionEl.textContent = weakIx.weakestAction || "";
+        weakActionEl.hidden = !weakIx.weakestAction;
+        weakQuote.textContent = weak.weakestSyncLine;
+      }
+      weakDialoguePanel.classList.toggle("is-reply-view", showingWeakReply);
+      if (animate) {
+        weakDialoguePanel.classList.remove("is-swapping");
+        void weakDialoguePanel.offsetWidth;
+        weakDialoguePanel.classList.add("is-swapping");
+      }
+    }
+
+    renderWeakDialogue(false);
+    el.resultWeakestSync.appendChild(weakDialoguePanel);
+
+    const weakActionsRow = document.createElement("div");
+    weakActionsRow.className = "weakest-actions-row";
+
+    if (weakIx.weakestFollowupLine) {
+      const weakReplyBtn = document.createElement("button");
+      weakReplyBtn.type = "button";
+      weakReplyBtn.className = "weakest-reply-btn";
+      weakReplyBtn.setAttribute("aria-pressed", "false");
+      weakReplyBtn.innerHTML = `<span class="reply-btn-dot" aria-hidden="true">◆</span><span>${replyPromptText}</span>`;
+      weakReplyBtn.addEventListener("click", () => {
+        audio.playTick();
+        showingWeakReply = !showingWeakReply;
+        renderWeakDialogue(true);
+        weakReplyBtn.classList.toggle("is-open", showingWeakReply);
+        weakReplyBtn.setAttribute("aria-pressed", String(showingWeakReply));
+        weakReplyBtn.innerHTML = showingWeakReply
+          ? `<span class="reply-btn-dot" aria-hidden="true">↺</span><span>Back to First Line</span>`
+          : `<span class="reply-btn-dot" aria-hidden="true">◆</span><span>${replyPromptText}</span>`;
+      });
+      weakActionsRow.appendChild(weakReplyBtn);
+    }
 
     const weakVoiceBtn = document.createElement("button");
     weakVoiceBtn.type = "button";
-    weakVoiceBtn.className = "voice-chip-btn weakest-voice-btn";
+    weakVoiceBtn.className = "voice-chip-btn weakest-voice-btn is-icon-only";
     weakVoiceBtn.dataset.voiceKey = `weakest:${weak.id}:weakest`;
-    weakVoiceBtn.innerHTML = `<span class="voice-chip-icon" aria-hidden="true">▶</span><span>Hear ${weak.name}'s Voice</span>`;
+    weakVoiceBtn.setAttribute("aria-label", `Play ${weak.name}'s voice`);
+    weakVoiceBtn.title = `Play ${weak.name}'s voice`;
+    weakVoiceBtn.innerHTML = `<span class="voice-chip-icon" aria-hidden="true">${VOICE_PLAY_SVG}</span>`;
     weakVoiceBtn.addEventListener("click", () => {
       triggerSinnerVoiceline(weak.id, "weakest", "weakest");
     });
+    weakActionsRow.appendChild(weakVoiceBtn);
 
-    el.resultWeakestSync.appendChild(weakBtn);
-    el.resultWeakestSync.appendChild(weakQuote);
-    el.resultWeakestSync.appendChild(weakVoiceBtn);
+    el.resultWeakestSync.appendChild(weakActionsRow);
 
     // Top 3 Resonance Matches
     el.resultTop3.innerHTML = "";
@@ -1075,6 +1195,61 @@
         });
       });
     });
+  }
+
+  function renderMatchedDialogueTab(tab, animate = true) {
+    if (!state.lastResult) return;
+    const s = state.lastResult.winner;
+    const ex = state.lastResult.extraction;
+    const ix = s.interactions || {};
+    state.activeDialogueTab = tab;
+
+    let contextLabel = "FIRST REACTION";
+    let actionText = ix.action || "";
+    let quoteText = (ix.modeLines && ix.modeLines[ex.direction]) || s.hrMemo;
+    let voiceType = "extract";
+
+    if (tab === "combat") {
+      contextLabel = "FIELD ADVICE";
+      actionText = ix.combatAction || ix.action || "";
+      quoteText = ix.combatReply || s.hrMemo;
+      voiceType = "victory";
+    } else if (tab === "cabin") {
+      contextLabel = "ON THE BUS";
+      actionText = ix.cabinAction || ix.action || "";
+      quoteText = ix.cabinReply || s.hrMemo;
+      voiceType = "chat";
+    }
+
+    if (el.resultDialogueContext) {
+      el.resultDialogueContext.textContent = contextLabel;
+    }
+    if (el.resultDialogueAction) {
+      el.resultDialogueAction.textContent = actionText;
+      el.resultDialogueAction.hidden = !actionText;
+    }
+    if (el.resultHrMemo) {
+      el.resultHrMemo.textContent = quoteText;
+    }
+    if (el.btnDialogueVoice) {
+      el.btnDialogueVoice.dataset.voiceType = voiceType;
+      el.btnDialogueVoice.dataset.voiceKey = `result:${s.id}:${voiceType}`;
+      syncVoiceButtons(audio.voiceActiveKey);
+    }
+
+    if (el.resultDialoguePrompts) {
+      el.resultDialoguePrompts.querySelectorAll(".dialogue-prompt-chip").forEach((chip) => {
+        const active = chip.dataset.dialogueTab === tab;
+        chip.classList.toggle("is-active", active);
+        chip.setAttribute("aria-selected", String(active));
+      });
+    }
+
+    if (animate && el.resultDialogueStage) {
+      el.resultDialogueStage.classList.remove("is-swapping");
+      void el.resultDialogueStage.offsetWidth;
+      el.resultDialogueStage.classList.add("is-swapping");
+    }
   }
 
   /* ==================== COPY RESULT VERDICT ==================== */
@@ -1295,6 +1470,23 @@
       el.btnResultChibi.addEventListener("click", () => {
         if (!state.lastResult) return;
         cycleSinnerChibiVoice(state.lastResult.winner.id, "result", el.btnResultChibi);
+      });
+    }
+    if (el.resultDialoguePrompts) {
+      el.resultDialoguePrompts.querySelectorAll(".dialogue-prompt-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          if (!state.lastResult) return;
+          const nextTab = chip.dataset.dialogueTab || "reaction";
+          audio.playTick();
+          renderMatchedDialogueTab(nextTab, true);
+        });
+      });
+    }
+    if (el.btnDialogueVoice) {
+      el.btnDialogueVoice.addEventListener("click", () => {
+        if (!state.lastResult) return;
+        const vType = el.btnDialogueVoice.dataset.voiceType || "extract";
+        triggerSinnerVoiceline(state.lastResult.winner.id, vType, "result");
       });
     }
     if (el.previewVoiceBar) {
