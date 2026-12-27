@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0c0a0d" id="meta-theme-color" />
-  <title>Limbus Company — Identity &amp; E.G.O. Resonance Test (Form 13-B)</title>
+  <title>Limbus Company: Identity &amp; E.G.O. Resonance Test (Form 13-B)</title>
   <meta name="description"
     content="Unofficial Limbus Company Mirror Extraction Evaluation. Answer 10 protocols to discover which Sinner shares your Mirror Identity or manifests your E.G.O." />
   <link rel="icon"
@@ -43,7 +43,6 @@
           alt="Limbus Company Emblem" class="brand-logo" />
         <div class="brand-text">
           <span class="brand-title">LIMBUS COMPANY</span>
-          <span class="brand-sub">LCE MIRROR EXTRACTION // FORM 13-B</span>
         </div>
       </button>
 
@@ -127,7 +126,7 @@
           aria-label="Close radio panel">&times;</button>
       </div>
 
-      <div class="audio-status-line" id="audio-status-text">Standby — Tap Play to activate Cabin Radio</div>
+      <div class="audio-status-line" id="audio-status-text">Standby. Tap Play to activate Cabin Radio</div>
 
       <div class="audio-transport">
         <button type="button" class="transport-btn" id="btn-prev-track" aria-label="Previous track"
@@ -177,15 +176,12 @@
     <!-- ================= SCREEN 1: INTRO / WAIVER COVER ================= -->
     <section class="screen screen-intro is-active" id="screen-intro" aria-labelledby="intro-heading">
       <div class="dossier-card intro-card">
-        <div class="corner-brackets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-
         <div class="dossier-top-meta">
-          <span class="classification-badge">CLASSIFIED // LCE MIRROR EXTRACTION</span>
-          <button type="button" class="canto-bg-chip" id="btn-cycle-canto-bg" title="Click to switch to another random Canto Battle Background">
+          <button type="button" class="canto-bg-chip" id="btn-cycle-canto-bg"
+            title="Click to switch to another random Canto Battle Background">
             <span id="intro-canto-bg-label">SECTOR: PROLOGUE · A DARK FOREST</span>
             <span aria-hidden="true">↻</span>
           </button>
-          <span class="serial-code">EXTRACTION FORM 13-B · REV. 2026</span>
         </div>
 
         <div class="intro-body">
@@ -199,8 +195,9 @@
               <p class="hero-lead">
                 Congratulations on surviving Mirror World onboarding. Before Limbus Company Management authorizes
                 <strong>Identity Extraction</strong> or <strong>E.G.O. Manifestation</strong> aboard
-                <strong>Mephistopheles</strong>, complete this mandatory 10-protocol psyche audit. Our diagnostics will
-                determine which of the <strong>12 Sinners</strong> locks onto your Mirror wavelength—whether
+                <strong>Mephistopheles</strong>, complete 10 randomly drawn protocols from our 24-case psyche audit. Our
+                diagnostics will
+                determine which of the <strong>12 Sinners</strong> locks onto your Mirror wavelength, whether
                 <em>you</em> step out wielding their Identity/E.G.O., or <em>they</em> extract yours.
               </p>
             </div>
@@ -208,7 +205,7 @@
             <div class="intro-bus-col">
               <img
                 src="https://static.wikia.nocookie.net/limbuscompany/images/7/71/Mephistophelese_side_view_TGS.png/revision/latest?cb=20231206223834"
-                alt="Mephistopheles — Limbus Company Bus Unit" class="mephi-illustration" />
+                alt="Mephistopheles, Limbus Company Bus Unit" class="mephi-illustration" />
               <div class="mephi-side-caption">
                 <span>UNIT: MEPHISTOPHELES</span>
                 <span>12 VESSELS (NO. 10 RESERVED)</span>
@@ -216,7 +213,7 @@
             </div>
           </div>
 
-          <!-- Candidate Name & Audio Boarding Opt-In -->
+          <!-- Candidate Name Input -->
           <div class="waiver-form">
             <div class="input-group">
               <label for="candidate-name" class="mono-label">CANDIDATE CALLSIGN / NAME <span
@@ -224,16 +221,6 @@
               <input type="text" id="candidate-name" maxlength="28"
                 placeholder="e.g., Fixer Grade 9, Clockhead Jr., Anonymous..." autocomplete="off" />
             </div>
-
-            <label class="audio-optin">
-              <input type="checkbox" id="chk-auto-radio" checked />
-              <span class="custom-checkbox" aria-hidden="true"></span>
-              <span class="optin-text">
-                <strong>Enable Mephistopheles Cabin Radio (Shuffled)</strong>
-                <small>Streams a randomized playlist of eerie public-domain classical recordings with offline synth
-                  backup.</small>
-              </span>
-            </label>
           </div>
 
           <div class="intro-actions">
@@ -252,14 +239,8 @@
 
           <!-- Sinner Mugshot Preview Ribbon -->
           <div class="sinner-ribbon" aria-label="The 12 LCB Sinners">
-            <div class="sinner-ribbon-label mono-micro">ACTIVE LCB ROSTER SUBJECTS (NO. 01–09, 11–13)</div>
+            <div class="sinner-ribbon-label mono-micro">ACTIVE LCB ROSTER SUBJECTS (NO. 01 to 09, 11 to 13)</div>
             <div class="sinner-avatars-strip" id="intro-sinner-strip"></div>
-          </div>
-
-          <!-- Rotating Humorous Corporate Disclaimer -->
-          <div class="hr-disclaimer-box" role="note">
-            <span class="stamp-mini">HR NOTICE</span>
-            <p id="intro-disclaimer-text"></p>
           </div>
         </div>
       </div>
@@ -277,17 +258,12 @@
           <span class="progress-percent mono-micro" id="quiz-percent-label">10% COMPLETE</span>
         </div>
 
-        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1"
-          id="quiz-progressbar">
-          <div class="progress-fill" id="quiz-progress-fill"></div>
-        </div>
-        <div class="progress-stops" id="quiz-progress-stops" aria-hidden="true"></div>
+        <div class="progress-stops" id="quiz-progress-stops" role="progressbar" aria-valuemin="1" aria-valuemax="10"
+          aria-valuenow="1" aria-label="Evaluation progress"></div>
       </div>
 
       <!-- Question Dossier Card -->
       <article class="dossier-card question-card" id="question-card">
-        <div class="corner-brackets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-
         <div class="question-banner">
           <img src="" alt="" class="question-banner-img" id="question-banner-img" />
           <div class="question-banner-overlay"></div>
@@ -316,8 +292,6 @@
               </svg>
               <span>Previous</span>
             </button>
-
-            <span class="quiz-live-whisper mono-micro" id="quiz-whisper">Select A–D or press keys 1–4</span>
 
             <button type="button" class="btn-ghost btn-next-inline" id="btn-next-question" hidden>
               <span>Next</span>
@@ -354,15 +328,13 @@
     <!-- ================= SCREEN 4: PERSONALIZED RESULT DOSSIER ================= -->
     <section class="screen screen-result" id="screen-result" aria-labelledby="result-sinner-name" hidden>
       <article class="dossier-card result-card" id="result-card">
-        <div class="corner-brackets" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-
         <!-- Dramatic Full Splash Banner + ID Mugshot Overlay -->
         <div class="result-hero">
           <img src="" alt="" class="result-splash-img" id="result-splash-img" />
           <div class="result-splash-scrim"></div>
 
           <div class="result-hero-topbar">
-            <span class="classification-badge" id="result-extraction-class">MIRROR EXTRACTION // [000] IDENTITY</span>
+            <span class="classification-badge" id="result-extraction-class">MIRROR EXTRACTION · [000] IDENTITY</span>
             <span class="resonance-pill" id="result-resonance-pill">94% SYNC</span>
           </div>
 
@@ -383,9 +355,32 @@
                 <span class="sin-affinity-badge" id="result-sin-affinity">Gloom / Sloth</span>
               </div>
               <h1 id="result-sinner-name" class="result-name">Yi Sang</h1>
-              <p class="result-epithet" id="result-sinner-epithet">The Idealist in the Mirror</p>
+              <p class="result-epithet" id="result-sinner-epithet">Bearer of Broken Wings</p>
               <blockquote class="result-quote" id="result-sinner-quote"></blockquote>
+
+              <!-- Official Sinner Voiceline Player Bar -->
+              <div class="voiceline-bar" id="result-voice-bar" aria-label="Official Sinner Voicelines">
+                <button type="button" class="voice-chip-btn" data-voice-context="result" data-voice-type="extract" title="Play official Extraction voiceline">
+                  <span class="voice-chip-icon" aria-hidden="true">▶</span>
+                  <span>Extraction Voice</span>
+                </button>
+                <button type="button" class="voice-chip-btn" data-voice-context="result" data-voice-type="chat" title="Play official Greeting voiceline">
+                  <span class="voice-chip-icon" aria-hidden="true">▶</span>
+                  <span>Greeting</span>
+                </button>
+                <button type="button" class="voice-chip-btn" data-voice-context="result" data-voice-type="victory" title="Play official Victory voiceline">
+                  <span class="voice-chip-icon" aria-hidden="true">▶</span>
+                  <span>Victory</span>
+                </button>
+              </div>
             </div>
+
+            <!-- Interactive Official Animated Battle Chibi Sprite -->
+            <button type="button" class="chibi-stage-btn" id="btn-result-chibi" title="Click Sinner sprite to play a voiceline">
+              <img src="" alt="" class="chibi-sprite-img" id="result-chibi-img" />
+              <span class="chibi-shadow" aria-hidden="true"></span>
+              <span class="chibi-tap-hint mono-micro">TAP TO SPEAK</span>
+            </button>
           </div>
 
           <div class="verdict-rubber-stamp" id="result-stamp" aria-label="HR Stamp">IDEALLY BROODING</div>
@@ -393,65 +388,74 @@
 
         <!-- Dossier Details Grid -->
         <div class="result-content-grid">
-          <!-- Left Column: Extraction Manifest, Psyche Analysis & Humorous Management Verdict -->
+          <!-- Left Column: Unified Extraction, Character & Reaction Dossier -->
           <div class="result-main-col">
-            <!-- Identity / E.G.O. Extraction Manifest Card -->
-            <section class="dossier-section extraction-manifest-box">
-              <div class="extraction-manifest-top">
-                <span class="extraction-type-pill" id="result-manifest-pill">[000] IDENTITY EXTRACTION</span>
-                <span class="extraction-polarity-tag" id="result-polarity-tag">SINNER ⇄ CANDIDATE</span>
+            <section class="dossier-section unified-dossier-card extraction-manifest-box">
+              <img src="" alt="" class="unified-emblem-watermark" id="result-card-watermark" aria-hidden="true" />
+
+              <!-- Band 1: Extraction Header -->
+              <div class="unified-band unified-band-hero">
+                <div class="extraction-manifest-top">
+                  <span class="extraction-type-pill" id="result-manifest-pill">[000] IDENTITY</span>
+                  <span class="extraction-polarity-tag" id="result-polarity-tag">SINNER ⇄ CANDIDATE</span>
+                </div>
+                <h3 class="extraction-designation" id="result-designation"></h3>
+                <p class="extraction-direction-copy" id="result-direction-copy"></p>
               </div>
-              <h3 class="extraction-designation" id="result-designation"></h3>
-              <p class="extraction-direction-copy" id="result-direction-copy"></p>
-              <div class="corrosion-warning-line" id="result-corrosion-note"></div>
-            </section>
 
-            <section class="dossier-section">
-              <h3 class="section-heading">
-                <span class="heading-rule"></span>
-                Mirror Psyche Alignment
-              </h3>
-              <p class="dossier-prose" id="result-personality"></p>
-            </section>
-
-            <section class="dossier-section verdict-box">
-              <div class="verdict-box-header">
-                <span class="mono-tag crimson">LCE EXTRACTION VERDICT</span>
+              <!-- Band 2: Who the Sinner Is -->
+              <div class="unified-band unified-band-about">
+                <h3 class="section-heading">
+                  <span id="result-about-heading">Who Yi Sang Is</span>
+                </h3>
+                <p class="dossier-prose" id="result-personality"></p>
               </div>
-              <h4 class="verdict-headline" id="result-verdict-headline"></h4>
-              <p class="dossier-prose" id="result-verdict-body"></p>
-              <div class="hr-memo-strip" id="result-hr-memo"></div>
-            </section>
 
-            <section class="dossier-section seat-assignment-box">
-              <div class="mono-micro">EXTRACTION PROTOCOL &amp; THREADSPIN TIER</div>
-              <div class="seat-value" id="result-seat"></div>
+              <!-- Band 3: How the Sinner Reacts to You -->
+              <div class="unified-band unified-band-reaction">
+                <span class="mono-tag crimson unified-reaction-kicker" id="result-reaction-tag">SINNER REACTION</span>
+                <h4 class="verdict-headline" id="result-verdict-headline"></h4>
+                <p class="dossier-prose" id="result-verdict-body"></p>
+                <blockquote class="sinner-reaction-quote" id="result-hr-memo"></blockquote>
+              </div>
             </section>
           </div>
 
-          <!-- Right Column: Metrics, Mirror Advisories & Top 3 Breakdown -->
+          <!-- Right Column: Sync Rate Card, Weakest Sync Card & Top 3 Breakdown -->
           <aside class="result-side-col">
-            <section class="dossier-section">
-              <h3 class="section-heading">
-                <span class="heading-rule"></span>
-                Mirror Sync Telemetry
-              </h3>
-              <div class="metrics-list" id="result-metrics"></div>
+            <!-- Clean Sinner Sync Rate Card -->
+            <section class="dossier-section sync-summary-card">
+              <h3 class="section-heading">Your Sinner Sync</h3>
+              <div class="sync-hero-row">
+                <div class="sync-big-pct" id="result-sync-big">92%</div>
+                <div class="sync-hero-meta">
+                  <span class="sync-tier-badge" id="result-sync-tier">DEEP RESONANCE</span>
+                  <p class="sync-summary-note" id="result-sync-note"></p>
+                </div>
+              </div>
+              <div class="metric-track sync-main-track">
+                <div class="metric-bar" id="result-sync-bar" data-target="92"></div>
+              </div>
+              <div class="sync-stats-row">
+                <div class="sync-stat-pill">
+                  <span class="mono-micro">MATCHED ANSWERS</span>
+                  <strong id="result-sync-hits">6 / 10</strong>
+                </div>
+                <div class="sync-stat-pill">
+                  <span class="mono-micro">EXTRACTION TYPE</span>
+                  <strong id="result-sync-kind">[000] Identity</strong>
+                </div>
+              </div>
             </section>
 
-            <section class="dossier-section">
-              <h3 class="section-heading">
-                <span class="heading-rule"></span>
-                Mirror Vessel Advisories
-              </h3>
-              <div class="synergy-grid" id="result-synergy"></div>
+            <!-- Weakest Sync Card (Lowest-Scoring Sinner & What They Say to You) -->
+            <section class="dossier-section weakest-sync-card">
+              <h3 class="section-heading">Weakest Sync</h3>
+              <div id="result-weakest-sync"></div>
             </section>
 
-            <section class="dossier-section">
-              <h3 class="section-heading">
-                <span class="heading-rule"></span>
-                Top 3 Mirror Wavelengths
-              </h3>
+            <section class="dossier-section top3-card">
+              <h3 class="section-heading">Top 3 Matches</h3>
               <div class="top3-list" id="result-top3"></div>
             </section>
           </aside>
@@ -514,6 +518,12 @@
       <div class="preview-banner">
         <img src="" alt="" id="preview-splash-img" />
         <div class="preview-banner-scrim"></div>
+
+        <!-- Official Dialogue Standing Sprite framed right-side like story cutscenes -->
+        <button type="button" class="preview-standing-btn" id="btn-preview-standing" title="Click Sinner sprite to play voiceline">
+          <img src="" alt="" class="preview-standing-img" id="preview-standing-img" />
+        </button>
+
         <div class="preview-banner-bottom">
           <div class="preview-id-thumb">
             <img src="" alt="" id="preview-id-img" />
@@ -527,6 +537,31 @@
         </div>
       </div>
       <div class="preview-body">
+        <div class="preview-voice-strip">
+          <div class="voiceline-bar" id="preview-voice-bar" aria-label="Sinner Voiceline Samples">
+            <button type="button" class="voice-chip-btn" data-voice-context="preview" data-voice-type="extract">
+              <span class="voice-chip-icon" aria-hidden="true">▶</span>
+              <span>Extraction</span>
+            </button>
+            <button type="button" class="voice-chip-btn" data-voice-context="preview" data-voice-type="chat">
+              <span class="voice-chip-icon" aria-hidden="true">▶</span>
+              <span>Greeting</span>
+            </button>
+            <button type="button" class="voice-chip-btn" data-voice-context="preview" data-voice-type="victory">
+              <span class="voice-chip-icon" aria-hidden="true">▶</span>
+              <span>Victory</span>
+            </button>
+            <button type="button" class="voice-chip-btn" data-voice-context="preview" data-voice-type="weakest">
+              <span class="voice-chip-icon" aria-hidden="true">▶</span>
+              <span>Defeat</span>
+            </button>
+          </div>
+
+          <button type="button" class="preview-chibi-mini-btn" id="btn-preview-chibi" title="Tap battle sprite to speak">
+            <img src="" alt="" class="preview-chibi-mini-img" id="preview-chibi-img" />
+          </button>
+        </div>
+
         <blockquote class="result-quote preview-quote" id="preview-sinner-quote"></blockquote>
 
         <div class="preview-details-grid">
@@ -565,7 +600,7 @@
   <!-- Compact Corporate Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="footer-inner">
-      <span>LIMBUS COMPANY UNOFFICIAL COMPATIBILITY EVALUATION // FORM 13-B</span>
+      <span>LIMBUS COMPANY UNOFFICIAL COMPATIBILITY EVALUATION</span>
       <span class="footer-sep" aria-hidden="true">·</span>
       <span>Fan tribute inspired by Project Moon’s <em>Limbus Company</em>. Artwork via Limbus Company Wiki; classical
         audio via Internet Archive.</span>

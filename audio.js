@@ -15,7 +15,7 @@ class CabinAudioEngine {
     this.volume = 0.45;
     this.sfxEnabled = true;
     this.usingFallbackSynth = false;
-    this.statusText = "Shuffle Ready — Tap Play for Cabin Radio";
+    this.statusText = "Shuffle Ready · Tap Play for Cabin Radio";
     this.onStateChange = null;
 
     // HTML5 Audio element for MP3 streaming (mobile friendly, works on http/https/file)
@@ -23,6 +23,13 @@ class CabinAudioEngine {
     this.audio.preload = "none";
     this.audio.loop = false;
     this.audio.volume = this.volume;
+
+    // Dedicated HTML5 Audio channel for official Sinner WAV voicelines (auto-ducks BGM)
+    this.voiceAudio = new Audio();
+    this.voiceAudio.preload = "none";
+    this.voiceActiveKey = null;
+    this.onVoiceChange = null;
+    this._isDucked = false;
 
     // Web Audio context for SFX + procedural Mephistopheles Clockwork Synth
     this.ctx = null;
@@ -80,10 +87,80 @@ class CabinAudioEngine {
     this.audio.addEventListener("error", () => {
       if (!this.isPlaying) return;
       // Seamless automatic fallback to built-in Web Audio clockwork synth
-      this.statusText = "Signal weak — switched to Onboard Bus Synth";
+      this.statusText = "Signal weak · switched to Onboard Bus Synth";
       this._startSynth();
       this._emit();
     });
+
+    // Voiceline playback lifecycle + automatic BGM duck/restore
+    const finishVoice = () => {
+      this.voiceActiveKey = null;
+      this._restoreDuck();
+      this._emitVoice();
+    };
+    this.voiceAudio.addEventListener("ended", finishVoice);
+    this.voiceAudio.addEventListener("error", finishVoice);
+  }
+
+  _applyDuck() {
+    this._isDucked = true;
+    this.audio.volume = Math.max(0.05, this.volume * 0.22);
+    if (this.synthGain && this.ctx) {
+      this.synthGain.gain.setTargetAtTime(Math.max(0.01, this.volume * 0.07), this.ctx.currentTime, 0.08);
+    }
+  }
+
+  _restoreDuck() {
+    if (!this._isDucked) return;
+    this._isDucked = false;
+    this.audio.volume = this.volume;
+    if (this.synthGain && this.ctx) {
+      this.synthGain.gain.setTargetAtTime(Math.max(0.01, this.volume * 0.28), this.ctx.currentTime, 0.14);
+    }
+  }
+
+  async playVoiceline(url, key) {
+    if (!url) return false;
+    // Toggle off if clicking the exact same active voiceline button
+    if (this.voiceActiveKey && this.voiceActiveKey === key && !this.voiceAudio.paused) {
+      this.stopVoiceline();
+      return false;
+    }
+
+    this.stopVoiceline();
+    this.voiceActiveKey = key || url;
+    this._applyDuck();
+    this._emitVoice();
+
+    try {
+      this.voiceAudio.src = url;
+      this.voiceAudio.volume = Math.min(1, Math.max(0.55, this.volume + 0.35));
+      this.voiceAudio.load();
+      await this.voiceAudio.play();
+      return true;
+    } catch (_) {
+      this.voiceActiveKey = null;
+      this._restoreDuck();
+      this._emitVoice();
+      return false;
+    }
+  }
+
+  stopVoiceline() {
+    try {
+      this.voiceAudio.pause();
+      this.voiceAudio.currentTime = 0;
+    } catch (_) {}
+    const hadActive = Boolean(this.voiceActiveKey);
+    this.voiceActiveKey = null;
+    this._restoreDuck();
+    if (hadActive) this._emitVoice();
+  }
+
+  _emitVoice() {
+    if (typeof this.onVoiceChange === "function") {
+      this.onVoiceChange(this.voiceActiveKey);
+    }
   }
 
   _ensureContext() {
@@ -105,9 +182,10 @@ class CabinAudioEngine {
   setVolume(val) {
     const clamped = Math.max(0, Math.min(1, Number(val)));
     this.volume = clamped;
-    this.audio.volume = clamped;
+    this.audio.volume = this._isDucked ? Math.max(0.05, clamped * 0.22) : clamped;
     if (this.synthGain && this.ctx) {
-      this.synthGain.gain.setTargetAtTime(clamped * 0.28, this.ctx.currentTime, 0.08);
+      const mult = this._isDucked ? 0.07 : 0.28;
+      this.synthGain.gain.setTargetAtTime(clamped * mult, this.ctx.currentTime, 0.08);
     }
     this._emit();
   }
@@ -151,7 +229,7 @@ class CabinAudioEngine {
         this.isPlaying = false;
         this.statusText = "Tap Play to enable Cabin Radio";
       } else {
-        this.statusText = "Signal weak — switched to Onboard Bus Synth";
+        this.statusText = "Signal weak · switched to Onboard Bus Synth";
         this._startSynth();
       }
       this._emit();

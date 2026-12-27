@@ -1,5 +1,5 @@
 /**
- * Limbus Company — Sinner Compatibility Evaluation (Form 13-B)
+ * Limbus Company: Sinner Compatibility Evaluation (Form 13-B)
  * Main Application Controller
  */
 
@@ -12,29 +12,20 @@
     "heathcliff", "ishmael", "rodion", "sinclair", "outis", "gregor"
   ];
 
-  const QUIZ_WHISPERS = [
-    "Faust is logging your response latency in milliseconds...",
-    "Vergilius just flipped a clipboard page menacingly.",
-    "Dante is ticking softly in the corner (<Tick-Tock...>)",
-    "Charon asks if this test comes with vroom-vroom stickers.",
-    "LCB HR reminds you that honesty is legally optional.",
-    "Mephistopheles engine resonance stabilizing...",
-    "Sinclair is nervously nodding from Row 4.",
-    "Outis recommends choosing the most tactically sound option.",
-    "Reminder: Breaking a table during this test incurs a 50,000 Ahn fee.",
-    "Final protocol! HR is warming up the official rubber stamp."
-  ];
+  const QUIZ_LENGTH = 10;
 
   // Application State
   const state = {
     screen: "intro", // 'intro' | 'quiz' | 'processing' | 'result'
     candidateName: "",
     currentQ: 0,
-    answers: new Array(DATA.questions.length).fill(null), // stores original option index 0..3
+    activeQuestions: [], // 10 randomly drawn & shuffled questions from the full bank
+    answers: new Array(QUIZ_LENGTH).fill(null), // stores original option index 0..3
     optionOrders: [], // per-question shuffled display order of original option indices
     isTransitioning: false,
     lastResult: null,
     previewSinnerId: null,
+    chibiVoiceCycle: 0,
     activeCantoBgIndex: -1,
     disclaimerIndex: 0,
     processingTimers: []
@@ -81,19 +72,15 @@
 
     // Intro Elements
     candidateInput: document.getElementById("candidate-name"),
-    chkAutoRadio: document.getElementById("chk-auto-radio"),
     btnStartQuiz: document.getElementById("btn-start-quiz"),
     btnIntroArchive: document.getElementById("btn-intro-archive"),
     introSinnerStrip: document.getElementById("intro-sinner-strip"),
-    introDisclaimerText: document.getElementById("intro-disclaimer-text"),
     btnCycleCantoBg: document.getElementById("btn-cycle-canto-bg"),
     introCantoBgLabel: document.getElementById("intro-canto-bg-label"),
 
     // Quiz Elements
     quizStepCounter: document.getElementById("quiz-step-counter"),
     quizPercentLabel: document.getElementById("quiz-percent-label"),
-    quizProgressBar: document.getElementById("quiz-progressbar"),
-    quizProgressFill: document.getElementById("quiz-progress-fill"),
     quizProgressStops: document.getElementById("quiz-progress-stops"),
     questionCard: document.getElementById("question-card"),
     questionBannerImg: document.getElementById("question-banner-img"),
@@ -104,7 +91,6 @@
     optionsGrid: document.getElementById("options-grid"),
     btnPrevQuestion: document.getElementById("btn-prev-question"),
     btnNextQuestion: document.getElementById("btn-next-question"),
-    quizWhisper: document.getElementById("quiz-whisper"),
 
     // Processing Elements
     processingLogList: document.getElementById("processing-log-list"),
@@ -118,6 +104,10 @@
     resultIdPhoto: document.getElementById("result-id-photo"),
     resultIdSerial: document.getElementById("result-id-serial"),
     resultEmblemImg: document.getElementById("result-emblem-img"),
+    resultCardWatermark: document.getElementById("result-card-watermark"),
+    btnResultChibi: document.getElementById("btn-result-chibi"),
+    resultChibiImg: document.getElementById("result-chibi-img"),
+    resultVoiceBar: document.getElementById("result-voice-bar"),
     resultCandidateLine: document.getElementById("result-candidate-line"),
     resultSinnerNumber: document.getElementById("result-sinner-number"),
     resultSinAffinity: document.getElementById("result-sin-affinity"),
@@ -129,14 +119,19 @@
     resultPolarityTag: document.getElementById("result-polarity-tag"),
     resultDesignation: document.getElementById("result-designation"),
     resultDirectionCopy: document.getElementById("result-direction-copy"),
-    resultCorrosionNote: document.getElementById("result-corrosion-note"),
+    resultAboutHeading: document.getElementById("result-about-heading"),
+    resultReactionTag: document.getElementById("result-reaction-tag"),
     resultPersonality: document.getElementById("result-personality"),
     resultVerdictHeadline: document.getElementById("result-verdict-headline"),
     resultVerdictBody: document.getElementById("result-verdict-body"),
     resultHrMemo: document.getElementById("result-hr-memo"),
-    resultSeat: document.getElementById("result-seat"),
-    resultMetrics: document.getElementById("result-metrics"),
-    resultSynergy: document.getElementById("result-synergy"),
+    resultSyncBig: document.getElementById("result-sync-big"),
+    resultSyncTier: document.getElementById("result-sync-tier"),
+    resultSyncNote: document.getElementById("result-sync-note"),
+    resultSyncBar: document.getElementById("result-sync-bar"),
+    resultSyncHits: document.getElementById("result-sync-hits"),
+    resultSyncKind: document.getElementById("result-sync-kind"),
+    resultWeakestSync: document.getElementById("result-weakest-sync"),
     resultTop3: document.getElementById("result-top3"),
     btnRetakeQuiz: document.getElementById("btn-retake-quiz"),
     btnCopyResult: document.getElementById("btn-copy-result"),
@@ -150,6 +145,11 @@
     previewModal: document.getElementById("sinner-preview-modal"),
     btnClosePreview: document.getElementById("btn-close-preview"),
     previewSplashImg: document.getElementById("preview-splash-img"),
+    btnPreviewStanding: document.getElementById("btn-preview-standing"),
+    previewStandingImg: document.getElementById("preview-standing-img"),
+    btnPreviewChibi: document.getElementById("btn-preview-chibi"),
+    previewChibiImg: document.getElementById("preview-chibi-img"),
+    previewVoiceBar: document.getElementById("preview-voice-bar"),
     previewIdImg: document.getElementById("preview-id-img"),
     previewIdCode: document.getElementById("preview-id-code"),
     previewSinnerNum: document.getElementById("preview-sinner-num"),
@@ -339,6 +339,35 @@
     });
   }
 
+  /* ==================== OFFICIAL VOICELINE CONTROLS ==================== */
+  function syncVoiceButtons(activeKey) {
+    document.querySelectorAll(".voice-chip-btn[data-voice-key]").forEach((btn) => {
+      const active = Boolean(activeKey && btn.dataset.voiceKey === activeKey);
+      btn.classList.toggle("is-speaking", active);
+      const icon = btn.querySelector(".voice-chip-icon");
+      if (icon) icon.textContent = active ? "■" : "▶";
+    });
+  }
+
+  function triggerSinnerVoiceline(sinnerId, type, context) {
+    const s = DATA.sinners[sinnerId];
+    if (!s || !s.voicelines || !s.voicelines[type]) return;
+    const key = `${context}:${sinnerId}:${type}`;
+    audio.playVoiceline(s.voicelines[type], key);
+  }
+
+  function cycleSinnerChibiVoice(sinnerId, context, stageEl) {
+    const order = ["extract", "chat", "victory"];
+    const chosenType = order[state.chibiVoiceCycle % order.length];
+    state.chibiVoiceCycle += 1;
+    if (stageEl) {
+      stageEl.classList.remove("is-popping");
+      void stageEl.offsetWidth;
+      stageEl.classList.add("is-popping");
+    }
+    triggerSinnerVoiceline(sinnerId, chosenType, context);
+  }
+
   function setAudioDrawerOpen(open) {
     el.audioDrawer.hidden = !open;
     el.btnAudioDrawer.setAttribute("aria-expanded", String(open));
@@ -369,7 +398,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "sinner-chip-btn";
-      btn.title = `No. ${s.number} ${s.name} — ${s.epithet}`;
+      btn.title = `No. ${s.number} ${s.name}: ${s.epithet}`;
       btn.setAttribute("aria-label", `Inspect Sinner No. ${s.number} ${s.name}`);
 
       const img = document.createElement("img");
@@ -392,20 +421,10 @@
     });
   }
 
-  function startDisclaimerRotation() {
-    const list = DATA.corporateDisclaimers;
-    el.introDisclaimerText.textContent = list[0];
-    window.setInterval(() => {
-      if (state.screen !== "intro") return;
-      state.disclaimerIndex = (state.disclaimerIndex + 1) % list.length;
-      el.introDisclaimerText.textContent = list[state.disclaimerIndex];
-    }, 6500);
-  }
-
   /* ==================== QUIZ ENGINE ==================== */
   function buildProgressStops() {
     el.quizProgressStops.innerHTML = "";
-    for (let i = 0; i < DATA.questions.length; i++) {
+    for (let i = 0; i < QUIZ_LENGTH; i++) {
       const stop = document.createElement("span");
       stop.className = "progress-stop";
       el.quizProgressStops.appendChild(stop);
@@ -423,18 +442,51 @@
     return copy;
   }
 
+  /**
+   * Draws a randomized, shuffled subset of QUIZ_LENGTH questions from the full bank
+   * while ensuring balanced coverage across all 12 Sinners so every run is fair & unique.
+   */
+  function drawBalancedQuestions(pool, count) {
+    if (pool.length <= count) return shuffleArray(pool);
+
+    let bestSet = null;
+    let bestSpread = Infinity;
+
+    for (let attempt = 0; attempt < 36; attempt++) {
+      const candidate = shuffleArray(pool).slice(0, count);
+      const maxPts = {};
+      SINNER_ORDER.forEach((id) => { maxPts[id] = 0; });
+
+      candidate.forEach((q) => {
+        q.options.forEach((opt) => {
+          Object.entries(opt.scores).forEach(([id, pts]) => {
+            if (maxPts[id] !== undefined) maxPts[id] += pts;
+          });
+        });
+      });
+
+      const vals = Object.values(maxPts);
+      const spread = Math.max(...vals) - Math.min(...vals);
+      if (spread < bestSpread) {
+        bestSpread = spread;
+        bestSet = candidate;
+        if (spread <= 3) break;
+      }
+    }
+
+    return shuffleArray(bestSet || shuffleArray(pool).slice(0, count));
+  }
+
   function startQuiz(fromIntro = true) {
     if (fromIntro) {
       state.candidateName = (el.candidateInput.value || "").trim();
-      if (el.chkAutoRadio.checked && !audio.isPlaying) {
-        audio.play();
-      }
     }
     audio.playTick();
     state.currentQ = 0;
-    state.answers = new Array(DATA.questions.length).fill(null);
+    state.activeQuestions = drawBalancedQuestions(DATA.questions, QUIZ_LENGTH);
+    state.answers = new Array(state.activeQuestions.length).fill(null);
     // Randomize display order of the 4 choices on each question to keep choices non-obvious
-    state.optionOrders = DATA.questions.map((q) =>
+    state.optionOrders = state.activeQuestions.map((q) =>
       shuffleArray(q.options.map((_, idx) => idx))
     );
     state.isTransitioning = false;
@@ -444,22 +496,21 @@
   }
 
   function renderQuestion(index) {
-    const q = DATA.questions[index];
-    const total = DATA.questions.length;
+    const q = state.activeQuestions[index];
+    const total = state.activeQuestions.length;
     const stepNum = index + 1;
     const pct = Math.round((stepNum / total) * 100);
 
     // Update ambient background and preload next question image
     setBackdrop(q.bgImage, q.bgFallback);
-    if (DATA.questions[index + 1]) {
-      preloadImage(DATA.questions[index + 1].bgImage, DATA.questions[index + 1].bgFallback);
+    if (state.activeQuestions[index + 1]) {
+      preloadImage(state.activeQuestions[index + 1].bgImage, state.activeQuestions[index + 1].bgFallback);
     }
 
     // Progress UI
     el.quizStepCounter.textContent = `PROTOCOL ${String(stepNum).padStart(2, "0")} / ${total}`;
     el.quizPercentLabel.textContent = `${pct}% COMPLETE`;
-    el.quizProgressBar.setAttribute("aria-valuenow", String(stepNum));
-    el.quizProgressFill.style.width = `${pct}%`;
+    el.quizProgressStops.setAttribute("aria-valuenow", String(stepNum));
 
     const stops = el.quizProgressStops.querySelectorAll(".progress-stop");
     stops.forEach((s, idx) => {
@@ -467,18 +518,21 @@
       s.classList.toggle("is-current", idx === index);
     });
 
+    // Dynamic Protocol Banner Label (numbered 01..10 for this run + scenario title)
+    const scenarioTitle = q.code.includes("//") ? q.code.split("//")[1].trim() : q.code;
+    const displayCode = `PROTOCOL ${String(stepNum).padStart(2, "0")} · ${scenarioTitle}`;
+
     // Banner & Question Content
-    attachFallback(el.questionBannerImg, q.code, "#d9303e", q.bgFallback);
+    attachFallback(el.questionBannerImg, displayCode, "#d9303e", q.bgFallback);
     el.questionBannerImg.src = resolveImgUrl(q.bgImage, q.bgFallback);
     el.questionBannerImg.alt = q.location;
 
-    el.questionCode.textContent = q.code;
+    el.questionCode.textContent = displayCode;
     el.questionLocation.textContent = q.location;
     el.questionPrompt.textContent = q.prompt;
     el.questionHrNote.textContent = q.hrNote;
-    el.quizWhisper.textContent = QUIZ_WHISPERS[index % QUIZ_WHISPERS.length];
 
-    // Options (rendered in randomized A–D display order per playthrough)
+    // Options (rendered in randomized A to D display order per playthrough)
     const displayLabels = ["A", "B", "C", "D"];
     const order = state.optionOrders[index] || [0, 1, 2, 3];
     const selectedOrigIdx = state.answers[index];
@@ -529,7 +583,7 @@
 
       window.setTimeout(() => {
         el.questionCard.classList.remove("is-transitioning-out");
-        if (state.currentQ < DATA.questions.length - 1) {
+        if (state.currentQ < state.activeQuestions.length - 1) {
           state.currentQ += 1;
           renderQuestion(state.currentQ);
           state.isTransitioning = false;
@@ -556,7 +610,7 @@
 
   function goToNextQuestion() {
     if (state.isTransitioning || state.answers[state.currentQ] === null) return;
-    if (state.currentQ >= DATA.questions.length - 1) {
+    if (state.currentQ >= state.activeQuestions.length - 1) {
       runProcessingAndReveal();
       return;
     }
@@ -571,41 +625,71 @@
     }, 180);
   }
 
-  /* ==================== SCORING & FAIR TIE-BREAKING ==================== */
+  /* ==================== SCORING & FAIR NORMALIZED TIE-BREAKING ==================== */
   function calculateResult() {
     const scores = {};
+    const maxPossible = {};
     const primaryHits = {};
     const secondaryHits = {};
 
     SINNER_ORDER.forEach((id) => {
       scores[id] = 0;
+      maxPossible[id] = 0;
       primaryHits[id] = 0;
       secondaryHits[id] = 0;
     });
 
+    // Compute exact achievable max per Sinner for THIS randomly drawn 10-question set
+    state.activeQuestions.forEach((q) => {
+      const qBest = {};
+      q.options.forEach((opt) => {
+        Object.entries(opt.scores).forEach(([id, pts]) => {
+          if (qBest[id] === undefined || pts > qBest[id]) qBest[id] = pts;
+        });
+      });
+      Object.entries(qBest).forEach(([id, pts]) => {
+        if (maxPossible[id] !== undefined) maxPossible[id] += pts;
+      });
+    });
+
+    // Track how many of the 10 answers contributed points to each Sinner
+    const matchedQuestions = {};
+    SINNER_ORDER.forEach((id) => { matchedQuestions[id] = 0; });
+
     let patternHash = 0;
     state.answers.forEach((optIdx, qIdx) => {
+      const q = state.activeQuestions[qIdx];
+      if (!q) return;
       const safeIdx = optIdx === null ? 0 : optIdx;
-      patternHash = (patternHash * 31 + (qIdx + 1) * (safeIdx + 7)) % 997;
-      const opt = DATA.questions[qIdx].options[safeIdx];
+      patternHash = (patternHash * 31 + (q.id + 1) * (safeIdx + 7)) % 997;
+      const opt = q.options[safeIdx];
       if (!opt || !opt.scores) return;
 
       Object.entries(opt.scores).forEach(([sinnerId, pts]) => {
         if (scores[sinnerId] === undefined) return;
         scores[sinnerId] += pts;
+        matchedQuestions[sinnerId] += 1;
         if (pts >= 3) primaryHits[sinnerId] += 1;
         else if (pts === 2) secondaryHits[sinnerId] += 1;
       });
     });
 
-    // Sort all 12 Sinners fairly (never biased to index 0)
-    const ranked = SINNER_ORDER.map((id, idx) => ({
-      id,
-      score: scores[id],
-      primary: primaryHits[id],
-      secondary: secondaryHits[id],
-      tieSalt: (patternHash + idx * 17) % 12
-    })).sort((a, b) => {
+    // Rank all 12 Sinners fairly by normalized resonance ratio (earned / maxPossible in this draw)
+    const ranked = SINNER_ORDER.map((id, idx) => {
+      const denom = Math.max(1, maxPossible[id]);
+      const ratio = scores[id] / denom;
+      return {
+        id,
+        score: scores[id],
+        maxPossible: denom,
+        matchedCount: matchedQuestions[id],
+        ratio,
+        primary: primaryHits[id],
+        secondary: secondaryHits[id],
+        tieSalt: (patternHash + idx * 17) % 12
+      };
+    }).sort((a, b) => {
+      if (Math.abs(b.ratio - a.ratio) > 0.0001) return b.ratio - a.ratio;
       if (b.score !== a.score) return b.score - a.score;
       if (b.primary !== a.primary) return b.primary - a.primary;
       if (b.secondary !== a.secondary) return b.secondary - a.secondary;
@@ -614,63 +698,70 @@
 
     const top = ranked[0];
     const second = ranked[1];
+    const bottom = ranked[ranked.length - 1];
     const winner = DATA.sinners[top.id];
-    // Theoretical max per Sinner is 20 pts; map top match realistically to 78%–99%
-    const topResonance = Math.min(99, Math.max(78, Math.round(74 + (top.score / 20) * 25)));
+    // Map normalized ratio realistically to 78% to 99%
+    const topResonance = Math.min(99, Math.max(78, Math.round(74 + top.ratio * 25)));
+    const weakestPct = Math.max(4, Math.min(35, Math.round(bottom.ratio * 65)));
 
     // Compute Mirror Extraction Mode: Identity [000] vs E.G.O., plus Direction Polarity
-    const scoreGap = top.score - (second ? second.score : 0);
-    const isEgo = scoreGap <= 1;
+    const ratioGap = top.ratio - (second ? second.ratio : 0);
+    const isEgo = ratioGap <= 0.065;
     const sinnerExtractsYou =
       top.secondary >= 2 || (top.secondary === 1 && ((second ? second.score : 0) + patternHash) % 2 === 1);
 
+    const hasName = Boolean(state.candidateName);
     const subjectName = state.candidateName || "Candidate";
-    const subjectPossessive = state.candidateName ? `${state.candidateName}'s` : "your";
+    const subjectPossessive = hasName ? `${state.candidateName}'s` : "your";
     let extraction;
 
     if (!isEgo && !sinnerExtractsYou) {
       extraction = {
         kind: "IDENTITY",
+        shortKind: "[000] Identity",
         isEgo: false,
         direction: "CANDIDATE_WEARS_SINNER",
-        headerClass: "MIRROR EXTRACTION // [000] IDENTITY",
-        manifestPill: "[000] IDENTITY EXTRACTION",
+        headerClass: "MIRROR EXTRACTION · [000] IDENTITY",
+        manifestPill: "[000] IDENTITY",
         polarityTag: `YOU ⇄ WEAR NO. ${winner.number}'S IDENTITY`,
-        designation: `${winner.identityTitle}${state.candidateName ? ` — ${state.candidateName}` : ""}`,
-        directionCopy: `Mirror World sync locked. Mephistopheles projects ${state.candidateName || "you"} onto the field wearing ${winner.name}'s [000] Identity—channeling their instincts, combat rhythm, and temperament directly through your own body.`
+        designation: `${winner.identityTitle}${hasName ? ` (${state.candidateName})` : ""}`,
+        directionCopy: `${hasName ? `${state.candidateName} steps` : "You step"} out of the Mirror wearing ${winner.name}'s [000] Identity, naturally channeling their temperament and instincts.`
       };
     } else if (!isEgo && sinnerExtractsYou) {
       extraction = {
         kind: "IDENTITY",
+        shortKind: "[000] Reverse Identity",
         isEgo: false,
         direction: "SINNER_WEARS_CANDIDATE",
-        headerClass: "REVERSE MIRROR // [000] IDENTITY",
+        headerClass: "REVERSE MIRROR · [000] IDENTITY",
         manifestPill: "[000] REVERSE IDENTITY",
         polarityTag: `NO. ${winner.number} ⇄ EXTRACTS YOUR IDENTITY`,
-        designation: `[000] Mirror-World "${subjectName}" — ${winner.name}`,
-        directionCopy: `Reverse extraction triggered! Instead of you stepping into their shoes, ${winner.name} pulled ${subjectPossessive} Mirror World self straight out of Mephistopheles—stepping onto the battlefield wearing your habits, worldview, and questionable instincts.`
+        designation: `[000] Mirror-World "${subjectName}" (${winner.name})`,
+        directionCopy: `${winner.name} pulls ${subjectPossessive} Mirror World Identity straight out of Mephistopheles, taking on your habits, worldview, and decision-making.`
       };
     } else if (isEgo && !sinnerExtractsYou) {
       extraction = {
         kind: "EGO",
+        shortKind: `[${winner.egoRisk}] E.G.O.`,
         isEgo: true,
         direction: "CANDIDATE_MANIFESTS_SINNER",
-        headerClass: `E.G.O. MANIFESTATION // [${winner.egoRisk}]`,
-        manifestPill: `[${winner.egoRisk}] E.G.O. RESONANCE`,
+        headerClass: `E.G.O. MANIFESTATION · [${winner.egoRisk}]`,
+        manifestPill: `[${winner.egoRisk}] E.G.O.`,
         polarityTag: `YOU ⇄ MANIFEST NO. ${winner.number}'S E.G.O.`,
-        designation: `E.G.O. [${winner.egoRisk}] — ${winner.egoTitle}`,
-        directionCopy: `Wavelength turbulence exceeded Identity tolerances! Rather than merely wearing ${winner.name}'s Identity, ${state.candidateName || "you"} manifest their raw psyche directly as an active [${winner.egoRisk}] E.G.O.—immense power paired with volatile Sanity swings.`
+        designation: `E.G.O. [${winner.egoRisk}] ${winner.egoTitle}`,
+        directionCopy: `${hasName ? `${state.candidateName} manifests` : "You manifest"} ${winner.name}'s psyche directly as an active [${winner.egoRisk}] E.G.O., drawing on their strongest emotional resonance.`
       };
     } else {
       extraction = {
         kind: "EGO",
+        shortKind: `[${winner.egoRisk}] Reverse E.G.O.`,
         isEgo: true,
         direction: "SINNER_MANIFESTS_CANDIDATE",
-        headerClass: `REVERSE E.G.O. // [${winner.egoRisk}]`,
+        headerClass: `REVERSE E.G.O. · [${winner.egoRisk}]`,
         manifestPill: `[${winner.egoRisk}] REVERSE E.G.O.`,
         polarityTag: `NO. ${winner.number} ⇄ MANIFESTS YOUR E.G.O.`,
-        designation: `${winner.name} — E.G.O. [${winner.egoRisk}] "${winner.egoTitle}"`,
-        directionCopy: `Anomalous Mirror feedback! ${winner.name} resonated so sharply with your evaluation answers that Mephistopheles crystallized ${subjectPossessive} psyche into a [${winner.egoRisk}] E.G.O. equipped directly onto them. Dante has pre-queued a clock rewind just in case.`
+        designation: `${winner.name} · E.G.O. [${winner.egoRisk}] "${winner.egoTitle}"`,
+        directionCopy: `${winner.name} resonates so strongly with your answers that Mephistopheles manifests ${subjectPossessive} psyche directly onto them as a [${winner.egoRisk}] E.G.O.`
       };
     }
 
@@ -679,8 +770,8 @@
       if (idx === 0) {
         pct = topResonance;
       } else {
-        const ratio = top.score > 0 ? entry.score / top.score : 0.7;
-        pct = Math.max(42, Math.min(topResonance - (idx === 1 ? 4 : 9), Math.round(topResonance * ratio)));
+        const rel = top.ratio > 0 ? entry.ratio / top.ratio : 0.7;
+        pct = Math.max(42, Math.min(topResonance - (idx === 1 ? 4 : 9), Math.round(topResonance * rel)));
       }
       return {
         sinner: DATA.sinners[entry.id],
@@ -692,6 +783,12 @@
     return {
       winner,
       resonance: topResonance,
+      matchedCount: top.matchedCount,
+      totalQuestions: state.activeQuestions.length,
+      weakest: {
+        sinner: DATA.sinners[bottom.id],
+        percent: weakestPct
+      },
       extraction,
       top3,
       ranked
@@ -743,7 +840,7 @@
     // Hero Images & Badges
     attachFallback(el.resultSplashImg, s.name, s.accentColor);
     el.resultSplashImg.src = resolveImgUrl(s.fullImage);
-    el.resultSplashImg.alt = `${s.name} — LCB Sinner Full Portrait`;
+    el.resultSplashImg.alt = `${s.name}, LCB Sinner Full Portrait`;
 
     attachFallback(el.resultIdPhoto, `NO. ${s.number}`, s.accentColor);
     el.resultIdPhoto.src = resolveImgUrl(s.idPhoto);
@@ -752,6 +849,26 @@
     attachFallback(el.resultEmblemImg, s.number, s.accentColor);
     el.resultEmblemImg.src = resolveImgUrl(s.iconImage);
     el.resultEmblemImg.alt = `${s.name} Emblem`;
+
+    if (el.resultCardWatermark) {
+      el.resultCardWatermark.onerror = function () { this.style.display = "none"; };
+      el.resultCardWatermark.style.display = "";
+      el.resultCardWatermark.src = resolveImgUrl(s.iconImage);
+    }
+
+    // Animated Official Battle Chibi Sprite on Result Hero
+    if (el.resultChibiImg) {
+      attachFallback(el.resultChibiImg, s.name, s.accentColor, s.idleSprite);
+      el.resultChibiImg.src = s.idleGif;
+      el.resultChibiImg.alt = `${s.name} Battle Sprite`;
+    }
+
+    // Tag result voiceline buttons with active winner key
+    if (el.resultVoiceBar) {
+      el.resultVoiceBar.querySelectorAll(".voice-chip-btn").forEach((btn) => {
+        btn.dataset.voiceKey = `result:${s.id}:${btn.dataset.voiceType}`;
+      });
+    }
 
     const ex = result.extraction;
     el.resultExtractionClass.textContent = ex.headerClass;
@@ -770,72 +887,86 @@
     el.resultSinnerQuote.textContent = s.quote;
     el.resultStamp.textContent = s.verdictStamp;
 
-    // Identity / E.G.O. Extraction Manifest Box
+    // Compact Identity / E.G.O. Match Box
     const manifestBox = el.resultManifestPill.closest(".extraction-manifest-box");
     if (manifestBox) manifestBox.classList.toggle("is-ego", ex.isEgo);
     el.resultManifestPill.textContent = ex.manifestPill;
     el.resultPolarityTag.textContent = ex.polarityTag;
     el.resultDesignation.textContent = ex.designation;
     el.resultDirectionCopy.textContent = ex.directionCopy;
-    el.resultCorrosionNote.textContent = s.corrosionWarning;
 
-    // Main Dossier Copy
+    // Concise Who the Sinner Is + How They React to You
+    el.resultAboutHeading.textContent = `Who ${s.name} Is`;
+    el.resultReactionTag.textContent = `HOW ${s.name.toUpperCase()} REACTS TO YOU`;
     el.resultPersonality.textContent = s.personality;
     el.resultVerdictHeadline.textContent = s.verdictHeadline;
     el.resultVerdictBody.textContent = s.verdictBody;
     el.resultHrMemo.textContent = s.hrMemo;
-    el.resultSeat.textContent = s.extractionTier;
 
-    // Telemetry Metrics Bars
-    el.resultMetrics.innerHTML = "";
-    s.metrics.forEach((m) => {
-      const wrap = document.createElement("div");
-      wrap.innerHTML = `
-        <div class="metric-row-head">
-          <span class="metric-label">${m.label}</span>
-          <span class="metric-val">${m.value}%</span>
-        </div>
-        <div class="metric-track">
-          <div class="metric-bar" data-target="${m.value}"></div>
-        </div>
-      `;
-      el.resultMetrics.appendChild(wrap);
+    // Clean Sinner Sync Rate Summary Card
+    el.resultSyncBig.textContent = `${result.resonance}%`;
+    const syncTier =
+      result.resonance >= 93
+        ? "PERFECT WAVELENGTH"
+        : result.resonance >= 87
+          ? "DEEP RESONANCE"
+          : "STRONG ALIGNMENT";
+    el.resultSyncTier.textContent = syncTier;
+    el.resultSyncNote.textContent = `Your answers closely mirrored ${s.name}'s instincts across ${result.matchedCount} of ${result.totalQuestions} protocols.`;
+    el.resultSyncBar.style.width = "0";
+    el.resultSyncBar.dataset.target = String(result.resonance);
+    el.resultSyncHits.textContent = `${result.matchedCount} / ${result.totalQuestions}`;
+    el.resultSyncKind.textContent = ex.shortKind;
+
+    // Weakest Sync Card (Lowest-Scoring Sinner + Direct Line to User)
+    const weak = result.weakest.sinner;
+    const weakPct = result.weakest.percent;
+    el.resultWeakestSync.innerHTML = "";
+
+    const weakBtn = document.createElement("button");
+    weakBtn.type = "button";
+    weakBtn.className = "weakest-header-btn";
+    weakBtn.title = `Inspect ${weak.name}'s dossier`;
+
+    const weakImg = document.createElement("img");
+    weakImg.className = "weakest-avatar";
+    attachFallback(weakImg, weak.number, weak.accentColor);
+    weakImg.src = resolveImgUrl(weak.profileImage);
+    weakImg.alt = weak.name;
+
+    const weakMeta = document.createElement("div");
+    weakMeta.className = "weakest-meta";
+    weakMeta.innerHTML = `
+      <div class="weakest-name-row">
+        <span class="weakest-name">No. ${weak.number} ${weak.name}</span>
+        <span class="weakest-pct">${weakPct}% SYNC</span>
+      </div>
+      <span class="weakest-epithet">${weak.epithet}</span>
+    `;
+
+    weakBtn.appendChild(weakImg);
+    weakBtn.appendChild(weakMeta);
+    weakBtn.addEventListener("click", () => {
+      audio.playTick();
+      openSinnerPreview(weak.id);
     });
 
-    // Best / Worst Coworker Synergy Cards
-    const best = DATA.sinners[s.bestSynergy];
-    const worst = DATA.sinners[s.worstSynergy];
-    el.resultSynergy.innerHTML = "";
-    [
-      { sinner: best, tag: "Optimal Threadspin", cls: "good" },
-      { sinner: worst, tag: "Corrosion Hazard", cls: "bad" }
-    ].forEach(({ sinner, tag, cls }) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "synergy-card";
-      btn.title = `Inspect ${sinner.name}'s LCB dossier`;
+    const weakQuote = document.createElement("blockquote");
+    weakQuote.className = "weakest-quote";
+    weakQuote.textContent = weak.weakestSyncLine;
 
-      const img = document.createElement("img");
-      img.className = "synergy-avatar";
-      attachFallback(img, sinner.number, sinner.accentColor);
-      img.src = resolveImgUrl(sinner.profileImage);
-      img.alt = sinner.name;
-
-      const meta = document.createElement("div");
-      meta.className = "synergy-meta";
-      meta.innerHTML = `
-        <span class="synergy-tag ${cls}">${tag}</span>
-        <span class="synergy-name">No. ${sinner.number} ${sinner.name}</span>
-      `;
-
-      btn.appendChild(img);
-      btn.appendChild(meta);
-      btn.addEventListener("click", () => {
-        audio.playTick();
-        openSinnerPreview(sinner.id);
-      });
-      el.resultSynergy.appendChild(btn);
+    const weakVoiceBtn = document.createElement("button");
+    weakVoiceBtn.type = "button";
+    weakVoiceBtn.className = "voice-chip-btn weakest-voice-btn";
+    weakVoiceBtn.dataset.voiceKey = `weakest:${weak.id}:weakest`;
+    weakVoiceBtn.innerHTML = `<span class="voice-chip-icon" aria-hidden="true">▶</span><span>Hear ${weak.name}'s Voice</span>`;
+    weakVoiceBtn.addEventListener("click", () => {
+      triggerSinnerVoiceline(weak.id, "weakest", "weakest");
     });
+
+    el.resultWeakestSync.appendChild(weakBtn);
+    el.resultWeakestSync.appendChild(weakQuote);
+    el.resultWeakestSync.appendChild(weakVoiceBtn);
 
     // Top 3 Resonance Matches
     el.resultTop3.innerHTML = "";
@@ -868,6 +999,14 @@
 
     showScreen("result");
     audio.playStamp();
+    // Auto-play matched Sinner's official Extraction voiceline after reveal stamp
+    if (audio.sfxEnabled && s.voicelines && s.voicelines.extract) {
+      window.setTimeout(() => {
+        if (state.screen === "result") {
+          triggerSinnerVoiceline(s.id, "extract", "result");
+        }
+      }, 360);
+    }
 
     // Animate bars smoothly after paint
     requestAnimationFrame(() => {
@@ -882,22 +1021,20 @@
   /* ==================== COPY RESULT VERDICT ==================== */
   async function copyResultToClipboard() {
     if (!state.lastResult) return;
-    const { winner, resonance, extraction, top3 } = state.lastResult;
-    const who = state.candidateName ? `Subject: ${state.candidateName}\n` : "";
+    const { winner, resonance, extraction, weakest, top3 } = state.lastResult;
+    const who = state.candidateName ? `Candidate: ${state.candidateName}\n` : "";
     const runners = top3
       .slice(1)
       .map((r) => `${r.sinner.name} (${r.percent}%)`)
       .join(", ");
 
     const summary = [
-      "=== LIMBUS COMPANY // MIRROR EXTRACTION TICKET (FORM 13-B) ===",
-      `${who}Vessel Match: Sinner No. ${winner.number} ${winner.name} (${resonance}% Sync)`,
-      `Extraction: ${extraction.manifestPill} — ${extraction.designation}`,
-      `Polarity: ${extraction.polarityTag}`,
-      `Sin Affinity: ${winner.sinAffinity} | Stamp: [${winner.verdictStamp}]`,
-      `Verdict: ${winner.verdictHeadline}`,
-      `Secondary Wavelengths: ${runners}`,
-      "Logged by LCE Diagnostics. No Mirror royalties guaranteed."
+      "=== LIMBUS COMPANY: SINNER IDENTITY & E.G.O. TEST ===",
+      `${who}Matched Sinner: No. ${winner.number} ${winner.name} (${resonance}% Sync)`,
+      `Result: ${extraction.manifestPill} · ${extraction.designation}`,
+      `${winner.name}'s Reaction: ${winner.verdictHeadline}`,
+      `Runner-Ups: ${runners}`,
+      `Weakest Sync: No. ${weakest.sinner.number} ${weakest.sinner.name} (${weakest.percent}% Sync)`
     ].join("\n");
 
     try {
@@ -916,7 +1053,7 @@
       audio.playTick();
       showToast("Official LCB Verdict copied to clipboard!");
     } catch (_) {
-      showToast("Unable to access clipboard — screenshot your dossier!");
+      showToast("Unable to access clipboard. Screenshot your dossier instead!");
     }
   }
 
@@ -999,6 +1136,25 @@
     el.previewSplashImg.src = resolveImgUrl(s.fullImage);
     el.previewSplashImg.alt = `${s.name} Splash Art`;
 
+    if (el.previewStandingImg) {
+      attachFallback(el.previewStandingImg, s.name, s.accentColor, s.standingSpriteFallback);
+      el.previewStandingImg.src = resolveImgUrl(s.standingSprite, s.standingSpriteFallback);
+      el.previewStandingImg.alt = `${s.name} Standing Sprite`;
+    }
+
+    if (el.previewChibiImg) {
+      attachFallback(el.previewChibiImg, s.name, s.accentColor, s.idleSprite);
+      el.previewChibiImg.src = s.idleGif;
+      el.previewChibiImg.alt = `${s.name} Animated Chibi Sprite`;
+    }
+
+    if (el.previewVoiceBar) {
+      el.previewVoiceBar.querySelectorAll(".voice-chip-btn").forEach((btn) => {
+        btn.dataset.voiceKey = `preview:${s.id}:${btn.dataset.voiceType}`;
+      });
+    }
+    audio.stopVoiceline();
+
     attachFallback(el.previewIdImg, `NO. ${s.number}`, s.accentColor);
     el.previewIdImg.src = resolveImgUrl(s.idPhoto);
     el.previewIdImg.alt = `${s.name} LCB ID Portrait`;
@@ -1031,6 +1187,7 @@
   }
 
   function closeSinnerPreview() {
+    audio.stopVoiceline();
     el.previewModal.hidden = true;
     if (el.archiveModal.hidden) {
       document.body.style.overflow = "";
@@ -1048,6 +1205,7 @@
     // Brand Home Return
     el.btnBrandHome.addEventListener("click", () => {
       clearProcessingTimers();
+      audio.stopVoiceline();
       audio.playTick();
       applyRandomLandingBackground(true);
       showScreen("intro");
@@ -1063,6 +1221,43 @@
 
     // Audio Controls
     audio.onStateChange = syncAudioUi;
+    audio.onVoiceChange = syncVoiceButtons;
+
+    // Result & Preview Voiceline + Interactive Sprite Clicks
+    if (el.resultVoiceBar) {
+      el.resultVoiceBar.querySelectorAll(".voice-chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!state.lastResult) return;
+          triggerSinnerVoiceline(state.lastResult.winner.id, btn.dataset.voiceType, "result");
+        });
+      });
+    }
+    if (el.btnResultChibi) {
+      el.btnResultChibi.addEventListener("click", () => {
+        if (!state.lastResult) return;
+        cycleSinnerChibiVoice(state.lastResult.winner.id, "result", el.btnResultChibi);
+      });
+    }
+    if (el.previewVoiceBar) {
+      el.previewVoiceBar.querySelectorAll(".voice-chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!state.previewSinnerId) return;
+          triggerSinnerVoiceline(state.previewSinnerId, btn.dataset.voiceType, "preview");
+        });
+      });
+    }
+    if (el.btnPreviewStanding) {
+      el.btnPreviewStanding.addEventListener("click", () => {
+        if (!state.previewSinnerId) return;
+        cycleSinnerChibiVoice(state.previewSinnerId, "preview", null);
+      });
+    }
+    if (el.btnPreviewChibi) {
+      el.btnPreviewChibi.addEventListener("click", () => {
+        if (!state.previewSinnerId) return;
+        cycleSinnerChibiVoice(state.previewSinnerId, "preview", el.btnPreviewChibi);
+      });
+    }
     el.btnAudioToggle.addEventListener("click", () => audio.togglePlay());
     el.btnDrawerPlay.addEventListener("click", () => audio.togglePlay());
     el.btnPrevTrack.addEventListener("click", () => audio.prevTrack(true));
@@ -1112,7 +1307,10 @@
     });
 
     // Result Actions
-    el.btnRetakeQuiz.addEventListener("click", () => startQuiz(false));
+    el.btnRetakeQuiz.addEventListener("click", () => {
+      audio.stopVoiceline();
+      startQuiz(false);
+    });
     el.btnCopyResult.addEventListener("click", copyResultToClipboard);
 
     // Modals
@@ -1200,7 +1398,6 @@
     });
     renderIntroSinnerStrip();
     buildProgressStops();
-    startDisclaimerRotation();
     bindEvents();
   }
 
