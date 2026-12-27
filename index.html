@@ -62,6 +62,22 @@
             </span>
           </button>
           <span class="audio-pill-divider" aria-hidden="true"></span>
+          <div class="header-vol-wrap">
+            <button type="button" class="icon-btn quick-mute-btn" id="btn-quick-mute" aria-pressed="false"
+              aria-label="Mute or unmute all audio" title="Mute / Unmute All Audio">
+              <span class="mute-icon-wrap" id="quick-mute-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+              </span>
+            </button>
+            <input type="range" class="limbus-slider header-vol-slider hide-sm" id="header-volume-slider" min="0"
+              max="1" step="0.02" value="0.12" aria-label="Master Volume" title="Master Volume" />
+          </div>
+          <span class="audio-pill-divider" aria-hidden="true"></span>
           <button type="button" class="icon-btn audio-menu-btn" id="btn-audio-drawer" aria-expanded="false"
             aria-controls="audio-drawer" aria-label="Open Cabin Radio track list and volume"
             title="Cabin Radio Tracks &amp; Volume">
@@ -157,14 +173,49 @@
         </button>
       </div>
 
-      <div class="audio-volume-row">
-        <label for="audio-volume-slider" class="mono-micro">VOL</label>
-        <input type="range" id="audio-volume-slider" min="0" max="1" step="0.02" value="0.45"
-          aria-label="Music Volume" />
-        <button type="button" class="sfx-pill" id="btn-sfx-toggle" aria-pressed="true"
-          title="Toggle Clock &amp; Stamp UI Sound Effects">
-          SFX: ON
-        </button>
+      <!-- 3-Channel Limbus Audio Mixer -->
+      <div class="audio-mixer-panel">
+        <div class="mixer-head-row">
+          <span class="mono-micro">AUDIO MIXER</span>
+          <div class="mixer-head-actions">
+            <button type="button" class="sfx-pill" id="btn-drawer-mute" aria-pressed="false"
+              title="Mute or Unmute All Channels">
+              MUTE ALL
+            </button>
+            <button type="button" class="sfx-pill" id="btn-sfx-toggle" aria-pressed="true"
+              title="Toggle Clock &amp; Stamp UI Sound Effects">
+              SFX: ON
+            </button>
+          </div>
+        </div>
+
+        <div class="mixer-row">
+          <label for="master-volume-slider" class="mixer-label">MASTER</label>
+          <input type="range" class="limbus-slider" id="master-volume-slider" min="0" max="1" step="0.02" value="0.12"
+            aria-label="Master Volume" />
+          <span class="mixer-pct" id="master-vol-pct">12%</span>
+        </div>
+
+        <div class="mixer-row">
+          <label for="audio-volume-slider" class="mixer-label">MUSIC</label>
+          <input type="range" class="limbus-slider" id="audio-volume-slider" min="0" max="1" step="0.02" value="0.50"
+            aria-label="Cabin Radio Music Volume" />
+          <span class="mixer-pct" id="music-vol-pct">50%</span>
+        </div>
+
+        <div class="mixer-row">
+          <label for="voice-volume-slider" class="mixer-label">VOICE</label>
+          <input type="range" class="limbus-slider" id="voice-volume-slider" min="0" max="1" step="0.02" value="0.90"
+            aria-label="Sinner Voiceline Volume" />
+          <span class="mixer-pct" id="voice-vol-pct">90%</span>
+        </div>
+
+        <div class="mixer-row">
+          <label for="sfx-volume-slider" class="mixer-label">UI SFX</label>
+          <input type="range" class="limbus-slider" id="sfx-volume-slider" min="0" max="1" step="0.02" value="0.65"
+            aria-label="UI Sound Effects Volume" />
+          <span class="mixer-pct" id="sfx-vol-pct">65%</span>
+        </div>
       </div>
 
       <div class="track-list" id="audio-track-list" role="listbox" aria-label="Available Cabin Radio Tracks"></div>

@@ -12,8 +12,14 @@ class CabinAudioEngine {
     this._buildShuffleQueue(null);
     this.currentIndex = this.shuffleQueue.length ? this.shuffleQueue[0] : 0;
     this.isPlaying = false;
-    this.volume = 0.45;
+    this.masterVolume = 0.12;
+    this.volume = 0.50;      // BGM (Cabin Radio)
+    this.voiceVolume = 0.90; // Sinner Voicelines
+    this.sfxVolume = 0.65;   // Mechanical Tick / Stamp SFX
+    this.isMuted = false;
     this.sfxEnabled = true;
+    this._loadPrefs();
+
     this.usingFallbackSynth = false;
     this.statusText = "Shuffle Ready · Tap Play for Cabin Radio";
     this.onStateChange = null;
@@ -22,11 +28,12 @@ class CabinAudioEngine {
     this.audio = new Audio();
     this.audio.preload = "none";
     this.audio.loop = false;
-    this.audio.volume = this.volume;
+    this.audio.volume = this._effectiveBgmVolume();
 
     // Dedicated HTML5 Audio channel for official Sinner WAV voicelines (auto-ducks BGM)
     this.voiceAudio = new Audio();
     this.voiceAudio.preload = "none";
+    this.voiceAudio.volume = this._effectiveVoiceVolume();
     this.voiceActiveKey = null;
     this.onVoiceChange = null;
     this._isDucked = false;
@@ -102,21 +109,72 @@ class CabinAudioEngine {
     this.voiceAudio.addEventListener("error", finishVoice);
   }
 
+  _loadPrefs() {
+    try {
+      const raw = localStorage.getItem("lcb_audio_prefs_v2");
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (typeof p.masterVolume === "number") this.masterVolume = Math.max(0, Math.min(1, p.masterVolume));
+      if (typeof p.volume === "number") this.volume = Math.max(0, Math.min(1, p.volume));
+      if (typeof p.voiceVolume === "number") this.voiceVolume = Math.max(0, Math.min(1, p.voiceVolume));
+      if (typeof p.sfxVolume === "number") this.sfxVolume = Math.max(0, Math.min(1, p.sfxVolume));
+      if (typeof p.isMuted === "boolean") this.isMuted = p.isMuted;
+      if (typeof p.sfxEnabled === "boolean") this.sfxEnabled = p.sfxEnabled;
+    } catch (_) {}
+  }
+
+  _savePrefs() {
+    try {
+      localStorage.setItem(
+        "lcb_audio_prefs_v2",
+        JSON.stringify({
+          masterVolume: this.masterVolume,
+          volume: this.volume,
+          voiceVolume: this.voiceVolume,
+          sfxVolume: this.sfxVolume,
+          isMuted: this.isMuted,
+          sfxEnabled: this.sfxEnabled
+        })
+      );
+    } catch (_) {}
+  }
+
+  _effectiveBgmVolume() {
+    if (this.isMuted) return 0;
+    const base = this.volume * this.masterVolume;
+    return this._isDucked ? base * 0.22 : base;
+  }
+
+  _effectiveVoiceVolume() {
+    if (this.isMuted) return 0;
+    return Math.max(0, Math.min(1, this.voiceVolume * this.masterVolume));
+  }
+
+  _effectiveSfxGain() {
+    if (this.isMuted || !this.sfxEnabled) return 0;
+    return this.sfxVolume * this.masterVolume;
+  }
+
+  _syncLiveVolumes() {
+    this.audio.volume = this._effectiveBgmVolume();
+    this.voiceAudio.volume = this._effectiveVoiceVolume();
+    if (this.synthGain && this.ctx) {
+      const target = this.isMuted
+        ? 0.0001
+        : Math.max(0.0001, this._effectiveBgmVolume() * 0.28);
+      this.synthGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.08);
+    }
+  }
+
   _applyDuck() {
     this._isDucked = true;
-    this.audio.volume = Math.max(0.05, this.volume * 0.22);
-    if (this.synthGain && this.ctx) {
-      this.synthGain.gain.setTargetAtTime(Math.max(0.01, this.volume * 0.07), this.ctx.currentTime, 0.08);
-    }
+    this._syncLiveVolumes();
   }
 
   _restoreDuck() {
     if (!this._isDucked) return;
     this._isDucked = false;
-    this.audio.volume = this.volume;
-    if (this.synthGain && this.ctx) {
-      this.synthGain.gain.setTargetAtTime(Math.max(0.01, this.volume * 0.28), this.ctx.currentTime, 0.14);
-    }
+    this._syncLiveVolumes();
   }
 
   async playVoiceline(url, key) {
@@ -134,7 +192,7 @@ class CabinAudioEngine {
 
     try {
       this.voiceAudio.src = url;
-      this.voiceAudio.volume = Math.min(1, Math.max(0.55, this.volume + 0.35));
+      this.voiceAudio.volume = this._effectiveVoiceVolume();
       this.voiceAudio.load();
       await this.voiceAudio.play();
       return true;
@@ -179,19 +237,50 @@ class CabinAudioEngine {
     return this.tracks[this.currentIndex] || this.tracks[0];
   }
 
+  setMasterVolume(val) {
+    this.masterVolume = Math.max(0, Math.min(1, Number(val)));
+    if (this.masterVolume > 0 && this.isMuted) this.isMuted = false;
+    this._syncLiveVolumes();
+    this._savePrefs();
+    this._emit();
+  }
+
   setVolume(val) {
-    const clamped = Math.max(0, Math.min(1, Number(val)));
-    this.volume = clamped;
-    this.audio.volume = this._isDucked ? Math.max(0.05, clamped * 0.22) : clamped;
-    if (this.synthGain && this.ctx) {
-      const mult = this._isDucked ? 0.07 : 0.28;
-      this.synthGain.gain.setTargetAtTime(clamped * mult, this.ctx.currentTime, 0.08);
+    this.volume = Math.max(0, Math.min(1, Number(val)));
+    if (this.volume > 0 && this.isMuted) this.isMuted = false;
+    this._syncLiveVolumes();
+    this._savePrefs();
+    this._emit();
+  }
+
+  setVoiceVolume(val) {
+    this.voiceVolume = Math.max(0, Math.min(1, Number(val)));
+    if (this.voiceVolume > 0 && this.isMuted) this.isMuted = false;
+    this._syncLiveVolumes();
+    this._savePrefs();
+    this._emit();
+  }
+
+  setSfxVolume(val) {
+    this.sfxVolume = Math.max(0, Math.min(1, Number(val)));
+    if (this.sfxVolume > 0) {
+      this.sfxEnabled = true;
+      if (this.isMuted) this.isMuted = false;
     }
+    this._savePrefs();
+    this._emit();
+  }
+
+  toggleMute() {
+    this.isMuted = !this.isMuted;
+    this._syncLiveVolumes();
+    this._savePrefs();
     this._emit();
   }
 
   toggleSfx() {
     this.sfxEnabled = !this.sfxEnabled;
+    this._savePrefs();
     if (this.sfxEnabled) {
       this.playTick();
     }
@@ -215,7 +304,7 @@ class CabinAudioEngine {
         this.audio.src = track.url;
         this.audio.load();
       }
-      this.audio.volume = this.volume;
+      this.audio.volume = this._effectiveBgmVolume();
       this.statusText = "Tuning Mephistopheles receiver...";
       this._emit();
 
@@ -314,7 +403,7 @@ class CabinAudioEngine {
 
     const master = ctx.createGain();
     master.gain.setValueAtTime(0.0001, ctx.currentTime);
-    master.gain.exponentialRampToValueAtTime(Math.max(0.01, this.volume * 0.28), ctx.currentTime + 1.2);
+    master.gain.exponentialRampToValueAtTime(Math.max(0.0001, this._effectiveBgmVolume() * 0.28), ctx.currentTime + 1.2);
     master.connect(ctx.destination);
     this.synthGain = master;
 
@@ -405,7 +494,8 @@ class CabinAudioEngine {
    * Subtle mechanical UI sound effects (Dante clock tick & corporate rubber stamp)
    */
   playTick() {
-    if (!this.sfxEnabled) return;
+    const sfxScale = this._effectiveSfxGain();
+    if (sfxScale <= 0.005) return;
     const ctx = this._ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
@@ -414,8 +504,8 @@ class CabinAudioEngine {
     osc.type = "triangle";
     osc.frequency.setValueAtTime(640, now);
     osc.frequency.exponentialRampToValueAtTime(280, now + 0.045);
-    gain.gain.setValueAtTime(0.07, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    gain.gain.setValueAtTime(0.09 * sfxScale, now);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.05);
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start(now);
@@ -423,7 +513,8 @@ class CabinAudioEngine {
   }
 
   playStamp() {
-    if (!this.sfxEnabled) return;
+    const sfxScale = this._effectiveSfxGain();
+    if (sfxScale <= 0.005) return;
     const ctx = this._ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
@@ -433,8 +524,8 @@ class CabinAudioEngine {
     thud.type = "sine";
     thud.frequency.setValueAtTime(140, now);
     thud.frequency.exponentialRampToValueAtTime(42, now + 0.16);
-    thudGain.gain.setValueAtTime(0.18, now);
-    thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    thudGain.gain.setValueAtTime(0.22 * sfxScale, now);
+    thudGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.18);
     thud.connect(thudGain);
     thudGain.connect(ctx.destination);
     thud.start(now);
@@ -444,25 +535,33 @@ class CabinAudioEngine {
     const chimeGain = ctx.createGain();
     chime.type = "sine";
     chime.frequency.setValueAtTime(587.33, now + 0.06); // D5
-    chimeGain.gain.setValueAtTime(0.07, now + 0.06);
-    chimeGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
+    chimeGain.gain.setValueAtTime(0.09 * sfxScale, now + 0.06);
+    chimeGain.gain.exponentialRampToValueAtTime(0.0006, now + 0.65);
     chime.connect(chimeGain);
     chimeGain.connect(ctx.destination);
     chime.start(now + 0.06);
     chime.stop(now + 0.68);
   }
 
+  getState() {
+    return {
+      isPlaying: this.isPlaying,
+      masterVolume: this.masterVolume,
+      volume: this.volume,
+      voiceVolume: this.voiceVolume,
+      sfxVolume: this.sfxVolume,
+      isMuted: this.isMuted,
+      sfxEnabled: this.sfxEnabled,
+      track: this.getCurrentTrack(),
+      trackIndex: this.currentIndex,
+      usingFallbackSynth: this.usingFallbackSynth,
+      statusText: this.statusText
+    };
+  }
+
   _emit() {
     if (typeof this.onStateChange === "function") {
-      this.onStateChange({
-        isPlaying: this.isPlaying,
-        volume: this.volume,
-        sfxEnabled: this.sfxEnabled,
-        track: this.getCurrentTrack(),
-        trackIndex: this.currentIndex,
-        usingFallbackSynth: this.usingFallbackSynth,
-        statusText: this.statusText
-      });
+      this.onStateChange(this.getState());
     }
   }
 }

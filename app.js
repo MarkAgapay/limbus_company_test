@@ -56,7 +56,18 @@
     drawerPlayText: document.getElementById("drawer-play-text"),
     btnNextTrack: document.getElementById("btn-next-track"),
     btnShuffleTrack: document.getElementById("btn-shuffle-track"),
+    btnQuickMute: document.getElementById("btn-quick-mute"),
+    quickMuteIcon: document.getElementById("quick-mute-icon"),
+    headerVolumeSlider: document.getElementById("header-volume-slider"),
+    btnDrawerMute: document.getElementById("btn-drawer-mute"),
+    masterVolumeSlider: document.getElementById("master-volume-slider"),
+    masterVolPct: document.getElementById("master-vol-pct"),
     audioVolumeSlider: document.getElementById("audio-volume-slider"),
+    musicVolPct: document.getElementById("music-vol-pct"),
+    voiceVolumeSlider: document.getElementById("voice-volume-slider"),
+    voiceVolPct: document.getElementById("voice-vol-pct"),
+    sfxVolumeSlider: document.getElementById("sfx-volume-slider"),
+    sfxVolPct: document.getElementById("sfx-vol-pct"),
     btnSfxToggle: document.getElementById("btn-sfx-toggle"),
     audioTrackList: document.getElementById("audio-track-list"),
 
@@ -293,6 +304,9 @@
   /* ==================== AUDIO UI BINDING ==================== */
   const PLAY_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   const PAUSE_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+  const VOL_HIGH_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  const VOL_LOW_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+  const VOL_MUTED_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
 
   function renderTrackList() {
     el.audioTrackList.innerHTML = "";
@@ -327,9 +341,36 @@
     el.audioTrackArtist.textContent = `${audioState.track.artist} · ${audioState.track.source}`;
     el.audioStatusText.textContent = audioState.statusText;
 
+    const muted = audioState.isMuted || audioState.masterVolume === 0;
+    const masterVal = muted ? 0 : audioState.masterVolume;
+
+    el.btnQuickMute.classList.toggle("is-muted", muted);
+    el.btnQuickMute.setAttribute("aria-pressed", String(muted));
+    el.quickMuteIcon.innerHTML = muted
+      ? VOL_MUTED_SVG
+      : masterVal < 0.45
+        ? VOL_LOW_SVG
+        : VOL_HIGH_SVG;
+
+    el.btnDrawerMute.classList.toggle("is-muted-active", muted);
+    el.btnDrawerMute.setAttribute("aria-pressed", String(muted));
+    el.btnDrawerMute.textContent = muted ? "MUTED" : "MUTE ALL";
+
+    el.headerVolumeSlider.value = String(masterVal);
+    el.masterVolumeSlider.value = String(masterVal);
+    el.masterVolPct.textContent = `${Math.round(masterVal * 100)}%`;
+
+    el.audioVolumeSlider.value = String(audioState.volume);
+    el.musicVolPct.textContent = `${Math.round(audioState.volume * 100)}%`;
+
+    el.voiceVolumeSlider.value = String(audioState.voiceVolume);
+    el.voiceVolPct.textContent = `${Math.round(audioState.voiceVolume * 100)}%`;
+
+    el.sfxVolumeSlider.value = String(audioState.sfxEnabled ? audioState.sfxVolume : 0);
+    el.sfxVolPct.textContent = audioState.sfxEnabled ? `${Math.round(audioState.sfxVolume * 100)}%` : "OFF";
+
     el.btnSfxToggle.setAttribute("aria-pressed", String(audioState.sfxEnabled));
     el.btnSfxToggle.textContent = audioState.sfxEnabled ? "SFX: ON" : "SFX: OFF";
-    el.audioVolumeSlider.value = String(audioState.volume);
 
     const items = el.audioTrackList.querySelectorAll(".track-item");
     items.forEach((item, idx) => {
@@ -1266,7 +1307,13 @@
       const track = await audio.playRandomTrack();
       if (track) showToast(`Shuffled Cabin Radio: ${track.title}`);
     });
+    el.btnQuickMute.addEventListener("click", () => audio.toggleMute());
+    el.btnDrawerMute.addEventListener("click", () => audio.toggleMute());
+    el.headerVolumeSlider.addEventListener("input", (e) => audio.setMasterVolume(e.target.value));
+    el.masterVolumeSlider.addEventListener("input", (e) => audio.setMasterVolume(e.target.value));
     el.audioVolumeSlider.addEventListener("input", (e) => audio.setVolume(e.target.value));
+    el.voiceVolumeSlider.addEventListener("input", (e) => audio.setVoiceVolume(e.target.value));
+    el.sfxVolumeSlider.addEventListener("input", (e) => audio.setSfxVolume(e.target.value));
     el.btnSfxToggle.addEventListener("click", () => audio.toggleSfx());
 
     el.btnAudioDrawer.addEventListener("click", (e) => {
@@ -1378,15 +1425,7 @@
     initTheme();
     applyRandomLandingBackground(false);
     renderTrackList();
-    syncAudioUi({
-      isPlaying: audio.isPlaying,
-      volume: audio.volume,
-      sfxEnabled: audio.sfxEnabled,
-      track: audio.getCurrentTrack(),
-      trackIndex: audio.currentIndex,
-      usingFallbackSynth: audio.usingFallbackSynth,
-      statusText: audio.statusText
-    });
+    syncAudioUi(audio.getState());
     // Attach fallbacks and resolve protocol-safe URLs on static cover/header images
     document.querySelectorAll(".brand-logo, .clock-core-logo").forEach((img) => {
       attachFallback(img, "LIMBUS CO.", "#d9303e", DATA.brandAssets.logoFallback);
