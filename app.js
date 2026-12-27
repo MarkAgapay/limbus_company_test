@@ -50,6 +50,7 @@
     btnCloseAudioDrawer: document.getElementById("btn-close-audio-drawer"),
     audioTrackTitle: document.getElementById("audio-track-title"),
     audioTrackArtist: document.getElementById("audio-track-artist"),
+    audioStatusBar: document.getElementById("audio-status-bar"),
     audioStatusText: document.getElementById("audio-status-text"),
     btnPrevTrack: document.getElementById("btn-prev-track"),
     btnDrawerPlay: document.getElementById("btn-drawer-play"),
@@ -281,7 +282,7 @@
     el.themeBtnLabel.textContent = normalized === "light" ? "Dark" : "Light";
     try {
       localStorage.setItem("lcb_theme", normalized);
-    } catch (_) {}
+    } catch (_) { }
 
     if (notify) {
       audio.playTick();
@@ -297,13 +298,14 @@
     let saved = null;
     try {
       saved = localStorage.getItem("lcb_theme");
-    } catch (_) {}
+    } catch (_) { }
     applyTheme(saved || "dark", false);
   }
 
   /* ==================== AUDIO UI BINDING ==================== */
   const PLAY_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   const PAUSE_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+  const SPINNER_SVG = '<svg class="audio-spinner-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9" opacity="0.25"/><path d="M12 3a9 9 0 0 1 9 9"/></svg>';
   const VOL_HIGH_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
   const VOL_LOW_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
   const VOL_MUTED_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
@@ -321,7 +323,10 @@
           <span class="track-item-title">${track.title}</span>
           <span class="track-item-sub">${track.artist} · ${track.cabinLabel}</span>
         </span>
-        <span class="track-item-num">0${idx + 1}</span>
+        <span class="track-item-right">
+          <span class="track-item-spinner" aria-hidden="true"></span>
+          <span class="track-item-num">0${idx + 1}</span>
+        </span>
       `;
       btn.addEventListener("click", () => {
         audio.selectTrack(idx, true);
@@ -332,13 +337,25 @@
 
   function syncAudioUi(audioState) {
     const playing = audioState.isPlaying;
-    el.btnAudioToggle.classList.toggle("is-playing", playing);
-    el.audioPlayIcon.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
-    el.audioBtnLabel.textContent = playing ? "On Air" : "Radio";
-    el.drawerPlayText.textContent = playing ? "Pause Cabin Audio" : "Play Cabin Audio";
+    const loading = Boolean(playing && audioState.isLoading);
+
+    el.btnAudioToggle.classList.toggle("is-loading", loading);
+    el.btnAudioToggle.classList.toggle("is-playing", playing && !loading);
+    el.btnAudioToggle.setAttribute("aria-busy", String(loading));
+    el.audioPlayIcon.innerHTML = loading ? SPINNER_SVG : (playing ? PAUSE_SVG : PLAY_SVG);
+    el.audioBtnLabel.textContent = loading ? "Loading" : (playing ? "On Air" : "Radio");
+
+    el.btnDrawerPlay.classList.toggle("is-loading", loading);
+    el.btnDrawerPlay.setAttribute("aria-busy", String(loading));
+    el.drawerPlayText.textContent = loading
+      ? "Loading Song..."
+      : (playing ? "Pause Cabin Audio" : "Play Cabin Audio");
 
     el.audioTrackTitle.textContent = audioState.track.title;
     el.audioTrackArtist.textContent = `${audioState.track.artist} · ${audioState.track.source}`;
+    if (el.audioStatusBar) {
+      el.audioStatusBar.classList.toggle("is-loading", loading);
+    }
     el.audioStatusText.textContent = audioState.statusText;
 
     const muted = audioState.isMuted || audioState.masterVolume === 0;
@@ -376,6 +393,7 @@
     items.forEach((item, idx) => {
       const active = idx === audioState.trackIndex;
       item.classList.toggle("is-current", active);
+      item.classList.toggle("is-loading", active && loading);
       item.setAttribute("aria-selected", String(active));
     });
   }

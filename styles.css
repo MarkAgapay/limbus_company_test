@@ -303,6 +303,17 @@ input:focus-visible {
   box-shadow: 0 0 0 1px rgba(223, 178, 88, 0.12), 0 0 16px rgba(223, 178, 88, 0.14);
 }
 
+.audio-pill-group:has(.audio-play-btn.is-loading) {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(223, 178, 88, 0.2), 0 0 18px rgba(223, 178, 88, 0.22);
+  animation: audioPillPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes audioPillPulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(223, 178, 88, 0.14), 0 0 10px rgba(223, 178, 88, 0.12); }
+  50% { box-shadow: 0 0 0 1px rgba(223, 178, 88, 0.34), 0 0 20px rgba(217, 48, 62, 0.22); }
+}
+
 .audio-pill-group .icon-btn {
   height: 32px;
   border: none;
@@ -437,6 +448,8 @@ input:focus-visible {
 }
 
 .audio-play-btn {
+  position: relative;
+  overflow: hidden;
   gap: 7px;
   line-height: 1;
 }
@@ -444,6 +457,68 @@ input:focus-visible {
 .audio-play-btn.is-playing {
   color: var(--gold);
   background: transparent;
+}
+
+.audio-play-btn.is-loading {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.audio-play-btn.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(223, 178, 88, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: audioSheen 1.25s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes audioSheen {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.audio-spinner-svg {
+  animation: audioSpin 0.8s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes audioSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Pulsing loading dots in header pill while song buffers */
+.loading-dots {
+  display: none;
+  align-items: center;
+  gap: 3px;
+  margin-left: -1px;
+}
+
+.audio-play-btn.is-loading .loading-dots {
+  display: inline-flex;
+}
+
+.loading-dots span {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: loadingDotBounce 1.05s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.18s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes loadingDotBounce {
+  0%, 80%, 100% { opacity: 0.28; transform: scale(0.75); }
+  40% { opacity: 1; transform: scale(1.2); }
 }
 
 /* Live Equalizer Bars: cleanly anchored to a shared bottom baseline */
@@ -456,7 +531,7 @@ input:focus-visible {
   margin-left: 1px;
 }
 
-.audio-play-btn.is-playing .eq-bars {
+.audio-play-btn.is-playing:not(.is-loading) .eq-bars {
   display: inline-flex;
 }
 
@@ -543,14 +618,56 @@ html[data-theme="light"] .theme-icon-light { display: inline-flex; }
 }
 
 .audio-status-line {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 10px 0 12px;
-  padding: 6px 10px;
+  padding: 7px 10px;
   border-radius: var(--radius-sm);
   background: var(--bg-inset);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--gold);
+  transition: border-color var(--transition-fast);
+}
+
+.audio-status-line.is-loading {
+  border-color: var(--border-strong);
+}
+
+.audio-status-line.is-loading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 42%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--crimson), transparent);
+  animation: audioTuningSlide 1.15s ease-in-out infinite;
+}
+
+@keyframes audioTuningSlide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}
+
+.status-spinner {
+  display: none;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(223, 178, 88, 0.25);
+  border-top-color: var(--gold);
+  animation: audioSpin 0.75s linear infinite;
+}
+
+.audio-status-line.is-loading .status-spinner {
+  display: inline-block;
 }
 
 .audio-transport {
@@ -570,6 +687,7 @@ html[data-theme="light"] .theme-icon-light { display: inline-flex; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   font-size: 0.82rem;
   font-weight: 600;
   transition: background var(--transition-fast), border-color var(--transition-fast);
@@ -581,6 +699,8 @@ html[data-theme="light"] .theme-icon-light { display: inline-flex; }
 }
 
 .transport-primary {
+  position: relative;
+  overflow: hidden;
   flex: 1;
   background: var(--crimson);
   border-color: var(--crimson);
@@ -590,6 +710,32 @@ html[data-theme="light"] .theme-icon-light { display: inline-flex; }
 .transport-primary:hover {
   background: var(--crimson-deep);
   border-color: var(--crimson-deep);
+}
+
+.transport-primary.is-loading {
+  background: linear-gradient(120deg, var(--crimson-deep), var(--crimson), #b8343d);
+  background-size: 200% 100%;
+  animation: audioBtnFlow 1.4s ease-in-out infinite;
+}
+
+@keyframes audioBtnFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.btn-inline-spinner {
+  display: none;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  animation: audioSpin 0.75s linear infinite;
+}
+
+.transport-primary.is-loading .btn-inline-spinner {
+  display: inline-block;
 }
 
 .audio-mixer-panel {
@@ -706,11 +852,37 @@ html[data-theme="light"] .theme-icon-light { display: inline-flex; }
   display: block;
 }
 
+.track-item-right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 18px;
+}
+
 .track-item-num {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--gold);
   flex-shrink: 0;
+}
+
+.track-item-spinner {
+  display: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid rgba(223, 178, 88, 0.25);
+  border-top-color: var(--gold);
+  animation: audioSpin 0.75s linear infinite;
+}
+
+.track-item.is-loading .track-item-num {
+  display: none;
+}
+
+.track-item.is-loading .track-item-spinner {
+  display: inline-block;
 }
 
 /* ==================== MAIN CONTAINER & SCREENS ==================== */

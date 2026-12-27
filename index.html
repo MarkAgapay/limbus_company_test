@@ -57,6 +57,9 @@
               </svg>
             </span>
             <span class="btn-label hide-xs" id="audio-btn-label">Radio</span>
+            <span class="loading-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
             <span class="eq-bars" id="eq-bars" aria-hidden="true">
               <span></span><span></span><span></span>
             </span>
@@ -75,7 +78,7 @@
               </span>
             </button>
             <input type="range" class="limbus-slider header-vol-slider hide-sm" id="header-volume-slider" min="0"
-              max="1" step="0.02" value="0.12" aria-label="Master Volume" title="Master Volume" />
+              max="1" step="0.02" value="0.50" aria-label="Master Volume" title="Master Volume" />
           </div>
           <span class="audio-pill-divider" aria-hidden="true"></span>
           <button type="button" class="icon-btn audio-menu-btn" id="btn-audio-drawer" aria-expanded="false"
@@ -142,7 +145,10 @@
           aria-label="Close radio panel">&times;</button>
       </div>
 
-      <div class="audio-status-line" id="audio-status-text">Standby. Tap Play to activate Cabin Radio</div>
+      <div class="audio-status-line" id="audio-status-bar">
+        <span class="status-spinner" aria-hidden="true"></span>
+        <span id="audio-status-text">Standby. Tap Play to activate Cabin Radio</span>
+      </div>
 
       <div class="audio-transport">
         <button type="button" class="transport-btn" id="btn-prev-track" aria-label="Previous track"
@@ -152,6 +158,7 @@
           </svg>
         </button>
         <button type="button" class="transport-btn transport-primary" id="btn-drawer-play" aria-label="Play or pause">
+          <span class="btn-inline-spinner" aria-hidden="true"></span>
           <span id="drawer-play-text">Play Cabin Audio</span>
         </button>
         <button type="button" class="transport-btn" id="btn-next-track" aria-label="Next random track"
@@ -191,30 +198,30 @@
 
         <div class="mixer-row">
           <label for="master-volume-slider" class="mixer-label">MASTER</label>
-          <input type="range" class="limbus-slider" id="master-volume-slider" min="0" max="1" step="0.02" value="0.12"
+          <input type="range" class="limbus-slider" id="master-volume-slider" min="0" max="1" step="0.02" value="0.50"
             aria-label="Master Volume" />
-          <span class="mixer-pct" id="master-vol-pct">12%</span>
+          <span class="mixer-pct" id="master-vol-pct">50%</span>
         </div>
 
         <div class="mixer-row">
           <label for="audio-volume-slider" class="mixer-label">MUSIC</label>
-          <input type="range" class="limbus-slider" id="audio-volume-slider" min="0" max="1" step="0.02" value="0.50"
+          <input type="range" class="limbus-slider" id="audio-volume-slider" min="0" max="1" step="0.02" value="0.12"
             aria-label="Cabin Radio Music Volume" />
-          <span class="mixer-pct" id="music-vol-pct">50%</span>
+          <span class="mixer-pct" id="music-vol-pct">12%</span>
         </div>
 
         <div class="mixer-row">
           <label for="voice-volume-slider" class="mixer-label">VOICE</label>
-          <input type="range" class="limbus-slider" id="voice-volume-slider" min="0" max="1" step="0.02" value="0.90"
+          <input type="range" class="limbus-slider" id="voice-volume-slider" min="0" max="1" step="0.02" value="0.44"
             aria-label="Sinner Voiceline Volume" />
-          <span class="mixer-pct" id="voice-vol-pct">90%</span>
+          <span class="mixer-pct" id="voice-vol-pct">44%</span>
         </div>
 
         <div class="mixer-row">
           <label for="sfx-volume-slider" class="mixer-label">UI SFX</label>
-          <input type="range" class="limbus-slider" id="sfx-volume-slider" min="0" max="1" step="0.02" value="0.65"
+          <input type="range" class="limbus-slider" id="sfx-volume-slider" min="0" max="1" step="0.02" value="0.60"
             aria-label="UI Sound Effects Volume" />
-          <span class="mixer-pct" id="sfx-vol-pct">65%</span>
+          <span class="mixer-pct" id="sfx-vol-pct">60%</span>
         </div>
       </div>
 

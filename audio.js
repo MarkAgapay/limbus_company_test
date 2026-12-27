@@ -12,10 +12,13 @@ class CabinAudioEngine {
     this._buildShuffleQueue(null);
     this.currentIndex = this.shuffleQueue.length ? this.shuffleQueue[0] : 0;
     this.isPlaying = false;
-    this.masterVolume = 0.12;
-    this.volume = 0.50;      // BGM (Cabin Radio)
-    this.voiceVolume = 0.90; // Sinner Voicelines
-    this.sfxVolume = 0.65;   // Mechanical Tick / Stamp SFX
+    this.isLoading = false;
+    this._loadedSrc = null;
+    this._playRequestId = 0;
+    this.masterVolume = 0.50;
+    this.volume = 0.12;      // BGM (Cabin Radio)
+    this.voiceVolume = 0.44; // Sinner Voicelines
+    this.sfxVolume = 0.60;   // Mechanical Tick / Stamp SFX
     this.isMuted = false;
     this.sfxEnabled = true;
     this._loadPrefs();
@@ -77,22 +80,50 @@ class CabinAudioEngine {
       }
     });
 
+    this.audio.addEventListener("loadstart", () => {
+      if (this.isPlaying && !this.usingFallbackSynth) {
+        this.isLoading = true;
+        this.statusText = "Loading song... Tuning Mephistopheles receiver";
+        this._emit();
+      }
+    });
+
     this.audio.addEventListener("playing", () => {
+      this.isLoading = false;
       this.usingFallbackSynth = false;
       const track = this.getCurrentTrack();
       this.statusText = `Shuffled · ${track.cabinLabel}`;
       this._emit();
     });
 
+    this.audio.addEventListener("timeupdate", () => {
+      if (this.isLoading && this.isPlaying && !this.audio.paused && this.audio.currentTime > 0) {
+        this.isLoading = false;
+        const track = this.getCurrentTrack();
+        this.statusText = `Shuffled · ${track.cabinLabel}`;
+        this._emit();
+      }
+    });
+
     this.audio.addEventListener("waiting", () => {
       if (this.isPlaying && !this.usingFallbackSynth) {
-        this.statusText = "Tuning Mephistopheles receiver...";
+        this.isLoading = true;
+        this.statusText = "Buffering song... Tuning Mephistopheles receiver";
+        this._emit();
+      }
+    });
+
+    this.audio.addEventListener("stalled", () => {
+      if (this.isPlaying && !this.usingFallbackSynth && this.audio.readyState < 3) {
+        this.isLoading = true;
+        this.statusText = "Buffering song... Waiting for signal";
         this._emit();
       }
     });
 
     this.audio.addEventListener("error", () => {
       if (!this.isPlaying) return;
+      this.isLoading = false;
       // Seamless automatic fallback to built-in Web Audio clockwork synth
       this.statusText = "Signal weak · switched to Onboard Bus Synth";
       this._startSynth();
@@ -111,7 +142,7 @@ class CabinAudioEngine {
 
   _loadPrefs() {
     try {
-      const raw = localStorage.getItem("lcb_audio_prefs_v2");
+      const raw = localStorage.getItem("lcb_audio_prefs_v3");
       if (!raw) return;
       const p = JSON.parse(raw);
       if (typeof p.masterVolume === "number") this.masterVolume = Math.max(0, Math.min(1, p.masterVolume));
@@ -126,7 +157,7 @@ class CabinAudioEngine {
   _savePrefs() {
     try {
       localStorage.setItem(
-        "lcb_audio_prefs_v2",
+        "lcb_audio_prefs_v3",
         JSON.stringify({
           masterVolume: this.masterVolume,
           volume: this.volume,
@@ -288,11 +319,13 @@ class CabinAudioEngine {
   }
 
   async play() {
+    const reqId = ++this._playRequestId;
     const track = this.getCurrentTrack();
     this.isPlaying = true;
     this._stopSynth();
 
     if (!track || track.isSynth || !track.url) {
+      this.isLoading = false;
       this._startSynth();
       this.statusText = "Onboard Synth · Dante's Pendulum Drone";
       this._emit();
@@ -300,19 +333,37 @@ class CabinAudioEngine {
     }
 
     try {
-      if (this.audio.src !== track.url) {
+      const isNewTrack = this._loadedSrc !== track.url;
+      if (isNewTrack) {
+        this._loadedSrc = track.url;
         this.audio.src = track.url;
         this.audio.load();
       }
       this.audio.volume = this._effectiveBgmVolume();
-      this.statusText = "Tuning Mephistopheles receiver...";
+      this.isLoading = isNewTrack || this.audio.readyState < 3;
+      this.statusText = this.isLoading
+        ? "Loading song... Tuning Mephistopheles receiver"
+        : `Shuffled · ${track.cabinLabel}`;
       this._emit();
 
       const playPromise = this.audio.play();
       if (playPromise !== undefined) {
         await playPromise;
       }
+
+      if (reqId !== this._playRequestId || !this.isPlaying) return;
+      if (this.audio.readyState >= 3 && !this.audio.paused) {
+        this.isLoading = false;
+        this.statusText = `Shuffled · ${track.cabinLabel}`;
+        this._emit();
+      }
     } catch (err) {
+      if (reqId !== this._playRequestId) return;
+      this.isLoading = false;
+      if (err && err.name === "AbortError") {
+        if (!this.isPlaying) this._emit();
+        return;
+      }
       // Mobile autoplay restriction or network issue: gracefully fallback to synth if user triggered
       if (err && err.name === "NotAllowedError") {
         this.isPlaying = false;
@@ -326,7 +377,9 @@ class CabinAudioEngine {
   }
 
   pause() {
+    this._playRequestId += 1;
     this.isPlaying = false;
+    this.isLoading = false;
     try {
       this.audio.pause();
     } catch (_) {}
@@ -345,6 +398,7 @@ class CabinAudioEngine {
 
   async selectTrack(index, autoPlay = true) {
     if (!this.tracks.length) return;
+    this._playRequestId += 1;
     this.currentIndex = ((index % this.tracks.length) + this.tracks.length) % this.tracks.length;
     const posInQueue = this.shuffleQueue.indexOf(this.currentIndex);
     if (posInQueue !== -1) {
@@ -358,6 +412,7 @@ class CabinAudioEngine {
     if (autoPlay || this.isPlaying) {
       await this.play();
     } else {
+      this.isLoading = false;
       const track = this.getCurrentTrack();
       this.statusText = `Selected · ${track.title}`;
       this._emit();
@@ -546,6 +601,7 @@ class CabinAudioEngine {
   getState() {
     return {
       isPlaying: this.isPlaying,
+      isLoading: this.isLoading,
       masterVolume: this.masterVolume,
       volume: this.volume,
       voiceVolume: this.voiceVolume,
