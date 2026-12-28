@@ -2167,7 +2167,7 @@ html[data-theme="light"] .verdict-rubber-stamp {
 /* Result Grid Content */
 .result-content-grid {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: start;
   gap: 28px;
   padding: 32px 40px;
@@ -2176,6 +2176,8 @@ html[data-theme="light"] .verdict-rubber-stamp {
 /* Unified Left-Column Extraction, Profile & Reaction Dossier Card */
 .unified-dossier-card {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -2225,6 +2227,8 @@ html[data-theme="light"] .unified-emblem-watermark {
 .unified-band {
   position: relative;
   z-index: 1;
+  min-width: 0;
+  max-width: 100%;
   padding: 24px 28px;
 }
 
@@ -2271,6 +2275,8 @@ html[data-theme="light"] .unified-emblem-watermark {
 /* Interactive Sinner Dialogue Scene Box (Band 3) */
 .sinner-dialogue-box {
   margin-top: 18px;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2281,6 +2287,8 @@ html[data-theme="light"] .unified-emblem-watermark {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   background: var(--bg-surface-solid);
@@ -2288,10 +2296,12 @@ html[data-theme="light"] .unified-emblem-watermark {
 }
 
 .dialogue-speaker-id {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
+  overflow: hidden;
 }
 
 .dialogue-avatar {
@@ -2347,6 +2357,8 @@ html[data-theme="light"] .unified-emblem-watermark {
 }
 
 .dialogue-recipient {
+  display: block;
+  max-width: 100%;
   font-size: 0.64rem;
   letter-spacing: 0.08em;
   color: var(--text-muted);
@@ -2539,6 +2551,7 @@ html[data-theme="light"] .dialogue-action-note {
   line-height: 1.08;
   color: var(--text-primary);
   text-transform: uppercase;
+  overflow-wrap: break-word;
 }
 
 .extraction-direction-copy {
@@ -2546,6 +2559,7 @@ html[data-theme="light"] .dialogue-action-note {
   font-size: 0.95rem;
   line-height: 1.55;
   color: var(--text-secondary);
+  overflow-wrap: break-word;
 }
 
 .corrosion-warning-line {
@@ -2561,6 +2575,8 @@ html[data-theme="light"] .dialogue-action-note {
 
 .result-main-col,
 .result-side-col {
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -2568,6 +2584,8 @@ html[data-theme="light"] .dialogue-action-note {
 
 .dossier-section {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   padding: 20px;
   border-radius: var(--radius-md);
   background: var(--bg-inset);
@@ -2625,6 +2643,7 @@ html[data-theme="light"] .dialogue-action-note {
   font-size: 0.93rem;
   line-height: 1.64;
   color: var(--text-primary);
+  overflow-wrap: break-word;
 }
 
 .verdict-box {
@@ -2765,7 +2784,7 @@ html[data-theme="light"] .dialogue-action-note {
 
 .sync-stats-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -2986,13 +3005,13 @@ html[data-theme="light"] .weakest-action-note {
 }
 
 .top3-item {
+  width: 100%;
+  margin: 0;
   text-align: left;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 6px 8px;
-  margin: 0 -8px;
-  width: calc(100% + 16px);
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
@@ -3405,12 +3424,13 @@ html[data-theme="light"] .weakest-action-note {
 
 .preview-details-grid {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 22px;
   align-items: start;
 }
 
 .preview-col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -3559,7 +3579,7 @@ html[data-theme="light"] .weakest-action-note {
 /* ==================== RESPONSIVE BREAKPOINTS (MOBILE-FIRST TUNING) ==================== */
 @media (max-width: 860px) {
   .intro-header-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
     margin-bottom: 18px;
   }
@@ -3569,12 +3589,12 @@ html[data-theme="light"] .weakest-action-note {
   }
 
   .waiver-form {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 
   .options-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 11px;
   }
 
@@ -3583,7 +3603,7 @@ html[data-theme="light"] .weakest-action-note {
   }
 
   .result-content-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 20px;
   }
 
@@ -4079,7 +4099,7 @@ html[data-theme="light"] .weakest-action-note {
 
   .result-hero-bottom {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
       "mugshot chibi"
       "identity identity";
@@ -4422,7 +4442,7 @@ html[data-theme="light"] .weakest-action-note {
 
   .preview-voice-strip {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 10px;
     padding: 10px;
@@ -4455,7 +4475,7 @@ html[data-theme="light"] .weakest-action-note {
   }
 
   .preview-details-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 
@@ -4501,7 +4521,7 @@ html[data-theme="light"] .weakest-action-note {
 
 @media (max-width: 350px) {
   .sync-stats-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .id-mugshot-card {
