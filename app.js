@@ -1642,8 +1642,12 @@
       if (IS_FILE_PROTOCOL) img.src = DATA.brandAssets.logoFallback;
     });
     document.querySelectorAll(".mephi-illustration").forEach((img) => {
-      attachFallback(img, "MEPHISTOPHELES", "#dfb258", DATA.brandAssets.mephistophelesSideFallback);
-      if (IS_FILE_PROTOCOL) img.src = DATA.brandAssets.mephistophelesSideFallback;
+      attachFallback(
+        img,
+        "MEPHISTOPHELES",
+        "#dfb258",
+        IS_FILE_PROTOCOL ? null : DATA.brandAssets.mephistophelesSideFallback
+      );
     });
     renderIntroSinnerStrip();
     buildProgressStops();

@@ -7,8 +7,8 @@ window.LIMBUS_DATA = {
   brandAssets: {
     logo: "https://static.wikia.nocookie.net/limbuscompany/images/e/e6/Site-logo.png/revision/latest?cb=20231107040937",
     logoFallback: "https://limbuscompany.wiki.gg/images/Limbus_Company_Logo.png?9d81e0",
-    mephistophelesSide: "https://static.wikia.nocookie.net/limbuscompany/images/7/71/Mephistophelese_side_view_TGS.png/revision/latest?cb=20231206223834",
-    mephistophelesSideFallback: "https://limbuscompany.wiki.gg/images/Mephistopheles_Side.png?d576d6",
+    mephistophelesSide: "https://limbuscompany.wiki.gg/images/Mephistopheles_Side.png?d576d6",
+    mephistophelesSideFallback: "https://static.wikia.nocookie.net/limbuscompany/images/7/71/Mephistophelese_side_view_TGS.png/revision/latest?cb=20231206223834",
     heroBg: "https://limbuscompany.wiki.gg/images/Battle_A_Dark_Forest_BG.png?e46b19",
     heroBgFallback: "https://limbuscompany.wiki.gg/images/Battle_A_Dark_Forest_BG.png?e46b19"
   },
