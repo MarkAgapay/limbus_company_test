@@ -985,7 +985,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Prologue_Stage_Select_BG.png?d457b0",
       prompt:
         "Twelve hours remain until your unit reaches the next District. The cabin engine hums, the overhead strip flickers, and nobody has broken the silence yet. How do you naturally pass the ride?",
-      hrNote: "HR Note: Seatbelts are decorative. Complaining about legroom voids your commuter stipend.",
+      hrNote: "Charon refuses to turn on the heater past midnight. Mephistopheles prefers the cold.",
       options: [
         {
           key: "A",
@@ -1017,7 +1017,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_I_Stage_Select_BG.png?46d64f",
       prompt:
         "An unlabeled metallic canister sits on the supply counter with half its warning sticker torn off. Your teammates are bickering over whether to open it, toss it, or file a report. What's your first instinct?",
-      hrNote: "LCB Logistics: 'Do not lick unlabeled Wing property.' (Yes, this clause exists for a reason.)",
+      hrNote: "If it hums at a low frequency, step back and let Faust identify the Wing first. Do not shake it.",
       options: [
         {
           key: "A",
@@ -1049,7 +1049,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_II_Stage_Select_BG.png?f3f989",
       prompt:
         "Deep inside a derelict branch, an anomaly begins mimicking familiar voices from your past, replaying every regret you thought you buried. The corridor narrows. How do you move through it?",
-      hrNote: "LCE Advisory: Auditory hallucinations do not qualify for overtime hazard pay.",
+      hrNote: "Standard branch procedure: if a corridor remembers your name, do not answer it.",
       options: [
         {
           key: "A",
@@ -1081,7 +1081,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_III_Stage_Select_BG.png?38f53a",
       prompt:
         "Upper Management slides a brutal 400,000 Ahn property-damage invoice from your unit's latest contract across the desk and demands accountability. How do you handle the room?",
-      hrNote: "HR Reminder: Avoiding eye contact with senior management increases audit duration by 40%.",
+      hrNote: "Vergilius did not raise his voice when the invoice arrived. Somehow that made the room much colder.",
       options: [
         {
           key: "A",
@@ -1113,7 +1113,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_IV_Stage_Select_BG.png?b49cdc",
       prompt:
         "Static swallows the squad channel mid-operation. Half the team missed the latest directive and seconds are ticking away. What role do you instinctively slip into?",
-      hrNote: "LCB Comms Policy: Clear, concise coordination is encouraged. Panicked shouting is billed separately.",
+      hrNote: "Dante's ticking still carries through static better than the radios ever have.",
       options: [
         {
           key: "A",
@@ -1145,7 +1145,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_V_Stage_Select_BG.png?899615",
       prompt:
         "Through a bizarre payroll glitch, HR grants everyone a fully funded evening off in a quiet Nest district with zero surveillance. How do you actually unwind?",
-      hrNote: "Accounting Notice: Receipts will still be reviewed. 'Emotional nourishment' is not a tax category.",
+      hrNote: "Return to Mephistopheles before 03:13. The Night in the Backstreets does not recognize company leave.",
       options: [
         {
           key: "A",
@@ -1177,7 +1177,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_VI_Stage_Select_BG.png?224aae",
       prompt:
         "Brief solo exposure to a humming Golden Bough reveals a vivid mirage of what you secretly ache for most. Which vision holds your gaze before it fades?",
-      hrNote: "LCE Safety Warning: Do not attempt to negotiate with, adopt, or hug the Golden Bough.",
+      hrNote: "The Golden Bough only reflects what was already buried. Blaming the resonance rarely changes what you saw.",
       options: [
         {
           key: "A",
@@ -1209,7 +1209,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_VII_Stage_Select_BG.png?ab1415",
       prompt:
         "A power surge sends sparks flying across the common cabin, two teammates immediately start blaming each other at top volume, and the siren won't shut off. What happens in your first three seconds?",
-      hrNote: "Maintenance Log: Cabin wiring is rated for mild anomalies, not interpersonal yelling.",
+      hrNote: "Every red warning light on Mephistopheles has broken at least twice. Only the siren refuses to die.",
       options: [
         {
           key: "A",
@@ -1241,7 +1241,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_VIII_Stage_Select_BG.png?2c91d8",
       prompt:
         "Strictly off the record: what single habit in other people drains your patience faster than anything else in the City?",
-      hrNote: "HR Disclaimer: This booth is definitely soundproof. Please speak clearly toward the potted fern.",
+      hrNote: "Filed anonymously by Dante after the fourth argument before breakfast.",
       options: [
         {
           key: "A",
@@ -1273,7 +1273,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_IX_Stage_Select_BG.png?5fe26f",
       prompt:
         "One blank line remains at the bottom of Form 13-B: 'Personal principle you hold onto when the odds turn impossible.' What do you scrawl in red ink?",
-      hrNote: "Final Check: Signing below authorizes LCE to extract your Mirror Identity or E.G.O. without royalties.",
+      hrNote: "Most Sinners cross out their first answer before the ink dries. Nobody has asked to revise it twice.",
       options: [
         {
           key: "A",
@@ -1305,7 +1305,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Battle_A_Dark_Forest_BG.png?e46b19",
       prompt:
         "Among the debris, you spot a fractured Mirror Shard showing a version of you who never signed this contract, living safely inside a quiet Nest. What do you do before moving on?",
-      hrNote: "LCE Notice: Unauthorized staring into loose Mirror glass is deducted from break time.",
+      hrNote: "A Mirror World is only a possibility, not a refund. Looking too long tends to dull the edges of this one.",
       options: [
         {
           key: "A",
@@ -1337,7 +1337,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Battle_Casino_3F_BG.png?a34b3b",
       prompt:
         "A cornered Syndicate broker offers vital route intel in exchange for walking away unpunished after shaking down a local shopkeeper. How do you handle the deal?",
-      hrNote: "LCB Legal: Morality is billable only when it does not delay schedule targets.",
+      hrNote: "Syndicate promises expire the second your back turns. Verify the route before anyone holsters a weapon.",
       options: [
         {
           key: "A",
@@ -1369,7 +1369,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Battle_Central_Front_in_the_Smoke_War_1_BG.png?be3bbf",
       prompt:
         "Power dies mid-descent, trapping your squad in a pitch-black service elevator with twenty minutes of stale air until auxiliary relays restart. How do you handle the wait?",
-      hrNote: "Safety Bulletin: Hyperventilating consumes 18% more company oxygen.",
+      hrNote: "LCCB notes this shaft has been out of inspection since before the Smoke War. Try not to lean on the doors.",
       options: [
         {
           key: "A",
@@ -1401,7 +1401,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Battle_Aboard_Mephistopheles%27s_Deck_BG.png?307082",
       prompt:
         "Ten seconds before deployment, you catch a quiet clerical mistake in Upper Management's threat report that leaves your vanguard exposed. What is your immediate move?",
-      hrNote: "HR Filing: Corrections submitted after injury cannot be retroactively stamped.",
+      hrNote: "Field briefings are accurate up until the moment the hatch opens. After that, trust your own eyes.",
       options: [
         {
           key: "A",
@@ -1433,7 +1433,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Battle_Calw_Town_Square_BG.png?f64281",
       prompt:
         "A bruised civilian begs for shelter aboard your transport as a Backstreets district collapses behind them, though company policy strictly bans non-staff riders. Where do you stand?",
-      hrNote: "Transit Policy 4-C: Stowaways void all bumper-to-bumper Mirror warranties.",
+      hrNote: "Mephistopheles runs on things best left unexplained to civilians. Keep the boarding door shut unless ordered.",
       options: [
         {
           key: "A",
@@ -1465,7 +1465,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Battle_Dongbaek_E.G.O_Spicebush_BG.png?c4f753",
       prompt:
         "Hours after a grueling mission, everyone else has turned in except one teammate sitting alone beneath a buzzing lamp, staring at an untouched tray. What do you do?",
-      hrNote: "Wellness Desk: Free lukewarm tea is available while supplies last (supplies ran out Tuesday).",
+      hrNote: "Even with the clock turning back wounds, nobody sleeps well the night after a rough branch.",
       options: [
         {
           key: "A",
@@ -1497,7 +1497,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Battle_Erlking_Heathcliff_Rooftop_BG.png?dfde41",
       prompt:
         "An old acquaintance at the end of their rope presses an unmarked envelope into your hand, begging you to deliver it deep inside a hostile Nest with zero payment attached. Your response?",
-      hrNote: "Courier Clause: Personal side quests are strictly off the clock.",
+      hrNote: "People in the Backstreets rarely leave behind gold. Usually it is just a letter that arrived ten years too late.",
       options: [
         {
           key: "A",
@@ -1529,7 +1529,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Battle_Boutique_de_Rouge%2C_3F_BG.png?656ac3",
       prompt:
         "A high-end Wing clinic offers to painlessly erase your single worst memory for free, promising calmer nerves and cleaner field focus. What runs through your mind?",
-      hrNote: "Medical Disclaimer: Erased memories remain intellectual property of the sponsoring Wing.",
+      hrNote: "K Corp heals the body for a price. Wings that offer to touch your mind for free are never doing you a favor.",
       options: [
         {
           key: "A",
@@ -1561,7 +1561,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Battle_House_of_Spiders_Burning_Rooftop_BG.png?e8aff6",
       prompt:
         "Halfway through a ruined sector, your hired local guide slams the blast door shut behind them and bolts with your spare supply pack. What is your first reaction?",
-      hrNote: "Procurement Note: Hired guides have an average loyalty half-life of 42 minutes.",
+      hrNote: "LCCB After Team left a sticky note on this corridor: never pay a Backstreets guide in full up front.",
       options: [
         {
           key: "A",
@@ -1593,7 +1593,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Battle_Carnival_Parade_1_BG.png?259eb1",
       prompt:
         "Two teammates have spent all week passively undercutting each other's timing, dragging down the entire unit's rhythm without ever yelling openly. How do you step in?",
-      hrNote: "HR Mediation: Team-building trust falls were discontinued after the third concussion.",
+      hrNote: "Dante can rewind a severed limb in seconds. Fixing a week of petty silence takes considerably longer.",
       options: [
         {
           key: "A",
@@ -1625,7 +1625,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Battle_Bridge_to_Tiekan_Temple_BG.png?b92e00",
       prompt:
         "Border security detains your unit for four solid hours over a tiny typo on a transit manifest while rain leaks steadily through the tin awning. How do you survive the wait?",
-      hrNote: "Transit Bureau: Bribery is discouraged unless accompanied by an itemized voucher.",
+      hrNote: "Charon fell asleep on the steering wheel twenty minutes ago. The checkpoint clerk still hasn't looked up.",
       options: [
         {
           key: "A",
@@ -1657,7 +1657,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_I_Stage_Select_BG.png?46d64f",
       prompt:
         "Sweeping an abandoned facility locker room, you notice one intact personal keepsake left behind by a former employee. Which item holds your eye the longest?",
-      hrNote: "Salvage Rule: Personal trinkets hold zero monetary value and high sentimental hazard.",
+      hrNote: "Whatever was left inside these lockers belonged to people who thought they were coming back for their shift.",
       options: [
         {
           key: "A",
@@ -1689,7 +1689,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_V_Stage_Select_BG.png?899615",
       prompt:
         "You barely pull through a brutal operation that saved an entire block, yet nobody outside the company will ever know your name or say thank you. What thought stays with you?",
-      hrNote: "HR Memo: Public recognition is not included in standard field compensation.",
+      hrNote: "Limbus Company leaves no plaques behind. By sunrise, the street barely looks like anyone bled on it.",
       options: [
         {
           key: "A",
@@ -1721,7 +1721,7 @@ window.LIMBUS_DATA = {
       bgFallback: "https://limbuscompany.wiki.gg/images/Canto_IX_Stage_Select_BG.png?5fe26f",
       prompt:
         "If a younger Mirror World version of you stepped aboard tomorrow wearing your face, what is the very first change in you they would notice?",
-      hrNote: "Final Diagnostic: Mirror paradoxes must be reported before clock-in.",
+      hrNote: "The hardest person to face through the Mirror is rarely an enemy. It is whoever you used to be.",
       options: [
         {
           key: "A",
