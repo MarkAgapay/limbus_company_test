@@ -47,7 +47,10 @@
     audioPlayIcon: document.getElementById("audio-play-icon"),
     audioBtnLabel: document.getElementById("audio-btn-label"),
     btnAudioDrawer: document.getElementById("btn-audio-drawer"),
+    audioDrawerBackdrop: document.getElementById("audio-drawer-backdrop"),
     audioDrawer: document.getElementById("audio-drawer"),
+    audioSheetHandle: document.getElementById("audio-sheet-handle"),
+    audioDrawerHeader: document.getElementById("audio-drawer-header"),
     btnCloseAudioDrawer: document.getElementById("btn-close-audio-drawer"),
     audioTrackTitle: document.getElementById("audio-track-title"),
     audioTrackArtist: document.getElementById("audio-track-artist"),
@@ -164,10 +167,15 @@
 
     // Modals & Toast
     archiveModal: document.getElementById("archive-modal"),
+    archiveModalPanel: document.getElementById("archive-modal-panel"),
+    archiveSheetHandle: document.getElementById("archive-sheet-handle"),
+    archiveModalHead: document.getElementById("archive-modal-head"),
     archiveGrid: document.getElementById("archive-grid"),
     btnCloseArchive: document.getElementById("btn-close-archive"),
 
     previewModal: document.getElementById("sinner-preview-modal"),
+    previewModalPanel: document.getElementById("preview-modal-panel"),
+    previewBanner: document.getElementById("preview-banner"),
     btnClosePreview: document.getElementById("btn-close-preview"),
     previewSplashImg: document.getElementById("preview-splash-img"),
     btnPreviewStanding: document.getElementById("btn-preview-standing"),
@@ -376,6 +384,7 @@
 
     el.btnQuickMute.classList.toggle("is-muted", muted);
     el.btnQuickMute.setAttribute("aria-pressed", String(muted));
+    el.btnAudioDrawer.classList.toggle("has-muted-state", muted);
     el.quickMuteIcon.innerHTML = muted
       ? VOL_MUTED_SVG
       : masterVal < 0.45
@@ -448,9 +457,27 @@
     triggerSinnerVoiceline(sinnerId, chosenType, context);
   }
 
+  function isMobileViewport() {
+    return window.matchMedia("(max-width: 640px)").matches;
+  }
+
+  function syncBodyScrollLock() {
+    const modalOpen = !el.archiveModal.hidden || !el.previewModal.hidden;
+    const mobileDrawerOpen = !el.audioDrawer.hidden && isMobileViewport();
+    document.body.style.overflow = modalOpen || mobileDrawerOpen ? "hidden" : "";
+  }
+
   function setAudioDrawerOpen(open) {
     el.audioDrawer.hidden = !open;
+    if (el.audioDrawerBackdrop) {
+      el.audioDrawerBackdrop.hidden = !open;
+    }
+    if (open) {
+      el.audioDrawer.style.transform = "";
+      el.audioDrawer.style.transition = "";
+    }
     el.btnAudioDrawer.setAttribute("aria-expanded", String(open));
+    syncBodyScrollLock();
   }
 
   /* ==================== SCREEN NAVIGATION ==================== */
@@ -641,6 +668,11 @@
     el.btnPrevQuestion.disabled = index === 0;
     const canQuickNext = selectedOrigIdx !== null && index < total - 1;
     el.btnNextQuestion.hidden = !canQuickNext;
+
+    // On mobile viewports, smoothly return to the top of the card after advancing
+    if (window.scrollY > 12) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   function handleSelectOption(origIdx) {
@@ -1147,11 +1179,13 @@
 
     el.resultWeakestSync.appendChild(weakActionsRow);
 
-    // Top 3 Resonance Matches
+    // Top 3 Resonance Matches (tappable to inspect Sinner dossier)
     el.resultTop3.innerHTML = "";
     result.top3.forEach((item, rank) => {
-      const row = document.createElement("div");
+      const row = document.createElement("button");
+      row.type = "button";
       row.className = "top3-item";
+      row.title = `Inspect No. ${item.sinner.number} ${item.sinner.name}'s dossier`;
 
       const img = document.createElement("img");
       img.className = "top3-avatar";
@@ -1173,6 +1207,10 @@
 
       row.appendChild(img);
       row.appendChild(info);
+      row.addEventListener("click", () => {
+        audio.playTick();
+        openSinnerPreview(item.sinner.id);
+      });
       el.resultTop3.appendChild(row);
     });
 
@@ -1350,14 +1388,17 @@
     });
 
     el.archiveModal.hidden = false;
-    document.body.style.overflow = "hidden";
+    if (el.archiveModalPanel) {
+      el.archiveModalPanel.style.transform = "";
+      el.archiveModalPanel.style.transition = "";
+    }
+    el.archiveGrid.scrollTop = 0;
+    syncBodyScrollLock();
   }
 
   function closeArchiveModal() {
     el.archiveModal.hidden = true;
-    if (el.previewModal.hidden) {
-      document.body.style.overflow = "";
-    }
+    syncBodyScrollLock();
   }
 
   function openSinnerPreview(id) {
@@ -1409,7 +1450,13 @@
     el.previewNavCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${SINNER_ORDER.length}`;
 
     el.previewModal.hidden = false;
-    document.body.style.overflow = "hidden";
+    if (el.previewModalPanel) {
+      el.previewModalPanel.style.transform = "";
+      el.previewModalPanel.style.transition = "";
+    }
+    const previewBody = el.previewModal.querySelector(".preview-body");
+    if (previewBody) previewBody.scrollTop = 0;
+    syncBodyScrollLock();
   }
 
   function stepSinnerPreview(delta) {
@@ -1423,8 +1470,118 @@
   function closeSinnerPreview() {
     audio.stopVoiceline();
     el.previewModal.hidden = true;
-    if (el.archiveModal.hidden) {
-      document.body.style.overflow = "";
+    syncBodyScrollLock();
+  }
+
+  /* ==================== MOBILE TOUCH GESTURES ==================== */
+  function attachSheetSwipeDismiss(panelEl, triggerEls, onClose) {
+    if (!panelEl) return;
+    const targets = triggerEls.filter(Boolean);
+    if (!targets.length) return;
+
+    let startX = 0;
+    let startY = 0;
+    let currentDy = 0;
+    let tracking = false;
+    let dragging = false;
+
+    targets.forEach((target) => {
+      target.addEventListener("touchstart", (e) => {
+        if (!isMobileViewport() || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        currentDy = 0;
+        tracking = true;
+        dragging = false;
+      }, { passive: true });
+
+      target.addEventListener("touchmove", (e) => {
+        if (!tracking || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+
+        if (!dragging) {
+          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
+            tracking = false;
+            return;
+          }
+          if (dy > 10 && dy > Math.abs(dx) * 1.25) {
+            dragging = true;
+            panelEl.style.transition = "none";
+          }
+        }
+
+        if (dragging) {
+          currentDy = Math.max(0, dy);
+          panelEl.style.transform = `translateY(${currentDy}px)`;
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      const finish = () => {
+        if (!tracking && !dragging) return;
+        const wasDragging = dragging;
+        const shouldClose = wasDragging && currentDy > 76;
+        tracking = false;
+        dragging = false;
+        if (shouldClose) {
+          panelEl.style.transition = "";
+          panelEl.style.transform = "";
+          onClose();
+        } else if (wasDragging) {
+          panelEl.style.transition = "transform 200ms cubic-bezier(0.22, 1, 0.36, 1)";
+          panelEl.style.transform = "";
+        }
+        currentDy = 0;
+      };
+
+      target.addEventListener("touchend", finish, { passive: true });
+      target.addEventListener("touchcancel", finish, { passive: true });
+    });
+  }
+
+  function bindMobileGestures() {
+    attachSheetSwipeDismiss(
+      el.audioDrawer,
+      [el.audioSheetHandle, el.audioDrawerHeader],
+      () => setAudioDrawerOpen(false)
+    );
+    attachSheetSwipeDismiss(
+      el.archiveModalPanel,
+      [el.archiveSheetHandle, el.archiveModalHead],
+      closeArchiveModal
+    );
+    attachSheetSwipeDismiss(
+      el.previewModalPanel,
+      [el.previewBanner],
+      closeSinnerPreview
+    );
+
+    // Swipe left/right on Sinner Preview modal to step through Sinners 01–12
+    if (el.previewModalPanel) {
+      let sx = 0;
+      let sy = 0;
+      let st = 0;
+      el.previewModalPanel.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        if (e.target && e.target.closest("input, textarea")) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        st = Date.now();
+      }, { passive: true });
+
+      el.previewModalPanel.addEventListener("touchend", (e) => {
+        if (!st || el.previewModal.hidden || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        const elapsed = Date.now() - st;
+        st = 0;
+        if (elapsed < 650 && Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.55) {
+          stepSinnerPreview(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
     }
   }
 
@@ -1532,6 +1689,10 @@
     });
 
     el.btnCloseAudioDrawer.addEventListener("click", () => setAudioDrawerOpen(false));
+    if (el.audioDrawerBackdrop) {
+      el.audioDrawerBackdrop.addEventListener("click", () => setAudioDrawerOpen(false));
+    }
+    window.addEventListener("resize", syncBodyScrollLock);
 
     document.addEventListener("click", (e) => {
       if (
@@ -1652,6 +1813,7 @@
     renderIntroSinnerStrip();
     buildProgressStops();
     bindEvents();
+    bindMobileGestures();
   }
 
   init();

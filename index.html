@@ -64,8 +64,8 @@
               <span></span><span></span><span></span>
             </span>
           </button>
-          <span class="audio-pill-divider" aria-hidden="true"></span>
-          <div class="header-vol-wrap">
+          <span class="audio-pill-divider hide-sm" aria-hidden="true"></span>
+          <div class="header-vol-wrap hide-sm">
             <button type="button" class="icon-btn quick-mute-btn" id="btn-quick-mute" aria-pressed="false"
               aria-label="Mute or unmute all audio" title="Mute / Unmute All Audio">
               <span class="mute-icon-wrap" id="quick-mute-icon" aria-hidden="true">
@@ -77,7 +77,7 @@
                 </svg>
               </span>
             </button>
-            <input type="range" class="limbus-slider header-vol-slider hide-sm" id="header-volume-slider" min="0"
+            <input type="range" class="limbus-slider header-vol-slider" id="header-volume-slider" min="0"
               max="1" step="0.02" value="0.50" aria-label="Master Volume" title="Master Volume" />
           </div>
           <span class="audio-pill-divider" aria-hidden="true"></span>
@@ -90,6 +90,7 @@
               <circle cx="6" cy="18" r="3" />
               <circle cx="18" cy="16" r="3" />
             </svg>
+            <span class="radio-muted-dot" aria-hidden="true"></span>
           </button>
         </div>
 
@@ -132,102 +133,104 @@
         </button>
       </div>
     </div>
-
-    <!-- Expandable Mephistopheles Cabin Radio Popover -->
-    <aside class="audio-drawer" id="audio-drawer" hidden aria-label="Mephistopheles Cabin Radio Controls">
-      <div class="audio-drawer-header">
-        <div>
-          <div class="mono-tag">MEPHISTOPHELES CABIN RADIO</div>
-          <div class="audio-now-playing" id="audio-track-title">Gnossienne No. 1</div>
-          <div class="audio-track-meta" id="audio-track-artist">Erik Satie · Public Domain</div>
-        </div>
-        <button type="button" class="close-mini-btn" id="btn-close-audio-drawer"
-          aria-label="Close radio panel">&times;</button>
-      </div>
-
-      <div class="audio-status-line" id="audio-status-bar">
-        <span class="status-spinner" aria-hidden="true"></span>
-        <span id="audio-status-text">Standby. Tap Play to activate Cabin Radio</span>
-      </div>
-
-      <div class="audio-transport">
-        <button type="button" class="transport-btn" id="btn-prev-track" aria-label="Previous track"
-          title="Previous Track">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
-          </svg>
-        </button>
-        <button type="button" class="transport-btn transport-primary" id="btn-drawer-play" aria-label="Play or pause">
-          <span class="btn-inline-spinner" aria-hidden="true"></span>
-          <span id="drawer-play-text">Play Cabin Audio</span>
-        </button>
-        <button type="button" class="transport-btn" id="btn-next-track" aria-label="Next random track"
-          title="Next Shuffled Track">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
-          </svg>
-        </button>
-        <button type="button" class="transport-btn" id="btn-shuffle-track" aria-label="Jump to a random song"
-          title="Pick Random Track">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="16 3 21 3 21 8" />
-            <line x1="4" y1="20" x2="21" y2="3" />
-            <polyline points="21 16 21 21 16 21" />
-            <line x1="15" y1="15" x2="21" y2="21" />
-            <line x1="4" y1="4" x2="9" y2="9" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- 3-Channel Limbus Audio Mixer -->
-      <div class="audio-mixer-panel">
-        <div class="mixer-head-row">
-          <span class="mono-micro">AUDIO MIXER</span>
-          <div class="mixer-head-actions">
-            <button type="button" class="sfx-pill" id="btn-drawer-mute" aria-pressed="false"
-              title="Mute or Unmute All Channels">
-              MUTE ALL
-            </button>
-            <button type="button" class="sfx-pill" id="btn-sfx-toggle" aria-pressed="true"
-              title="Toggle Clock &amp; Stamp UI Sound Effects">
-              SFX: ON
-            </button>
-          </div>
-        </div>
-
-        <div class="mixer-row">
-          <label for="master-volume-slider" class="mixer-label">MASTER</label>
-          <input type="range" class="limbus-slider" id="master-volume-slider" min="0" max="1" step="0.02" value="0.50"
-            aria-label="Master Volume" />
-          <span class="mixer-pct" id="master-vol-pct">50%</span>
-        </div>
-
-        <div class="mixer-row">
-          <label for="audio-volume-slider" class="mixer-label">MUSIC</label>
-          <input type="range" class="limbus-slider" id="audio-volume-slider" min="0" max="1" step="0.02" value="0.12"
-            aria-label="Cabin Radio Music Volume" />
-          <span class="mixer-pct" id="music-vol-pct">12%</span>
-        </div>
-
-        <div class="mixer-row">
-          <label for="voice-volume-slider" class="mixer-label">VOICE</label>
-          <input type="range" class="limbus-slider" id="voice-volume-slider" min="0" max="1" step="0.02" value="0.44"
-            aria-label="Sinner Voiceline Volume" />
-          <span class="mixer-pct" id="voice-vol-pct">44%</span>
-        </div>
-
-        <div class="mixer-row">
-          <label for="sfx-volume-slider" class="mixer-label">UI SFX</label>
-          <input type="range" class="limbus-slider" id="sfx-volume-slider" min="0" max="1" step="0.02" value="0.60"
-            aria-label="UI Sound Effects Volume" />
-          <span class="mixer-pct" id="sfx-vol-pct">60%</span>
-        </div>
-      </div>
-
-      <div class="track-list" id="audio-track-list" role="listbox" aria-label="Available Cabin Radio Tracks"></div>
-    </aside>
   </header>
+
+  <!-- Mobile Backdrop + Expandable Mephistopheles Cabin Radio Drawer / Bottom Sheet -->
+  <div class="drawer-backdrop" id="audio-drawer-backdrop" hidden aria-hidden="true"></div>
+  <aside class="audio-drawer" id="audio-drawer" hidden aria-label="Mephistopheles Cabin Radio Controls">
+    <div class="sheet-handle" id="audio-sheet-handle" aria-hidden="true"><span></span></div>
+    <div class="audio-drawer-header" id="audio-drawer-header">
+      <div>
+        <div class="mono-tag">MEPHISTOPHELES CABIN RADIO</div>
+        <div class="audio-now-playing" id="audio-track-title">Gnossienne No. 1</div>
+        <div class="audio-track-meta" id="audio-track-artist">Erik Satie · Public Domain</div>
+      </div>
+      <button type="button" class="close-mini-btn" id="btn-close-audio-drawer"
+        aria-label="Close radio panel">&times;</button>
+    </div>
+
+    <div class="audio-status-line" id="audio-status-bar">
+      <span class="status-spinner" aria-hidden="true"></span>
+      <span id="audio-status-text">Standby. Tap Play to activate Cabin Radio</span>
+    </div>
+
+    <div class="audio-transport">
+      <button type="button" class="transport-btn" id="btn-prev-track" aria-label="Previous track"
+        title="Previous Track">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+        </svg>
+      </button>
+      <button type="button" class="transport-btn transport-primary" id="btn-drawer-play" aria-label="Play or pause">
+        <span class="btn-inline-spinner" aria-hidden="true"></span>
+        <span id="drawer-play-text">Play Cabin Audio</span>
+      </button>
+      <button type="button" class="transport-btn" id="btn-next-track" aria-label="Next random track"
+        title="Next Shuffled Track">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+        </svg>
+      </button>
+      <button type="button" class="transport-btn" id="btn-shuffle-track" aria-label="Jump to a random song"
+        title="Pick Random Track">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 3 21 3 21 8" />
+          <line x1="4" y1="20" x2="21" y2="3" />
+          <polyline points="21 16 21 21 16 21" />
+          <line x1="15" y1="15" x2="21" y2="21" />
+          <line x1="4" y1="4" x2="9" y2="9" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 3-Channel Limbus Audio Mixer -->
+    <div class="audio-mixer-panel">
+      <div class="mixer-head-row">
+        <span class="mono-micro">AUDIO MIXER</span>
+        <div class="mixer-head-actions">
+          <button type="button" class="sfx-pill" id="btn-drawer-mute" aria-pressed="false"
+            title="Mute or Unmute All Channels">
+            MUTE ALL
+          </button>
+          <button type="button" class="sfx-pill" id="btn-sfx-toggle" aria-pressed="true"
+            title="Toggle Clock &amp; Stamp UI Sound Effects">
+            SFX: ON
+          </button>
+        </div>
+      </div>
+
+      <div class="mixer-row">
+        <label for="master-volume-slider" class="mixer-label">MASTER</label>
+        <input type="range" class="limbus-slider" id="master-volume-slider" min="0" max="1" step="0.02" value="0.50"
+          aria-label="Master Volume" />
+        <span class="mixer-pct" id="master-vol-pct">50%</span>
+      </div>
+
+      <div class="mixer-row">
+        <label for="audio-volume-slider" class="mixer-label">MUSIC</label>
+        <input type="range" class="limbus-slider" id="audio-volume-slider" min="0" max="1" step="0.02" value="0.12"
+          aria-label="Cabin Radio Music Volume" />
+        <span class="mixer-pct" id="music-vol-pct">12%</span>
+      </div>
+
+      <div class="mixer-row">
+        <label for="voice-volume-slider" class="mixer-label">VOICE</label>
+        <input type="range" class="limbus-slider" id="voice-volume-slider" min="0" max="1" step="0.02" value="0.44"
+          aria-label="Sinner Voiceline Volume" />
+        <span class="mixer-pct" id="voice-vol-pct">44%</span>
+      </div>
+
+      <div class="mixer-row">
+        <label for="sfx-volume-slider" class="mixer-label">UI SFX</label>
+        <input type="range" class="limbus-slider" id="sfx-volume-slider" min="0" max="1" step="0.02" value="0.60"
+          aria-label="UI Sound Effects Volume" />
+        <span class="mixer-pct" id="sfx-vol-pct">60%</span>
+      </div>
+    </div>
+
+    <div class="track-list" id="audio-track-list" role="listbox" aria-label="Available Cabin Radio Tracks"></div>
+  </aside>
 
   <!-- Main Application Viewport -->
   <main class="app-shell" id="app-main">
@@ -297,7 +300,10 @@
 
           <!-- Sinner Mugshot Preview Ribbon -->
           <div class="sinner-ribbon" aria-label="The 12 LCB Sinners">
-            <div class="sinner-ribbon-label mono-micro">ACTIVE LCB ROSTER SUBJECTS (NO. 01 to 09, 11 to 13)</div>
+            <div class="sinner-ribbon-head">
+              <div class="sinner-ribbon-label mono-micro">ACTIVE LCB ROSTER SUBJECTS (NO. 01–09, 11–13)</div>
+              <span class="ribbon-swipe-hint mono-micro" aria-hidden="true">SWIPE →</span>
+            </div>
             <div class="sinner-avatars-strip" id="intro-sinner-strip"></div>
           </div>
         </div>
@@ -420,7 +426,7 @@
               <div class="voiceline-bar" id="result-voice-bar" aria-label="Official Sinner Voicelines">
                 <button type="button" class="voice-chip-btn" data-voice-context="result" data-voice-type="extract" title="Play official Extraction voiceline">
                   <span class="voice-chip-icon" aria-hidden="true">▶</span>
-                  <span>Extraction Voice</span>
+                  <span>Extraction<span class="hide-sm"> Voice</span></span>
                 </button>
                 <button type="button" class="voice-chip-btn" data-voice-context="result" data-voice-type="chat" title="Play official Greeting voiceline">
                   <span class="voice-chip-icon" aria-hidden="true">▶</span>
@@ -579,7 +585,7 @@
             <span>Copy Extraction Ticket</span>
           </button>
 
-          <button type="button" class="btn-secondary" id="btn-result-archive">
+          <button type="button" class="btn-secondary btn-result-tertiary" id="btn-result-archive">
             Inspect All 12 Sinner Vessels
           </button>
         </div>
@@ -590,19 +596,22 @@
   <!-- Sinner Roster Archive Modal -->
   <div class="modal-backdrop" id="archive-modal" hidden role="dialog" aria-modal="true"
     aria-labelledby="archive-modal-title">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <div>
-          <span class="mono-tag crimson">LCB PERSONNEL DIRECTORY</span>
-          <h2 id="archive-modal-title" class="modal-title">The 12 Sinners of Mephistopheles</h2>
+    <div class="modal-panel modal-panel-archive" id="archive-modal-panel">
+      <div class="sheet-handle" id="archive-sheet-handle" aria-hidden="true"><span></span></div>
+      <div class="modal-sticky-head" id="archive-modal-head">
+        <div class="modal-header">
+          <div>
+            <span class="mono-tag crimson">LCB PERSONNEL DIRECTORY</span>
+            <h2 id="archive-modal-title" class="modal-title">The 12 Sinners of Mephistopheles</h2>
+          </div>
+          <button type="button" class="close-modal-btn" id="btn-close-archive"
+            aria-label="Close Sinner directory">&times;</button>
         </div>
-        <button type="button" class="close-modal-btn" id="btn-close-archive"
-          aria-label="Close Sinner directory">&times;</button>
+        <p class="modal-subtitle">
+          Official LCB dossier index. Note: Sinner No. 10 is reserved exclusively for Executive Manager Dante.
+          Tap any dossier to inspect their splash artwork &amp; HR file.
+        </p>
       </div>
-      <p class="modal-subtitle">
-        Official LCB dossier index. Note: Sinner No. 10 is reserved exclusively for Executive Manager Dante.
-        Tap any dossier to inspect their splash artwork &amp; HR file.
-      </p>
       <div class="archive-grid" id="archive-grid"></div>
     </div>
   </div>
@@ -610,10 +619,11 @@
   <!-- Sinner Detail Preview Modal (when clicking a card in Archive or Intro Strip) -->
   <div class="modal-backdrop modal-backdrop-top" id="sinner-preview-modal" hidden role="dialog" aria-modal="true"
     aria-labelledby="preview-sinner-name">
-    <div class="modal-panel modal-panel-sm">
+    <div class="modal-panel modal-panel-sm" id="preview-modal-panel">
+      <div class="sheet-handle sheet-handle-overlay" id="preview-sheet-handle" aria-hidden="true"><span></span></div>
       <button type="button" class="close-modal-btn close-floating" id="btn-close-preview"
         aria-label="Close preview">&times;</button>
-      <div class="preview-banner">
+      <div class="preview-banner" id="preview-banner">
         <img src="" alt="" id="preview-splash-img" />
         <div class="preview-banner-scrim"></div>
 
@@ -682,12 +692,12 @@
             <div class="preview-tier-line mono-micro" id="preview-sinner-tier"></div>
           </div>
         </div>
+      </div>
 
-        <div class="preview-nav-bar">
-          <button type="button" class="btn-ghost" id="btn-preview-prev">← Previous Sinner</button>
-          <span class="mono-micro" id="preview-nav-counter">01 / 12</span>
-          <button type="button" class="btn-ghost" id="btn-preview-next">Next Sinner →</button>
-        </div>
+      <div class="preview-nav-bar">
+        <button type="button" class="btn-ghost" id="btn-preview-prev">← Prev<span class="hide-sm">ious Sinner</span></button>
+        <span class="mono-micro" id="preview-nav-counter">01 / 12</span>
+        <button type="button" class="btn-ghost" id="btn-preview-next">Next<span class="hide-sm"> Sinner</span> →</button>
       </div>
     </div>
   </div>
